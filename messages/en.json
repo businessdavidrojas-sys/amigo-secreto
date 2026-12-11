@@ -1,0 +1,12 @@
+{
+  "sitio": {
+    "nombre": "Galería de Artes Indígenas"
+  },
+  "menu": {
+    "inicio": "Home",
+    "coleccion": "Collection",
+    "descubre": "Discover",
+    "nosotros": "About us",
+    "visitanos": "Visit us"
+  }
+}
