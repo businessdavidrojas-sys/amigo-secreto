@@ -149,3 +149,39 @@ create policy "canastas: admin borra"
   for delete
   to authenticated
   using (public.es_admin());
+
+-- ---------------------------------------------------------------------------
+-- 5. Bucket de fotos "canastas" (Supabase Storage)
+-- ---------------------------------------------------------------------------
+
+-- Bucket público: las fotos se ven con su URL.
+insert into storage.buckets (id, name, public)
+values ('canastas', 'canastas', true)
+on conflict (id) do nothing;
+
+-- Cualquiera puede ver las fotos del bucket.
+create policy "fotos: leer"
+  on storage.objects
+  for select
+  to anon, authenticated
+  using (bucket_id = 'canastas');
+
+-- Solo el administrador sube, reemplaza y borra fotos.
+create policy "fotos: admin sube"
+  on storage.objects
+  for insert
+  to authenticated
+  with check (bucket_id = 'canastas' and public.es_admin());
+
+create policy "fotos: admin reemplaza"
+  on storage.objects
+  for update
+  to authenticated
+  using (bucket_id = 'canastas' and public.es_admin())
+  with check (bucket_id = 'canastas' and public.es_admin());
+
+create policy "fotos: admin borra"
+  on storage.objects
+  for delete
+  to authenticated
+  using (bucket_id = 'canastas' and public.es_admin());
