@@ -1,9 +1,16 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
+import { Fraunces, Inter } from "next/font/google";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import BarraContacto from "@/components/BarraContacto";
+import Encabezado from "@/components/Encabezado";
+import PiePagina from "@/components/PiePagina";
 import "../globals.css";
+
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 // Genera /es y /en como páginas estáticas.
 export function generateStaticParams() {
@@ -25,8 +32,13 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang={locale} className={`${fraunces.variable} ${inter.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        <BarraContacto />
+        <Encabezado locale={locale} />
+        <div className="flex flex-1 flex-col">{children}</div>
+        <PiePagina />
+      </body>
     </html>
   );
 }

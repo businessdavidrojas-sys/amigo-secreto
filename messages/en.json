@@ -7,6 +7,24 @@
     "coleccion": "Collection",
     "descubre": "Discover",
     "nosotros": "About us",
-    "visitanos": "Visit us"
+    "visitanos": "Visit us",
+    "abrir": "Menu",
+    "cerrar": "Close",
+    "idioma": "Language"
+  },
+  "contacto": {
+    "ubicacion": "Casco Antiguo, Panama",
+    "horario": "Open every day, 9:00 a.m. – 7:00 p.m.",
+    "whatsapp": "WhatsApp +507 6659-0759"
+  },
+  "tarjeta": {
+    "vendida": "Sold"
+  },
+  "pie": {
+    "linea1": "Galería de Artes Indígenas · Wounaan and Emberá baskets from the Darién",
+    "linea2": "Casco Antiguo, Panama · Open every day, 9:00 a.m. – 7:00 p.m. · Worldwide shipping with DHL",
+    "linea3": "WhatsApp +507 6659-0759 · @galeriadearteindigena",
+    "nota": "Every basket is handmade and one of a kind. Photos may vary slightly in color.",
+    "derechos": "© [año] Galería de Artes Indígenas"
   }
 }

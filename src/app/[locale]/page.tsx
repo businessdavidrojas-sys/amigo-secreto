@@ -7,19 +7,11 @@ export default async function Inicio({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const sitio = await getTranslations("sitio");
-  const menu = await getTranslations("menu");
+  const t = await getTranslations("sitio");
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
-      <h1 className="text-2xl">{sitio("nombre")}</h1>
-      <nav className="flex flex-wrap gap-4">
-        <span>{menu("inicio")}</span>
-        <span>{menu("coleccion")}</span>
-        <span>{menu("descubre")}</span>
-        <span>{menu("nosotros")}</span>
-        <span>{menu("visitanos")}</span>
-      </nav>
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-24">
+      <h1 className="font-display text-5xl">{t("nombre")}</h1>
     </main>
   );
 }

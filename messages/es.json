@@ -7,6 +7,24 @@
     "coleccion": "Colección",
     "descubre": "Descubre",
     "nosotros": "Nosotros",
-    "visitanos": "Visítanos"
+    "visitanos": "Visítanos",
+    "abrir": "Menú",
+    "cerrar": "Cerrar",
+    "idioma": "Idioma"
+  },
+  "contacto": {
+    "ubicacion": "Casco Antiguo, Panamá",
+    "horario": "Abierto todos los días, 9:00 a. m. – 7:00 p. m.",
+    "whatsapp": "WhatsApp +507 6659-0759"
+  },
+  "tarjeta": {
+    "vendida": "Vendida"
+  },
+  "pie": {
+    "linea1": "Galería de Artes Indígenas · Canastas Wounaan y Emberá del Darién",
+    "linea2": "Casco Antiguo, Panamá · Todos los días, 9:00 a. m. – 7:00 p. m. · Envíos a todo el mundo con DHL",
+    "linea3": "WhatsApp +507 6659-0759 · @galeriadearteindigena",
+    "nota": "Cada canasta está hecha a mano y es única. Las fotos pueden variar ligeramente en color.",
+    "derechos": "© [año] Galería de Artes Indígenas"
   }
 }
