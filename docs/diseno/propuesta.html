@@ -34,8 +34,16 @@
   nav.principal a { color: var(--jagua); text-decoration: none; }
   nav.principal a[aria-current] { border-bottom: 2px solid var(--tierra); padding-bottom: 2px; }
 
+  /* Menú móvil: <details> nativo, sin JavaScript */
+  .menu-movil { display: none; position: relative; }
+  .menu-movil summary { list-style: none; cursor: pointer; border: 1.5px solid var(--jagua); padding: 8px 14px; font-size: 14px; font-weight: 600; }
+  .menu-movil summary::-webkit-details-marker { display: none; }
+  .menu-movil nav { position: absolute; right: 0; top: calc(100% + 8px); background: var(--tarjeta); min-width: 220px; display: flex; flex-direction: column; border: 1px solid rgba(43,26,16,.18); z-index: 10; }
+  .menu-movil nav a { color: var(--jagua); text-decoration: none; padding: 14px 18px; border-bottom: 1px solid rgba(43,26,16,.12); }
+  .menu-movil nav a:last-child { border-bottom: 0; }
+
   /* 2. Portada */
-  .portada { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 72px 0 80px; }
+  .portada { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 80px; }
   .portada h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.04; margin: 16px 0 24px; }
   .portada p { font-size: 18px; max-width: 480px; color: var(--texto-suave); }
   .botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -53,7 +61,7 @@
   .cifra-txt { margin-top: 10px; font-size: 15px; color: var(--jagua); }
 
   /* 4. Conexión */
-  .conexion { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding: 88px 0; align-items: center; }
+  .conexion { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-top: 88px; padding-bottom: 88px; align-items: center; }
   .conexion h2 { font-size: 40px; line-height: 1.1; margin: 12px 0 20px; }
   .conexion p + p { margin-top: 14px; }
   .enlace { display: inline-block; margin-top: 24px; color: var(--tierra); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--tierra); }
@@ -62,7 +70,7 @@
   .respaldo { border-left: 4px solid var(--ocre); background: var(--tarjeta); padding: 28px 32px; font-size: 18px; max-width: 760px; }
 
   /* 6-7. Descubre y colección */
-  .seccion { padding: 88px 0; }
+  .seccion { padding-top: 88px; padding-bottom: 88px; }
   .seccion h2 { font-size: 40px; line-height: 1.1; margin: 12px 0 36px; }
   .tarjetas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .tarjeta-tema { background: var(--tarjeta); padding: 22px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: var(--jagua); }
@@ -90,12 +98,12 @@
     .portada, .conexion { grid-template-columns: 1fr; gap: 32px; }
     .cifras-grid { grid-template-columns: repeat(2, 1fr); }
     .tarjetas, .grid-canastas { grid-template-columns: 1fr 1fr; }
-    nav.principal { gap: 14px; font-size: 14px; }
+    nav.principal { display: none; }
+    .menu-movil { display: block; }
     .marca { font-size: 17px; }
   }
   @media (max-width: 520px) {
     .tarjetas, .grid-canastas, .cifras-grid { grid-template-columns: 1fr; }
-    nav.principal { display: none; }
     .portada h1 { font-size: 40px; }
   }
 </style>
@@ -119,6 +127,16 @@
       <a href="#">Nosotros</a>
       <a href="#">Visítanos</a>
     </nav>
+    <details class="menu-movil">
+      <summary>Menú</summary>
+      <nav aria-label="Menú móvil">
+        <a href="#" aria-current="page">Inicio</a>
+        <a href="#">Colección</a>
+        <a href="#">Descubre</a>
+        <a href="#">Nosotros</a>
+        <a href="#">Visítanos</a>
+      </nav>
+    </details>
   </div>
 </header>
 
