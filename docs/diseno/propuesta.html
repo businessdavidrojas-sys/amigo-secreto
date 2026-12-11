@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta de diseño · Galería de Artes Indígenas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --arena: #D9C9A8;
+    --tarjeta: #E8DCC4;
+    --jagua: #2B1A10;
+    --tierra: #7A2E12;
+    --ocre: #E9B25C;
+    --texto-suave: #5A4636;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--arena); color: var(--jagua); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6; }
+  .serif { font-family: Fraunces, Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .etiqueta { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--tierra); font-weight: 600; }
+
+  /* 1. Barra de contacto */
+  .contacto { background: var(--jagua); color: var(--arena); font-size: 13px; }
+  .contacto .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding-top: 10px; padding-bottom: 10px; }
+
+  /* Encabezado */
+  header.menu { border-bottom: 1px solid rgba(43,26,16,.18); }
+  header.menu .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .marca { font-family: Fraunces, Georgia, serif; font-size: 20px; }
+  nav.principal { display: flex; gap: 24px; font-size: 15px; }
+  nav.principal a { color: var(--jagua); text-decoration: none; }
+  nav.principal a[aria-current] { border-bottom: 2px solid var(--tierra); padding-bottom: 2px; }
+
+  /* 2. Portada */
+  .portada { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 72px 0 80px; }
+  .portada h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.04; margin: 16px 0 24px; }
+  .portada p { font-size: 18px; max-width: 480px; color: var(--texto-suave); }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn { display: inline-block; padding: 14px 22px; border-radius: 2px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn-primario { background: var(--tierra); color: var(--arena); }
+  .btn-secundario { border: 1.5px solid var(--jagua); color: var(--jagua); }
+  .foto-pendiente { aspect-ratio: 4 / 5; background: var(--tarjeta); display: flex; align-items: flex-end; padding: 18px; position: relative; }
+  .foto-pendiente span { font-size: 13px; color: var(--texto-suave); }
+  .pie-foto { margin-top: 12px; font-size: 14px; color: var(--texto-suave); }
+
+  /* 3. Cifras */
+  .cifras { background: var(--tarjeta); padding: 56px 0; }
+  .cifras-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .cifra { font-family: Fraunces, Georgia, serif; font-size: 52px; line-height: 1; color: var(--tierra); }
+  .cifra-txt { margin-top: 10px; font-size: 15px; color: var(--jagua); }
+
+  /* 4. Conexión */
+  .conexion { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding: 88px 0; align-items: center; }
+  .conexion h2 { font-size: 40px; line-height: 1.1; margin: 12px 0 20px; }
+  .conexion p + p { margin-top: 14px; }
+  .enlace { display: inline-block; margin-top: 24px; color: var(--tierra); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--tierra); }
+
+  /* 5. Respaldo */
+  .respaldo { border-left: 4px solid var(--ocre); background: var(--tarjeta); padding: 28px 32px; font-size: 18px; max-width: 760px; }
+
+  /* 6-7. Descubre y colección */
+  .seccion { padding: 88px 0; }
+  .seccion h2 { font-size: 40px; line-height: 1.1; margin: 12px 0 36px; }
+  .tarjetas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .tarjeta-tema { background: var(--tarjeta); padding: 22px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: var(--jagua); }
+  .tarjeta-tema strong { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 22px; line-height: 1.2; }
+  .tarjeta-tema span { font-size: 13px; color: var(--tierra); font-weight: 600; }
+  .canasta { background: none; }
+  .canasta .foto-pendiente { aspect-ratio: 1 / 1; }
+  .canasta h3 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 22px; margin-top: 16px; }
+  .canasta .meta { font-size: 14px; color: var(--texto-suave); margin-top: 4px; }
+  .canasta .vendida { display: inline-block; margin-top: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--tierra); }
+  .grid-canastas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+  /* 8. Cierre */
+  .cierre { background: var(--jagua); color: var(--arena); padding: 88px 0; }
+  .cierre h2 { font-size: 44px; line-height: 1.1; margin: 12px 0 20px; color: var(--arena); }
+  .cierre p { max-width: 560px; color: var(--tarjeta); }
+  .cierre .btn-primario { background: var(--ocre); color: var(--jagua); }
+
+  footer { padding: 40px 0; font-size: 14px; color: var(--texto-suave); }
+
+  /* Botón flotante de WhatsApp */
+  .flotante { position: fixed; right: 20px; bottom: 20px; background: var(--tierra); color: var(--arena); padding: 12px 18px; border-radius: 2px; font-size: 14px; font-weight: 600; text-decoration: none; }
+
+  @media (max-width: 800px) {
+    .portada, .conexion { grid-template-columns: 1fr; gap: 32px; }
+    .cifras-grid { grid-template-columns: repeat(2, 1fr); }
+    .tarjetas, .grid-canastas { grid-template-columns: 1fr 1fr; }
+    nav.principal { gap: 14px; font-size: 14px; }
+    .marca { font-size: 17px; }
+  }
+  @media (max-width: 520px) {
+    .tarjetas, .grid-canastas, .cifras-grid { grid-template-columns: 1fr; }
+    nav.principal { display: none; }
+    .portada h1 { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="contacto">
+  <div class="wrap">
+    <span>Casco Antiguo, Panamá · Abierto todos los días, 9:00 a. m. – 7:00 p. m.</span>
+    <span>WhatsApp +507 6659-0759</span>
+  </div>
+</div>
+
+<header class="menu">
+  <div class="wrap">
+    <span class="marca">Galería de Artes Indígenas</span>
+    <nav class="principal">
+      <a href="#" aria-current="page">Inicio</a>
+      <a href="#">Colección</a>
+      <a href="#">Descubre</a>
+      <a href="#">Nosotros</a>
+      <a href="#">Visítanos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap portada">
+    <div>
+      <p class="etiqueta">Canastas Wounaan y Emberá del Darién, Panamá</p>
+      <h1 class="serif">Canastas del Darién, de mano en mano.</h1>
+      <p>Trabajamos directo con tejedoras Wounaan y Emberá desde 2001. Sin intermediarios: conocemos a cada artesana por su nombre y sabemos de qué río viene cada pieza.</p>
+      <div class="botones">
+        <a class="btn btn-primario" href="#">Ver la colección</a>
+        <a class="btn btn-secundario" href="#">Escríbenos por WhatsApp</a>
+      </div>
+    </div>
+    <div>
+      <div class="foto-pendiente"><span>Foto principal: pendiente</span></div>
+      <p class="pie-foto">[Nombre de la tejedora] · [Comunidad], Darién · puntada de peine</p>
+    </div>
+  </section>
+
+  <section class="cifras">
+    <div class="wrap cifras-grid">
+      <div><div class="cifra">3 años</div><p class="cifra-txt">puede tomar tejer una de las canastas más grandes</p></div>
+      <div><div class="cifra">100</div><p class="cifra-txt">puntadas por pulgada logran las tejedoras más finas</p></div>
+      <div><div class="cifra">0 bocetos</div><p class="cifra-txt">el diseño completo se planifica de memoria</p></div>
+      <div><div class="cifra">1 hectárea</div><p class="cifra-txt">de selva da fibra para apenas dos canastas pequeñas al año</p></div>
+    </div>
+  </section>
+
+  <section class="wrap conexion">
+    <div>
+      <div class="foto-pendiente"><span>Foto del señor Erasmo con una tejedora: pendiente</span></div>
+    </div>
+    <div>
+      <p class="etiqueta">Nuestra conexión</p>
+      <h2 class="serif">Del río Tuira al Casco Antiguo</h2>
+      <p>Desde 2001, el señor Erasmo Rojas recorre las comunidades del Darién y compra las canastas directamente a quienes las tejen. Con los años, esa relación se volvió de confianza.</p>
+      <p>Su aporte ha sido dar a conocer estas canastas y abrirles un lugar donde mostrarse, dejando el diseño en manos de cada tejedora: es su arte. Hoy muchas artesanas viajan a nuestra tienda a ofrecer su trabajo.</p>
+      <a class="enlace" href="#">Conoce nuestra historia →</a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="respaldo">Nuestra galería aparece en <em>The Best Baskets in the World</em>, un libro dedicado a las canastas Hosig Di y a las personas que las llevan del Darién al mundo.</div>
+  </section>
+
+  <section class="wrap seccion">
+    <p class="etiqueta">Descubre</p>
+    <h2 class="serif">Aprende a mirar una canasta</h2>
+    <div class="tarjetas">
+      <a class="tarjeta-tema" href="#"><strong>De palma a canasta</strong><span>Leer →</span></a>
+      <a class="tarjeta-tema" href="#"><strong>Cómo se teje una Hosig Di</strong><span>Leer →</span></a>
+      <a class="tarjeta-tema" href="#"><strong>Las mujeres que tejen</strong><span>Leer →</span></a>
+      <a class="tarjeta-tema" href="#"><strong>Guía del coleccionista</strong><span>Leer →</span></a>
+    </div>
+  </section>
+
+  <section class="wrap seccion" style="padding-top:0">
+    <p class="etiqueta">De la colección</p>
+    <h2 class="serif">Piezas de la colección</h2>
+    <div class="grid-canastas">
+      <article class="canasta">
+        <div class="foto-pendiente"><span>Foto: pendiente</span></div>
+        <h3>[Nombre de la pieza]</h3>
+        <p class="meta">[Tejedora] · [Etnia] · [alto × diámetro cm]</p>
+      </article>
+      <article class="canasta">
+        <div class="foto-pendiente"><span>Foto: pendiente</span></div>
+        <h3>[Nombre de la pieza]</h3>
+        <p class="meta">[Tejedora] · [Etnia] · [alto × diámetro cm]</p>
+        <span class="vendida">Vendida</span>
+      </article>
+      <article class="canasta">
+        <div class="foto-pendiente"><span>Foto: pendiente</span></div>
+        <h3>[Nombre de la pieza]</h3>
+        <p class="meta">[Tejedora] · [Etnia] · [alto × diámetro cm]</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <div class="wrap">
+      <p class="etiqueta" style="color:var(--ocre)">Visítanos</p>
+      <h2 class="serif">Ven a verlas en persona</h2>
+      <p>Una foto no muestra lo fina que es una puntada. Te esperamos en el Casco Antiguo, o escríbenos y te mandamos fotos y medidas de cualquier pieza.</p>
+      <div class="botones"><a class="btn btn-primario" href="#">Escríbenos por WhatsApp</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Galería de Artes Indígenas · Canastas Wounaan y Emberá del Darién</p>
+  <p>Casco Antiguo, Panamá · Todos los días, 9:00 a. m. – 7:00 p. m. · Envíos a todo el mundo con DHL</p>
+  <p>WhatsApp +507 6659-0759 · [correo] · @galeriadearteindigena</p>
+</footer>
+
+<a class="flotante" href="#">¿Te gustó una pieza?</a>
+
+</body>
+</html>
