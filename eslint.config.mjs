@@ -12,8 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Juego "amigo secreto" anterior, no forma parte de la galería.
-    "challenge-amigo-secreto_esp-main/**",
   ]),
 ]);
 
