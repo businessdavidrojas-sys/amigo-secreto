@@ -10,7 +10,9 @@
     "visitanos": "Visit us",
     "abrir": "Menu",
     "cerrar": "Close",
-    "idioma": "Language"
+    "idioma": "Language",
+    "principal": "Main",
+    "menu_movil": "Mobile menu"
   },
   "contacto": {
     "ubicacion": "Casco Antiguo, Panama",
@@ -26,5 +28,89 @@
     "linea3": "WhatsApp +507 6659-0759 · @galeriadearteindigena",
     "nota": "Every basket is handmade and one of a kind. Photos may vary slightly in color.",
     "derechos": "© [año] Galería de Artes Indígenas"
+  },
+  "inicio": {
+    "antetitulo": "Wounaan and Emberá baskets from the Darién, Panama",
+    "titular": "Darién baskets, hand to hand.",
+    "texto": "We have worked directly with Wounaan and Emberá weavers since 2001. No middlemen: we know each artisan by name and know which river each piece comes from.",
+    "ver_coleccion": "See the collection",
+    "escribenos": "Write to us on WhatsApp",
+    "cifra1": "3 years",
+    "cifra1_texto": "it can take to weave one of the largest baskets",
+    "cifra2": "100",
+    "cifra2_texto": "stitches per inch is what the finest weavers achieve",
+    "cifra3": "0 sketches",
+    "cifra3_texto": "the whole design is planned from memory",
+    "cifra4": "1 hectare",
+    "cifra4_texto": "of forest yields fiber for only two small baskets a year",
+    "piezas_titulo": "Pieces from the collection",
+    "ver_toda": "See the full collection →",
+    "sin_piezas": "We will soon feature pieces here.",
+    "cierre_titulo": "Come see them in person",
+    "cierre_texto": "A photo cannot show how fine a stitch is. Come visit us in Casco Antiguo, or write to us and we will send you photos and measurements of any piece."
+  },
+  "coleccion": {
+    "titulo": "The collection",
+    "texto": "Every basket on this page was handwoven by a Wounaan or Emberá artisan from the Darién. No two are alike. We tell you who made it, which community she comes from, and what it was dyed with.",
+    "todas": "All",
+    "geometricas": "Geometric",
+    "figurativas": "Figurative",
+    "wounaan": "Wounaan",
+    "embera": "Emberá",
+    "pequenas": "Small",
+    "medianas": "Medium",
+    "grandes": "Large",
+    "disponibles": "Available",
+    "vacia": "No pieces match these filters."
+  },
+  "ficha": {
+    "volver": "← Back to the collection",
+    "tejida_por": "Woven by {tejedora}",
+    "me_interesa": "I'm interested in this basket",
+    "vendida": "This piece has already found a home. Write to us and we will show you similar baskets.",
+    "ficha_tecnica": "Technical details",
+    "medidas": "Measurements",
+    "puntada": "Stitch",
+    "diseno": "Design",
+    "tintes": "Dyes",
+    "fibras": "Fibers",
+    "fibras_valor": "chunga over nahuala",
+    "autenticidad": "Every piece leaves the gallery with the name of its weaver and her community.",
+    "aprende": "Learn more",
+    "tema_palma": "From palm to basket",
+    "tema_teje": "How a Hosig Di is woven",
+    "tema_pueblos": "Wounaan and Emberá: two peoples, two languages",
+    "mensaje": "Hello, I saw the basket \"{nombre}\" on your website and I'm interested. Could you tell me more?"
+  },
+  "valores": {
+    "peine": "Peine",
+    "escalera": "Escalera",
+    "geometrico": "Geometric",
+    "figurativo": "Figurative",
+    "mixto": "Mixed",
+    "wounaan": "Wounaan",
+    "embera": "Emberá",
+    "jagua": "Jagua",
+    "achiote": "Achiote",
+    "cocobolo": "Cocobolo"
+  },
+  "descubre": {
+    "antetitulo": "Discover",
+    "titulo": "Learn how to look at a basket",
+    "volver": "← Discover",
+    "dato_curioso": "Did you know?",
+    "meta_titulo": "Everything about Darién baskets · Discover",
+    "meta_texto": "How they are woven, what they are made of, and how to recognize an exceptional Wounaan or Emberá basket."
+  },
+  "nosotros": {
+    "meta_titulo": "Our story · Galería de Artes Indígenas",
+    "meta_texto": "A family gallery that travels to the Darién and works hand in hand with Wounaan and Emberá weavers.",
+    "boton": "Come meet us → Visit us"
+  },
+  "visitanos": {
+    "meta_titulo": "Visit us in Casco Antiguo, Panama",
+    "meta_texto": "Address, hours and contact details for Galería de Artes Indígenas. Come see the baskets in person.",
+    "mapa_titulo": "Map of Galería de Artes Indígenas",
+    "mapa_enlace": "View on Google Maps"
   }
 }

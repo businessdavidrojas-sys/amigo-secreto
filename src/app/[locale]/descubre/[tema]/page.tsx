@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import Lista from "@/components/Lista";
-import { temas } from "@/content/contenido";
+import { contenidoPara, temas } from "@/content/contenido";
 
 // Un artículo por cada tema y por idioma, generados al compilar.
 export function generateStaticParams() {
@@ -13,13 +13,14 @@ export function generateStaticParams() {
 export default async function Tema({ params }: { params: Promise<{ locale: string; tema: string }> }) {
   const { locale, tema: slug } = await params;
   setRequestLocale(locale);
-  const tema = temas.find((t) => t.slug === slug);
+  const t = await getTranslations("descubre");
+  const tema = contenidoPara(locale).temas.find((x) => x.slug === slug);
   if (!tema) notFound();
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
       <Link href={`/${locale}/descubre`} className="text-sm font-semibold text-tierra">
-        ← Descubre
+        {t("volver")}
       </Link>
       <h1 className="mt-6 font-display text-5xl leading-tight">{tema.titulo}</h1>
       <p className="mt-6 text-xl text-texto-suave">{tema.bajada}</p>
@@ -68,7 +69,7 @@ export default async function Tema({ params }: { params: Promise<{ locale: strin
 
       {tema.datoCurioso && (
         <p className="mt-12 bg-tarjeta p-6 text-[17px]">
-          <strong className="font-semibold">Dato curioso:</strong> {tema.datoCurioso}
+          <strong className="font-semibold">{t("dato_curioso")}</strong> {tema.datoCurioso}
         </p>
       )}
 

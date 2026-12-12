@@ -10,7 +10,9 @@
     "visitanos": "Visítanos",
     "abrir": "Menú",
     "cerrar": "Cerrar",
-    "idioma": "Idioma"
+    "idioma": "Idioma",
+    "principal": "Principal",
+    "menu_movil": "Menú móvil"
   },
   "contacto": {
     "ubicacion": "Casco Antiguo, Panamá",
@@ -87,6 +89,28 @@
     "figurativo": "Figurativo",
     "mixto": "Mixto",
     "wounaan": "Wounaan",
-    "embera": "Emberá"
+    "embera": "Emberá",
+    "jagua": "Jagua",
+    "achiote": "Achiote",
+    "cocobolo": "Cocobolo"
+  },
+  "descubre": {
+    "antetitulo": "Descubre",
+    "titulo": "Aprende a mirar una canasta",
+    "volver": "← Descubre",
+    "dato_curioso": "Dato curioso:",
+    "meta_titulo": "Todo sobre las canastas del Darién · Descubre",
+    "meta_texto": "Cómo se tejen, de qué están hechas y cómo reconocer una canasta Wounaan o Emberá excepcional."
+  },
+  "nosotros": {
+    "meta_titulo": "Nuestra historia · Galería de Artes Indígenas",
+    "meta_texto": "Una galería familiar que viaja al Darién y trabaja mano a mano con tejedoras Wounaan y Emberá.",
+    "boton": "Ven a conocernos → Visítanos"
+  },
+  "visitanos": {
+    "meta_titulo": "Visítanos en el Casco Antiguo, Panamá",
+    "meta_texto": "Dirección, horario y contacto de la Galería de Artes Indígenas. Ven a ver las canastas en persona.",
+    "mapa_titulo": "Mapa de la Galería de Artes Indígenas",
+    "mapa_enlace": "Ver en Google Maps"
   }
 }

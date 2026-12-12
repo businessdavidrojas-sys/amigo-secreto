@@ -1,6 +1,8 @@
 // Textos de Descubre, Nosotros y Visítanos, tomados de docs/contenido.md.
-// Solo hay español por ahora; el inglés se agrega cuando el texto esté aprobado.
 // Los datos entre [corchetes] son faltantes y se muestran tal cual.
+// La versión en inglés está en contenido.en.ts; usa contenidoPara(locale).
+
+import { nosotrosEn, temasEn, visitanosEn } from "./contenido.en";
 
 export type Lista = { lead?: string; texto: string }[];
 
@@ -445,3 +447,10 @@ export const visitanos = {
   mapaEnlace: "https://www.google.com/maps/place/?q=place_id:ChIJHxevnzSvrI8RxeLNRY8QalY",
   lejos: "¿No estás en Panamá? Escríbenos por WhatsApp o correo. Te mandamos fotos y medidas de cualquier canasta, y te la enviamos con DHL a donde estés.",
 };
+
+// Textos del idioma pedido; el español es el respaldo.
+export function contenidoPara(locale: string) {
+  return locale === "en"
+    ? { temas: temasEn, nosotros: nosotrosEn, visitanos: visitanosEn }
+    : { temas, nosotros, visitanos };
+}

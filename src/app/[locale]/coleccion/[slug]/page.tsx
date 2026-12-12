@@ -41,7 +41,7 @@ export default async function FichaCanasta({
     [t("medidas"), medidas],
     [t("puntada"), c.puntada ? v(c.puntada) : null],
     [t("diseno"), c.diseno ? v(c.diseno) : null],
-    [t("tintes"), c.tintes.length ? c.tintes.map((x) => x.charAt(0).toUpperCase() + x.slice(1)).join(", ") : null],
+    [t("tintes"), c.tintes.length ? c.tintes.map((x) => (v.has(x) ? v(x) : x)).join(", ") : null],
     [t("fibras"), t("fibras_valor")],
   ];
 

@@ -8,10 +8,12 @@ export default function MenuMovil({
   enlaces,
   abrir,
   cerrar,
+  etiqueta,
 }: {
   enlaces: { href: string; texto: string }[];
   abrir: string;
   cerrar: string;
+  etiqueta: string;
 }) {
   const [abierto, setAbierto] = useState(false);
 
@@ -29,7 +31,7 @@ export default function MenuMovil({
       {abierto && (
         <nav
           id="menu-movil"
-          aria-label="Menú móvil"
+          aria-label={etiqueta}
           className="absolute right-0 top-full z-10 mt-2 flex min-w-56 flex-col border border-jagua/20 bg-tarjeta"
         >
           {enlaces.map((e) => (

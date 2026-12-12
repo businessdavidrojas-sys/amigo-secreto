@@ -1,18 +1,24 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Lista from "@/components/Lista";
-import { nosotros } from "@/content/contenido";
+import { contenidoPara } from "@/content/contenido";
 
-export const metadata: Metadata = {
-  title: "Nuestra historia · Galería de Artes Indígenas",
-  description:
-    "Una galería familiar que viaja al Darién y trabaja mano a mano con tejedoras Wounaan y Emberá.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "nosotros" });
+  return { title: t("meta_titulo"), description: t("meta_texto") };
+}
 
 export default async function Nosotros({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations("nosotros");
+  const { nosotros } = contenidoPara(locale);
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
@@ -33,7 +39,7 @@ export default async function Nosotros({ params }: { params: Promise<{ locale: s
 
       <div className="mt-16">
         <Link href={`/${locale}/visitanos`} className="inline-block bg-tierra px-6 py-4 font-semibold text-arena">
-          Ven a conocernos → Visítanos
+          {t("boton")}
         </Link>
       </div>
     </main>

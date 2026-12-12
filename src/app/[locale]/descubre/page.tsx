@@ -1,22 +1,28 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
-import { temas } from "@/content/contenido";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { contenidoPara } from "@/content/contenido";
 
-export const metadata: Metadata = {
-  title: "Todo sobre las canastas del Darién · Descubre",
-  description:
-    "Cómo se tejen, de qué están hechas y cómo reconocer una canasta Wounaan o Emberá excepcional.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "descubre" });
+  return { title: t("meta_titulo"), description: t("meta_texto") };
+}
 
 export default async function Descubre({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations("descubre");
+  const { temas } = contenidoPara(locale);
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-16">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tierra">Descubre</p>
-      <h1 className="mt-4 font-display text-5xl">Aprende a mirar una canasta</h1>
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tierra">{t("antetitulo")}</p>
+      <h1 className="mt-4 font-display text-5xl">{t("titulo")}</h1>
 
       <ol className="mt-14 grid gap-6 md:grid-cols-2">
         {temas.map((tema, i) => (

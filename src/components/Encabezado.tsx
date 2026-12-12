@@ -29,7 +29,7 @@ export default async function Encabezado({ locale }: { locale: string }) {
         </Link>
 
         <div className="flex items-center gap-6">
-          <nav aria-label="Principal" className="hidden gap-6 text-[15px] md:flex">
+          <nav aria-label={t("principal")} className="hidden gap-6 text-[15px] md:flex">
             {enlaces.map((e) => (
               <Link key={e.href} href={e.href} className="hover:text-tierra">
                 {e.texto}
@@ -48,7 +48,7 @@ export default async function Encabezado({ locale }: { locale: string }) {
             </Link>
           ))}
 
-          <MenuMovil enlaces={enlaces} abrir={t("abrir")} cerrar={t("cerrar")} />
+          <MenuMovil enlaces={enlaces} abrir={t("abrir")} cerrar={t("cerrar")} etiqueta={t("menu_movil")} />
         </div>
       </div>
     </header>

@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
-import { visitanos } from "@/content/contenido";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { contenidoPara } from "@/content/contenido";
 
-export const metadata: Metadata = {
-  title: "Visítanos en el Casco Antiguo, Panamá",
-  description:
-    "Dirección, horario y contacto de la Galería de Artes Indígenas. Ven a ver las canastas en persona.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "visitanos" });
+  return { title: t("meta_titulo"), description: t("meta_texto") };
+}
 
 export default async function Visitanos({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations("visitanos");
+  const { visitanos } = contenidoPara(locale);
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-16">
@@ -29,14 +35,14 @@ export default async function Visitanos({ params }: { params: Promise<{ locale: 
 
         <div>
           <iframe
-            title="Mapa de la Galería de Artes Indígenas"
+            title={t("mapa_titulo")}
             src={visitanos.mapaUrl}
             className="h-80 w-full border-0 bg-tarjeta"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
           <a href={visitanos.mapaEnlace} className="mt-3 inline-block text-sm font-semibold text-tierra underline underline-offset-4">
-            Ver en Google Maps
+            {t("mapa_enlace")}
           </a>
         </div>
       </div>
