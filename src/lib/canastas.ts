@@ -39,7 +39,9 @@ const COLUMNAS =
 // Las fotos se guardan como rutas en Storage; aquí se arma la URL pública.
 function urlFoto(ruta: string | undefined): string | null {
   if (!ruta) return null;
-  return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/canastas/${ruta}`;
+  // Se quita la barra final por si la variable de entorno la trae.
+  const base = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/+$/, "");
+  return `${base}/storage/v1/object/public/canastas/${ruta}`;
 }
 
 // El nombre se guarda en varios idiomas; si falta el pedido, se usa el español.
