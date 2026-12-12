@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Fraunces, Inter } from "next/font/google";
 import { hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import BarraContacto from "@/components/BarraContacto";
 import Encabezado from "@/components/Encabezado";
@@ -15,6 +16,18 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 // Genera /es y /en como páginas estáticas.
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+// Título y descripción por defecto; cada página puede reemplazarlos.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const sitio = await getTranslations({ locale, namespace: "sitio" });
+  const inicio = await getTranslations({ locale, namespace: "inicio" });
+  return { title: sitio("nombre"), description: inicio("texto") };
 }
 
 // Layout raíz de cada idioma: aquí viven <html> y <body>.

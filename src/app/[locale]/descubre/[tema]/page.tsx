@@ -1,9 +1,21 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import Lista from "@/components/Lista";
 import { contenidoPara, temas } from "@/content/contenido";
+
+// El título de la pestaña y de Google es el título del artículo.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; tema: string }>;
+}): Promise<Metadata> {
+  const { locale, tema: slug } = await params;
+  const tema = contenidoPara(locale).temas.find((x) => x.slug === slug);
+  return { title: tema ? `${tema.titulo} · Galería de Artes Indígenas` : "Galería de Artes Indígenas", description: tema?.bajada };
+}
 
 // Un artículo por cada tema y por idioma, generados al compilar.
 export function generateStaticParams() {

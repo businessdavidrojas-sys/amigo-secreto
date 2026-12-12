@@ -1,11 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { canastaPorSlug, canastasSlugs } from "@/lib/canastas";
 
 const WHATSAPP = "https://wa.me/50766590759";
+
+// El título de la pestaña y de Google es el nombre de la canasta.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const c = await canastaPorSlug(slug, locale);
+  return { title: c ? `${c.nombre} · Galería de Artes Indígenas` : "Galería de Artes Indígenas" };
+}
 
 // Genera una ficha por cada canasta y por cada idioma al compilar.
 export async function generateStaticParams() {

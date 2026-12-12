@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
+import CambioIdioma from "./CambioIdioma";
 import MenuMovil from "./MenuMovil";
 
 type Ruta = "" | "/coleccion" | "/descubre" | "/nosotros" | "/visitanos";
@@ -19,7 +19,6 @@ export default async function Encabezado({ locale }: { locale: string }) {
     { ruta: "/visitanos", texto: t("visitanos") },
   ];
   const enlaces = rutas.map((r) => ({ href: `/${locale}${r.ruta}`, texto: r.texto }));
-  const otros = routing.locales.filter((l) => l !== locale);
 
   return (
     <header className="border-b border-jagua/20">
@@ -37,16 +36,7 @@ export default async function Encabezado({ locale }: { locale: string }) {
             ))}
           </nav>
 
-          {otros.map((l) => (
-            <Link
-              key={l}
-              href={`/${l}`}
-              hrefLang={l}
-              className="text-sm font-semibold uppercase tracking-wider text-tierra"
-            >
-              {l}
-            </Link>
-          ))}
+          <CambioIdioma locale={locale} />
 
           <MenuMovil enlaces={enlaces} abrir={t("abrir")} cerrar={t("cerrar")} etiqueta={t("menu_movil")} />
         </div>
