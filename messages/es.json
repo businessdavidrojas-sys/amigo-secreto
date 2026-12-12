@@ -26,5 +26,39 @@
     "linea3": "WhatsApp +507 6659-0759 · @galeriadearteindigena",
     "nota": "Cada canasta está hecha a mano y es única. Las fotos pueden variar ligeramente en color.",
     "derechos": "© [año] Galería de Artes Indígenas"
+  },
+  "inicio": {
+    "antetitulo": "Canastas Wounaan y Emberá del Darién, Panamá",
+    "titular": "Canastas del Darién, de mano en mano.",
+    "texto": "Trabajamos directo con tejedoras Wounaan y Emberá desde 2001. Sin intermediarios: conocemos a cada artesana por su nombre y sabemos de qué río viene cada pieza.",
+    "ver_coleccion": "Ver la colección",
+    "escribenos": "Escríbenos por WhatsApp",
+    "cifra1": "3 años",
+    "cifra1_texto": "puede tomar tejer una de las canastas más grandes",
+    "cifra2": "100",
+    "cifra2_texto": "puntadas por pulgada logran las tejedoras más finas",
+    "cifra3": "0 bocetos",
+    "cifra3_texto": "el diseño completo se planifica de memoria",
+    "cifra4": "1 hectárea",
+    "cifra4_texto": "de selva da fibra para apenas dos canastas pequeñas al año",
+    "piezas_titulo": "Piezas de la colección",
+    "ver_toda": "Ver toda la colección →",
+    "sin_piezas": "Pronto subiremos piezas destacadas.",
+    "cierre_titulo": "Ven a verlas en persona",
+    "cierre_texto": "Una foto no muestra lo fina que es una puntada. Te esperamos en el Casco Antiguo, o escríbenos y te mandamos fotos y medidas de cualquier pieza."
+  },
+  "coleccion": {
+    "titulo": "La colección",
+    "texto": "Cada canasta de esta página la tejió a mano una artesana Wounaan o Emberá del Darién. Ninguna se repite. Te decimos quién la hizo, de qué comunidad viene y con qué la tiñó.",
+    "todas": "Todas",
+    "geometricas": "Geométricas",
+    "figurativas": "Figurativas",
+    "wounaan": "Wounaan",
+    "embera": "Emberá",
+    "pequenas": "Pequeñas",
+    "medianas": "Medianas",
+    "grandes": "Grandes",
+    "disponibles": "Disponibles",
+    "vacia": "Ninguna pieza coincide con estos filtros."
   }
 }
