@@ -110,3 +110,76 @@ export async function canastasColeccion(
   if (error) throw new Error(`No se pudo cargar la colección: ${error.message}`);
   return data.map((f) => aCanasta(f, locale));
 }
+
+export type CanastaDetalle = {
+  slug: string;
+  nombre: string;
+  descripcion: string | null;
+  etnia: Etnia;
+  diseno: Diseno | null;
+  puntada: Puntada | null;
+  altoCm: number | null;
+  diametroCm: number | null;
+  tintes: string[];
+  estado: Canasta["estado"];
+  fotoUrls: string[];
+  tejedora: { nombre: string; comunidad: string | null } | null;
+};
+
+type FilaDetalle = {
+  slug: string;
+  nombre: Record<string, string>;
+  descripcion: Record<string, string>;
+  etnia: Etnia;
+  diseno: Diseno | null;
+  puntada: Puntada | null;
+  alto_cm: number | null;
+  diametro_cm: number | null;
+  tintes: string[];
+  estado: Canasta["estado"];
+  fotos: string[];
+  tejedoras: { nombre: string; comunidad: string | null } | null;
+};
+
+// Todos los slugs, para generar cada ficha al compilar.
+export async function canastasSlugs(): Promise<string[]> {
+  "use cache";
+  cacheTag("canastas");
+
+  const { data, error } = await supabase.from("canastas").select("slug").returns<{ slug: string }[]>();
+  if (error) throw new Error(`No se pudieron cargar los slugs: ${error.message}`);
+  return data.map((f) => f.slug);
+}
+
+// Una canasta completa para su ficha; null si el slug no existe.
+export async function canastaPorSlug(slug: string, locale: string): Promise<CanastaDetalle | null> {
+  "use cache";
+  cacheTag("canastas");
+
+  const { data, error } = await supabase
+    .from("canastas")
+    .select("slug, nombre, descripcion, etnia, diseno, puntada, alto_cm, diametro_cm, tintes, estado, fotos, tejedoras(nombre, comunidad)")
+    .eq("slug", slug)
+    .maybeSingle()
+    .returns<FilaDetalle | null>();
+
+  if (error) throw new Error(`No se pudo cargar la canasta: ${error.message}`);
+  if (!data) return null;
+
+  const descripcion = data.descripcion ? nombreEn(data.descripcion, locale) : "";
+
+  return {
+    slug: data.slug,
+    nombre: nombreEn(data.nombre, locale),
+    descripcion: descripcion || null,
+    etnia: data.etnia,
+    diseno: data.diseno,
+    puntada: data.puntada,
+    altoCm: data.alto_cm,
+    diametroCm: data.diametro_cm,
+    tintes: data.tintes ?? [],
+    estado: data.estado,
+    fotoUrls: (data.fotos ?? []).map((r) => urlFoto(r)).filter((u): u is string => !!u),
+    tejedora: data.tejedoras,
+  };
+}

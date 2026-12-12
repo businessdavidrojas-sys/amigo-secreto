@@ -60,5 +60,33 @@
     "grandes": "Grandes",
     "disponibles": "Disponibles",
     "vacia": "Ninguna pieza coincide con estos filtros."
+  },
+  "ficha": {
+    "volver": "← Volver a la colección",
+    "tejida_por": "Tejida por {tejedora}",
+    "me_interesa": "Me interesa esta canasta",
+    "vendida": "Esta pieza ya encontró casa. Escríbenos y te mostramos canastas parecidas.",
+    "ficha_tecnica": "Ficha técnica",
+    "medidas": "Medidas",
+    "puntada": "Puntada",
+    "diseno": "Diseño",
+    "tintes": "Tintes",
+    "fibras": "Fibras",
+    "fibras_valor": "chunga sobre nahuala",
+    "autenticidad": "Cada pieza sale de la galería con el nombre de su tejedora y su comunidad.",
+    "aprende": "Aprende más",
+    "tema_palma": "De palma a canasta",
+    "tema_teje": "Cómo se teje una Hosig Di",
+    "tema_pueblos": "Wounaan y Emberá: dos pueblos, dos lenguas",
+    "mensaje": "Hola, vi la canasta \"{nombre}\" en su página web y me interesa. ¿Me pueden dar más información?"
+  },
+  "valores": {
+    "peine": "Peine",
+    "escalera": "Escalera",
+    "geometrico": "Geométrico",
+    "figurativo": "Figurativo",
+    "mixto": "Mixto",
+    "wounaan": "Wounaan",
+    "embera": "Emberá"
   }
 }
