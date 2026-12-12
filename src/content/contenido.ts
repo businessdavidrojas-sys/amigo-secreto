@@ -386,7 +386,7 @@ export const temas: Tema[] = [
   },
 ];
 
-// Pendiente: que el señor Erasmo lea y apruebe este texto antes de publicar.
+// Aprobado por el señor Erasmo Rojas.
 export const nosotros = {
   titulo: "Del río Tuira al Casco Antiguo",
   bajada: "Somos una galería familiar que trabaja mano a mano con tejedoras Wounaan y Emberá desde 2001.",
