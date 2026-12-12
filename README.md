@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Galería de Artes Indígenas
 
-## Getting Started
+Sitio web de la Galería de Artes Indígenas (Casco Antiguo, Panamá): Next.js (App Router), Tailwind CSS, next-intl (español e inglés) y Supabase para las canastas y las fotos.
 
-First, run the development server:
+Plan y textos: `docs/plan.md` y `docs/contenido.md`. Propuesta visual: `docs/diseno/propuesta.html`. Esquema de base de datos y reglas de acceso: `supabase/migrations/`.
+
+## Desarrollo
 
 ```bash
+npm install
+cp .env.example .env.local   # y completa las dos variables de Supabase
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre http://localhost:3000 (redirige a `/es` o `/en` según el navegador).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variables de entorno
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Qué es |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto de Supabase |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clave publicable de Supabase (la que sí puede ir en el navegador) |
 
-## Learn More
+Nunca pongas la clave secreta (`service_role`) en estas variables ni en el código.
 
-To learn more about Next.js, take a look at the following resources:
+## Despliegue (Vercel)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. En Vercel, importa este repositorio de GitHub.
+2. En *Environment Variables*, agrega las dos variables de arriba.
+3. Deploy. Cada `git push` a la rama publica una nueva versión.
+4. Cuando haya dominio, agrégalo en *Settings → Domains* y sigue las instrucciones de DNS que muestre Vercel.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Antes de publicar en el dominio final: revisar que no queden piezas de prueba (`PRUEBA ·`) en la base de datos, y que la página Nosotros tenga la aprobación del señor Erasmo.
