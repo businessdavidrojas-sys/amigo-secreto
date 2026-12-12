@@ -44,7 +44,7 @@ export default async function Inicio({
             </a>
           </div>
         </div>
-        <div className="relative aspect-[4/5] bg-tarjeta">
+        <div className="patron relative aspect-[4/5]">
           {principal?.fotoUrl && (
             <Image
               src={principal.fotoUrl}
@@ -59,12 +59,12 @@ export default async function Inicio({
       </section>
 
       {/* Cifras */}
-      <section className="bg-tarjeta py-14">
+      <section className="bg-tierra py-16 text-arena">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-6 md:grid-cols-4">
           {[1, 2, 3, 4].map((n) => (
             <div key={n}>
-              <p className="font-display text-4xl text-tierra md:text-5xl">{t(`cifra${n}`)}</p>
-              <p className="mt-3 text-[15px]">{t(`cifra${n}_texto`)}</p>
+              <p className="font-display text-4xl text-ocre md:text-5xl">{t(`cifra${n}`)}</p>
+              <p className="mt-3 text-[15px] text-tarjeta">{t(`cifra${n}_texto`)}</p>
             </div>
           ))}
         </div>
@@ -88,6 +88,7 @@ export default async function Inicio({
       </section>
 
       {/* Cierre */}
+      <div className="patron h-3" aria-hidden="true" />
       <section className="bg-jagua py-24 text-arena">
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="font-display text-4xl">{t("cierre_titulo")}</h2>

@@ -17,3 +17,12 @@ body {
   background: var(--color-arena);
   color: var(--color-jagua);
 }
+
+/* Relleno de marcador cuando una pieza aún no tiene foto: patrón geométrico
+   sobre color de marca, para que el hueco se vea intencional y no roto. */
+.patron {
+  background-color: var(--color-tierra);
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 18px, rgb(233 178 92 / 0.28) 18px 20px),
+    repeating-linear-gradient(-45deg, transparent 0 18px, rgb(233 178 92 / 0.28) 18px 20px);
+}
