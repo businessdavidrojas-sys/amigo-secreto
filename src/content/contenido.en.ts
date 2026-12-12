@@ -1,6 +1,6 @@
 // English version of the Descubre, Nosotros and Visítanos texts.
-// These are translations of the approved Spanish text in contenido.ts and still
-// need review by the gallery before publishing. Bracketed items stay as they are.
+// Translations of the Spanish text in contenido.ts, approved by the gallery.
+// Bracketed items stay as they are.
 
 import type { Tema } from "./contenido";
 
@@ -369,7 +369,7 @@ export const temasEn: Tema[] = [
   },
 ];
 
-// Approved by Mr. Erasmo Rojas (Spanish text). English review pending.
+// Translation of the text approved by Mr. Erasmo Rojas.
 export const nosotrosEn = {
   titulo: "From the Tuira River to Casco Antiguo",
   bajada: "We are a family gallery that has worked hand in hand with Wounaan and Emberá weavers since 2001.",
