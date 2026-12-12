@@ -20,7 +20,7 @@ export default async function Visitanos({ params }: { params: Promise<{ locale: 
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-16">
-      <h1 className="font-display text-5xl leading-tight">{visitanos.titulo}</h1>
+      <h1 className="font-display text-4xl md:text-6xl leading-tight">{visitanos.titulo}</h1>
       <p className="mt-6 max-w-2xl text-lg text-texto-suave">{visitanos.texto}</p>
 
       <div className="mt-12 grid gap-12 md:grid-cols-2">

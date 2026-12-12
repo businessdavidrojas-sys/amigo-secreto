@@ -80,7 +80,9 @@
     "tema_palma": "De palma a canasta",
     "tema_teje": "Cómo se teje una Hosig Di",
     "tema_pueblos": "Wounaan y Emberá: dos pueblos, dos lenguas",
-    "mensaje": "Hola, vi la canasta \"{nombre}\" en su página web y me interesa. ¿Me pueden dar más información?"
+    "mensaje": "Hola, vi la canasta \"{nombre}\" en su página web y me interesa. ¿Me pueden dar más información?",
+    "ampliar": "Pasa el cursor o toca la foto para ver la puntada de cerca.",
+    "cerrar": "Cerrar"
   },
   "valores": {
     "peine": "Peine",
@@ -98,7 +100,7 @@
     "antetitulo": "Descubre",
     "titulo": "Aprende a mirar una canasta",
     "volver": "← Descubre",
-    "dato_curioso": "Dato curioso:",
+    "dato_curioso": "Dato curioso",
     "meta_titulo": "Todo sobre las canastas del Darién · Descubre",
     "meta_texto": "Cómo se tejen, de qué están hechas y cómo reconocer una canasta Wounaan o Emberá excepcional."
   },

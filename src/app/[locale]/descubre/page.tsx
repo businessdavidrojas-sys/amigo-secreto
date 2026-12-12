@@ -22,13 +22,13 @@ export default async function Descubre({ params }: { params: Promise<{ locale: s
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-16">
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tierra">{t("antetitulo")}</p>
-      <h1 className="mt-4 font-display text-5xl">{t("titulo")}</h1>
+      <h1 className="mt-4 font-display text-4xl md:text-6xl">{t("titulo")}</h1>
 
       <ol className="mt-14 grid gap-6 md:grid-cols-2">
         {temas.map((tema, i) => (
-          <li key={tema.slug}>
+          <li key={tema.slug} className="aparecer">
             <Link href={`/${locale}/descubre/${tema.slug}`} className="block h-full bg-tarjeta p-7 hover:bg-[#dfd0b2]">
-              <span className="text-sm font-semibold text-tierra">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-display text-4xl text-tierra">{String(i + 1).padStart(2, "0")}</span>
               <h2 className="mt-2 font-display text-2xl leading-snug">{tema.titulo}</h2>
               <p className="mt-3 text-texto-suave">{tema.bajada}</p>
             </Link>

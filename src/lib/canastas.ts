@@ -15,6 +15,7 @@ export type Canasta = {
   diametroCm: number | null;
   estado: "disponible" | "reservada" | "vendida";
   fotoUrl: string | null;
+  fotoUrl2: string | null;
   tejedora: string | null;
   destacada: boolean;
 };
@@ -60,6 +61,7 @@ function aCanasta(f: Fila, locale: string): Canasta {
     diametroCm: f.diametro_cm,
     estado: f.estado,
     fotoUrl: urlFoto(f.fotos[0]),
+    fotoUrl2: urlFoto(f.fotos[1]),
     tejedora: f.tejedoras?.nombre ?? null,
     destacada: f.destacada,
   };

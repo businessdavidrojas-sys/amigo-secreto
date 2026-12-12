@@ -35,7 +35,7 @@ export default async function Coleccion({
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-16">
-      <h1 className="font-display text-5xl">{t("titulo")}</h1>
+      <h1 className="font-display text-4xl md:text-6xl">{t("titulo")}</h1>
       <p className="mt-5 max-w-2xl text-lg text-texto-suave">{t("texto")}</p>
       <Suspense fallback={null}>
         <Resultados locale={locale} busqueda={searchParams} />

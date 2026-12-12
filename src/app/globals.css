@@ -16,6 +16,7 @@
 body {
   background: var(--color-arena);
   color: var(--color-jagua);
+  overflow-x: clip; /* las bandas a todo el ancho no crean barra horizontal */
 }
 
 /* Relleno de marcador cuando una pieza aún no tiene foto: patrón geométrico
@@ -25,4 +26,27 @@ body {
   background-image:
     repeating-linear-gradient(45deg, transparent 0 18px, rgb(233 178 92 / 0.28) 18px 20px),
     repeating-linear-gradient(-45deg, transparent 0 18px, rgb(233 178 92 / 0.28) 18px 20px);
+}
+
+/* Aparición suave al bajar. Solo en navegadores que lo soportan y para quien
+   no pidió reducir el movimiento; sin JavaScript. */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .aparecer {
+      animation: aparecer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
 }

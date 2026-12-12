@@ -22,7 +22,7 @@ export default async function Nosotros({ params }: { params: Promise<{ locale: s
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
-      <h1 className="font-display text-5xl leading-tight">{nosotros.titulo}</h1>
+      <h1 className="font-display text-4xl md:text-6xl leading-tight">{nosotros.titulo}</h1>
       <p className="mt-6 text-xl text-texto-suave">{nosotros.bajada}</p>
 
       <div className="mt-12 space-y-12">

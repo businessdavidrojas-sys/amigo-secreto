@@ -80,7 +80,9 @@
     "tema_palma": "From palm to basket",
     "tema_teje": "How a Hosig Di is woven",
     "tema_pueblos": "Wounaan and Emberá: two peoples, two languages",
-    "mensaje": "Hello, I saw the basket \"{nombre}\" on your website and I'm interested. Could you tell me more?"
+    "mensaje": "Hello, I saw the basket \"{nombre}\" on your website and I'm interested. Could you tell me more?",
+    "ampliar": "Hover over or tap the photo to see the stitches up close.",
+    "cerrar": "Close"
   },
   "valores": {
     "peine": "Peine",

@@ -6,11 +6,12 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import BarraContacto from "@/components/BarraContacto";
+import BotonWhatsApp from "@/components/BotonWhatsApp";
 import Encabezado from "@/components/Encabezado";
 import PiePagina from "@/components/PiePagina";
 import "../globals.css";
 
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], style: ["normal", "italic"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 // Genera /es y /en como páginas estáticas.
@@ -51,6 +52,7 @@ export default async function LocaleLayout({
         <Encabezado locale={locale} />
         <div className="flex flex-1 flex-col">{children}</div>
         <PiePagina />
+        <BotonWhatsApp />
       </body>
     </html>
   );

@@ -10,6 +10,7 @@ export type TarjetaCanastaDatos = {
   altoCm?: number | null;
   diametroCm?: number | null;
   fotoUrl?: string | null;
+  fotoUrl2?: string | null;
   estado: "disponible" | "reservada" | "vendida";
 };
 
@@ -27,7 +28,7 @@ export default async function TarjetaCanasta({
     datos.altoCm && datos.diametroCm ? `${datos.altoCm} × ${datos.diametroCm} cm` : null;
 
   return (
-    <Link href={`/${locale}/coleccion/${datos.slug}`} className="group block">
+    <Link href={`/${locale}/coleccion/${datos.slug}`} className="aparecer group block">
       <div className="relative aspect-square overflow-hidden bg-tarjeta">
         {datos.fotoUrl ? (
           <Image
@@ -43,6 +44,16 @@ export default async function TarjetaCanasta({
               {v(datos.etnia)}
             </span>
           </div>
+        )}
+        {/* Segunda foto al pasar el cursor, si la pieza tiene más de una. */}
+        {datos.fotoUrl && datos.fotoUrl2 && (
+          <Image
+            src={datos.fotoUrl2}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          />
         )}
       </div>
       <h3 className="mt-4 font-display text-xl">{datos.nombre}</h3>

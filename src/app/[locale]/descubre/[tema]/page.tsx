@@ -34,13 +34,16 @@ export default async function Tema({ params }: { params: Promise<{ locale: strin
       <Link href={`/${locale}/descubre`} className="text-sm font-semibold text-tierra">
         {t("volver")}
       </Link>
-      <h1 className="mt-6 font-display text-5xl leading-tight">{tema.titulo}</h1>
+      <h1 className="mt-6 font-display text-4xl md:text-6xl leading-tight">{tema.titulo}</h1>
       <p className="mt-6 text-xl text-texto-suave">{tema.bajada}</p>
 
+      {/* La cifra del artículo, en una banda a todo el ancho. */}
       {tema.cifra && (
-        <div className="mt-10 border-l-4 border-ocre bg-tarjeta p-7">
-          <p className="font-display text-4xl text-tierra">{tema.cifra.valor}</p>
-          <p className="mt-2">{tema.cifra.texto}</p>
+        <div className="relative left-1/2 mt-12 w-screen -translate-x-1/2 bg-tierra py-14 text-arena">
+          <div className="mx-auto max-w-3xl px-6">
+            <p className="font-display text-5xl leading-none text-ocre md:text-7xl">{tema.cifra.valor}</p>
+            <p className="mt-4 max-w-xl text-lg text-tarjeta">{tema.cifra.texto}</p>
+          </div>
         </div>
       )}
 
@@ -80,9 +83,10 @@ export default async function Tema({ params }: { params: Promise<{ locale: strin
       )}
 
       {tema.datoCurioso && (
-        <p className="mt-12 bg-tarjeta p-6 text-[17px]">
-          <strong className="font-semibold">{t("dato_curioso")}</strong> {tema.datoCurioso}
-        </p>
+        <aside className="aparecer mt-12 border-l-4 border-ocre bg-jagua p-7 text-arena">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ocre">{t("dato_curioso")}</p>
+          <p className="mt-3 text-[17px] leading-relaxed">{tema.datoCurioso}</p>
+        </aside>
       )}
 
       <div className="mt-14 flex flex-wrap gap-6">

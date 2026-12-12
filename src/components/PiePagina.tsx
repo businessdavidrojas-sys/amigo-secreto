@@ -5,8 +5,8 @@ export default async function PiePagina() {
   const t = await getTranslations("pie");
 
   return (
-    <footer className="mt-24 border-t border-jagua/20">
-      <div className="mx-auto max-w-6xl space-y-2 px-6 py-10 text-sm text-texto-suave">
+    <footer className="border-t border-jagua/20">
+      <div className="mx-auto max-w-6xl space-y-2 px-6 pb-28 pt-10 text-sm md:pb-10 text-texto-suave">
         <p>{t("linea1")}</p>
         <p>{t("linea2")}</p>
         <p>{t("linea3")}</p>

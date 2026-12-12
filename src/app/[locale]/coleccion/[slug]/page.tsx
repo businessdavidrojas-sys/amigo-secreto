@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import GaleriaFicha from "@/components/GaleriaFicha";
 import { canastaPorSlug, canastasSlugs } from "@/lib/canastas";
 
 const WHATSAPP = "https://wa.me/50766590759";
@@ -65,22 +65,7 @@ export default async function FichaCanasta({
 
       <div className="mt-8 grid gap-12 md:grid-cols-2">
         {/* Fotos */}
-        <div>
-          <div className="relative aspect-square bg-tarjeta">
-            {c.fotoUrls[0] && (
-              <Image src={c.fotoUrls[0]} alt={c.nombre} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-            )}
-          </div>
-          {c.fotoUrls.length > 1 && (
-            <div className="mt-3 grid grid-cols-4 gap-3">
-              {c.fotoUrls.slice(1).map((url, i) => (
-                <div key={url} className="relative aspect-square bg-tarjeta">
-                  <Image src={url} alt={`${c.nombre} ${i + 2}`} fill sizes="25vw" className="object-cover" />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <GaleriaFicha fotos={c.fotoUrls} alt={c.nombre} pista={t("ampliar")} cerrar={t("cerrar")} />
 
         {/* Datos */}
         <div>
