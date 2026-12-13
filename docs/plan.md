@@ -1,4 +1,4 @@
-# Plan de la página web — Galería de Artes Indígenas
+# Plan de la página web — Galería de Arte Indígena
 
 Dec 11, 2026 · @David
 
@@ -145,4 +145,4 @@ Orden de trabajo:
 
 Mensaje para arrancar (copiar tal cual en Claude Code, junto con este documento):
 
-> Vamos a construir la página web de la Galería de Artes Indígenas según docs/plan.md. Todos los textos de la página están en docs/contenido.md: úsalos tal cual y no inventes datos; lo que está entre corchetes se queda como está. Empieza por el paso 1 y el paso 2 del arranque: crea el proyecto de Next.js con TypeScript, Tailwind y next-intl (español e inglés), y escribe el SQL de las tablas `canastas` y `tejedoras` con sus reglas de acceso para Supabase. Explícame cada paso, porque quiero entender lo que se hace.
+> Vamos a construir la página web de la Galería de Arte Indígena según docs/plan.md. Todos los textos de la página están en docs/contenido.md: úsalos tal cual y no inventes datos; lo que está entre corchetes se queda como está. Empieza por el paso 1 y el paso 2 del arranque: crea el proyecto de Next.js con TypeScript, Tailwind y next-intl (español e inglés), y escribe el SQL de las tablas `canastas` y `tejedoras` con sus reglas de acceso para Supabase. Explícame cada paso, porque quiero entender lo que se hace.

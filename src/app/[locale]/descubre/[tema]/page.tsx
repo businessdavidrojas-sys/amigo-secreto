@@ -19,9 +19,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, tema: slug } = await params;
   const tema = contenidoPara(locale).temas.find((x) => x.slug === slug);
-  if (!tema) return { title: "Galería de Artes Indígenas" };
+  if (!tema) return { title: "Galería de Arte Indígena" };
   return metadatosPagina(locale, `/descubre/${slug}`, {
-    titulo: `${tema.titulo} · Galería de Artes Indígenas`,
+    titulo: `${tema.titulo} · Galería de Arte Indígena`,
     descripcion: tema.bajada,
   });
 }

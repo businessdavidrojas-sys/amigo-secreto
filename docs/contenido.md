@@ -1,4 +1,4 @@
-# Contenido de la página web — Galería de Artes Indígenas
+# Contenido de la página web — Galería de Arte Indígena
 
 Dec 11, 2026 · @David
 
@@ -409,21 +409,21 @@ Muy pronto vamos a presentar aquí a las tejedoras con su nombre, su comunidad y
 
 **Pie de página**
 
-- Galería de Artes Indígenas · Canastas Wounaan y Emberá del Darién
+- Galería de Arte Indígena · Canastas Wounaan y Emberá del Darién
 - Casco Antiguo, Panamá · Todos los días, 9:00 a. m. – 7:00 p. m. · Envíos a todo el mundo con DHL
 - WhatsApp +507 6659-0759 · \[correo\] · @galeriadearteindigena
 - Cada canasta está hecha a mano y es única. Las fotos pueden variar ligeramente en color.
-- © \[año\] Galería de Artes Indígenas
+- © \[año\] Galería de Arte Indígena
 
 **Títulos y descripciones para Google** *(máximo \~60 caracteres el título y \~155 la descripción)*
 
 | Página | Título | Descripción |
 | --- | --- | --- |
-| Inicio | Canastas Wounaan y Emberá · Galería de Artes Indígenas | Canastas Hosig Di tejidas a mano en el Darién. Trabajamos directo con las tejedoras desde el Casco Antiguo de Panamá. |
+| Inicio | Canastas Wounaan y Emberá · Galería de Arte Indígena | Canastas Hosig Di tejidas a mano en el Darién. Trabajamos directo con las tejedoras desde el Casco Antiguo de Panamá. |
 | Colección | Colección de canastas Hosig Di · Hechas en Panamá | Canastas únicas de chunga y tintes naturales, con el nombre de su tejedora y su comunidad. Consulta por WhatsApp. |
 | Descubre | Todo sobre las canastas del Darién · Descubre | Cómo se tejen, de qué están hechas y cómo reconocer una canasta Wounaan o Emberá excepcional. |
-| Nosotros | Nuestra historia · Galería de Artes Indígenas | Una galería familiar que viaja al Darién y trabaja mano a mano con tejedoras Wounaan y Emberá. |
-| Visítanos | Visítanos en el Casco Antiguo, Panamá | Dirección, horario y contacto de la Galería de Artes Indígenas. Ven a ver las canastas en persona. |
+| Nosotros | Nuestra historia · Galería de Arte Indígena | Una galería familiar que viaja al Darién y trabaja mano a mano con tejedoras Wounaan y Emberá. |
+| Visítanos | Visítanos en el Casco Antiguo, Panamá | Dirección, horario y contacto de la Galería de Arte Indígena. Ven a ver las canastas en persona. |
 
 **Textos alternativos de fotos (accesibilidad)**\
 Describir qué se ve, sin "imagen de": *Canasta Wounaan con dos guacamayas rojas sobre fondo crema, tejida por \[nombre\].*

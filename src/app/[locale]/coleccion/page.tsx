@@ -21,7 +21,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "coleccion" });
   return metadatosPagina(locale, "/coleccion", {
-    titulo: `${t("titulo")} · Galería de Artes Indígenas`,
+    titulo: `${t("titulo")} · Galería de Arte Indígena`,
     descripcion: t("texto"),
   });
 }

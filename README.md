@@ -1,6 +1,6 @@
-# Galería de Artes Indígenas
+# Galería de Arte Indígena
 
-Sitio web de la Galería de Artes Indígenas (Casco Antiguo, Panamá): Next.js (App Router), Tailwind CSS, next-intl (español e inglés) y Supabase para las canastas y las fotos.
+Sitio web de la Galería de Arte Indígena (Casco Antiguo, Panamá): Next.js (App Router), Tailwind CSS, next-intl (español e inglés) y Supabase para las canastas y las fotos.
 
 Plan y textos: `docs/plan.md` y `docs/contenido.md`. Propuesta visual: `docs/diseno/propuesta.html`. Esquema de base de datos y reglas de acceso: `supabase/migrations/`.
 

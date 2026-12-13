@@ -20,10 +20,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   const c = await canastaPorSlug(slug, locale);
-  if (!c) return { title: "Galería de Artes Indígenas" };
+  if (!c) return { title: "Galería de Arte Indígena" };
   const t = await getTranslations({ locale, namespace: "ficha" });
   return metadatosPagina(locale, `/coleccion/${slug}`, {
-    titulo: `${c.nombre} · Galería de Artes Indígenas`,
+    titulo: `${c.nombre} · Galería de Arte Indígena`,
     descripcion: c.descripcion ?? t("autenticidad"),
     imagen: c.fotoUrls[0],
   });

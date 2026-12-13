@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
 import { canastasDestacadas } from "./canastas";
 
-const NOMBRE = "Galería de Artes Indígenas";
+const NOMBRE = "Galería de Arte Indígena";
 
 // URL pública del sitio. Con dominio propio se define NEXT_PUBLIC_SITE_URL;
 // si no, se usa la URL de producción que Vercel da al compilar.

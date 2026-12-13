@@ -1,6 +1,6 @@
 {
   "sitio": {
-    "nombre": "Galería de Artes Indígenas"
+    "nombre": "Galería de Arte Indígena"
   },
   "menu": {
     "inicio": "Home",
@@ -26,10 +26,10 @@
     "disponible": "Available"
   },
   "pie": {
-    "linea1": "Galería de Artes Indígenas · Wounaan and Emberá baskets from the Darién",
+    "linea1": "Galería de Arte Indígena · Wounaan and Emberá baskets from the Darién",
     "linea2": "Casco Antiguo, Panama · Open every day, 9:00 a.m. – 7:00 p.m. · Worldwide shipping with DHL",
     "nota": "Every basket is handmade and one of a kind. Photos may vary slightly in color.",
-    "derechos": "© [año] Galería de Artes Indígenas",
+    "derechos": "© [año] Galería de Arte Indígena",
     "instagram": "@galeriadearteindigena"
   },
   "inicio": {
@@ -134,7 +134,7 @@
     "leer": "Read →"
   },
   "nosotros": {
-    "meta_titulo": "Our story · Galería de Artes Indígenas",
+    "meta_titulo": "Our story · Galería de Arte Indígena",
     "meta_texto": "A family gallery that travels to the Darién and works hand in hand with Wounaan and Emberá weavers.",
     "boton": "Come meet us → Visit us",
     "antetitulo": "About us",
@@ -146,8 +146,15 @@
   },
   "visitanos": {
     "meta_titulo": "Visit us in Casco Antiguo, Panama",
-    "meta_texto": "Address, hours and contact details for Galería de Artes Indígenas. Come see the baskets in person.",
-    "mapa_titulo": "Map of Galería de Artes Indígenas",
-    "mapa_enlace": "View on Google Maps"
+    "meta_texto": "Address, hours and contact details for Galería de Arte Indígena. Come see the baskets in person.",
+    "mapa_titulo": "Map of Galería de Arte Indígena",
+    "mapa_enlace": "View on Google Maps",
+    "antetitulo": "Visit us",
+    "abierto": "Open now",
+    "cerrado": "Closed now · we open at 9:00 a.m.",
+    "como_llegar": "Get directions",
+    "whatsapp": "Message us on WhatsApp",
+    "antes": "Before you come",
+    "datos": "Store details"
   }
 }

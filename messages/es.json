@@ -1,6 +1,6 @@
 {
   "sitio": {
-    "nombre": "Galería de Artes Indígenas"
+    "nombre": "Galería de Arte Indígena"
   },
   "menu": {
     "inicio": "Inicio",
@@ -26,10 +26,10 @@
     "disponible": "Disponible"
   },
   "pie": {
-    "linea1": "Galería de Artes Indígenas · Canastas Wounaan y Emberá del Darién",
+    "linea1": "Galería de Arte Indígena · Canastas Wounaan y Emberá del Darién",
     "linea2": "Casco Antiguo, Panamá · Todos los días, 9:00 a. m. – 7:00 p. m. · Envíos a todo el mundo con DHL",
     "nota": "Cada canasta está hecha a mano y es única. Las fotos pueden variar ligeramente en color.",
-    "derechos": "© [año] Galería de Artes Indígenas",
+    "derechos": "© [año] Galería de Arte Indígena",
     "instagram": "@galeriadearteindigena"
   },
   "inicio": {
@@ -134,7 +134,7 @@
     "leer": "Leer →"
   },
   "nosotros": {
-    "meta_titulo": "Nuestra historia · Galería de Artes Indígenas",
+    "meta_titulo": "Nuestra historia · Galería de Arte Indígena",
     "meta_texto": "Una galería familiar que viaja al Darién y trabaja mano a mano con tejedoras Wounaan y Emberá.",
     "boton": "Ven a conocernos → Visítanos",
     "antetitulo": "Nosotros",
@@ -146,8 +146,15 @@
   },
   "visitanos": {
     "meta_titulo": "Visítanos en el Casco Antiguo, Panamá",
-    "meta_texto": "Dirección, horario y contacto de la Galería de Artes Indígenas. Ven a ver las canastas en persona.",
-    "mapa_titulo": "Mapa de la Galería de Artes Indígenas",
-    "mapa_enlace": "Ver en Google Maps"
+    "meta_texto": "Dirección, horario y contacto de la Galería de Arte Indígena. Ven a ver las canastas en persona.",
+    "mapa_titulo": "Mapa de la Galería de Arte Indígena",
+    "mapa_enlace": "Ver en Google Maps",
+    "antetitulo": "Visítanos",
+    "abierto": "Abierto ahora",
+    "cerrado": "Cerrado ahora · abrimos a las 9:00 a. m.",
+    "como_llegar": "Cómo llegar",
+    "whatsapp": "Escribir por WhatsApp",
+    "antes": "Antes de venir",
+    "datos": "Datos de la tienda"
   }
 }
