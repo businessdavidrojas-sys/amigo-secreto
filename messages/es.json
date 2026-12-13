@@ -131,7 +131,15 @@
     "anterior": "Anterior",
     "siguiente": "Siguiente",
     "piezas": "Piezas de la colección",
-    "leer": "Leer →"
+    "leer": "Leer →",
+    "escala_titulo": "Así se ve la diferencia en una pulgada",
+    "escala_nota": "Cada raya es una puntada, a escala dentro de una pulgada (2.5 cm).",
+    "escala_buena": "Una buena canasta",
+    "escala_muchas": "Muchas llegan",
+    "escala_pocas": "Unas pocas tejedoras",
+    "puntadas": "{n} puntadas",
+    "revisa": "Revisa tu canasta punto por punto",
+    "marcados": "{n} de {total} revisados"
   },
   "nosotros": {
     "meta_titulo": "Nuestra historia · Galería de Arte Indígena",
