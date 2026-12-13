@@ -19,10 +19,14 @@ export default async function TarjetaCanasta({
   datos,
   locale,
   nivel = "h3",
+  // Ancho de la foto en pantalla, para que el navegador baje el tamaño justo.
+  // Por defecto: tira deslizable en el celular (78 %), tres columnas en escritorio.
+  sizes = "(min-width: 768px) 33vw, (min-width: 640px) 45vw, 78vw",
 }: {
   datos: TarjetaCanastaDatos;
   locale: string;
   nivel?: "h2" | "h3";
+  sizes?: string;
 }) {
   const t = await getTranslations("tarjeta");
   const v = await getTranslations("valores");
@@ -38,7 +42,7 @@ export default async function TarjetaCanasta({
             src={datos.fotoUrl}
             alt={datos.nombre}
             fill
-            sizes="(min-width: 768px) 33vw, 100vw"
+            sizes={sizes}
             className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           />
         ) : (
@@ -54,7 +58,7 @@ export default async function TarjetaCanasta({
             src={datos.fotoUrl2}
             alt=""
             fill
-            sizes="(min-width: 768px) 33vw, 100vw"
+            sizes={sizes}
             className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
         )}

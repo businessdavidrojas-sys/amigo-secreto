@@ -166,7 +166,7 @@ async function Resultados({ locale, busqueda }: { locale: string; busqueda: Busq
 
   const items = piezas.map((c) => (
     <li key={c.slug}>
-      <TarjetaCanasta datos={c} locale={locale} nivel="h2" />
+      <TarjetaCanasta datos={c} locale={locale} nivel="h2" sizes="(min-width: 1024px) 33vw, 50vw" />
     </li>
   ));
   // La historia va después de la segunda pieza (o al final si hay menos).

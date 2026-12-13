@@ -151,7 +151,7 @@ export default async function Inicio({
                       src={p.foto}
                       alt=""
                       fill
-                      sizes="(min-width: 768px) 25vw, 78vw"
+                      sizes="(min-width: 768px) 25vw, (min-width: 640px) 45vw, 78vw"
                       className="-z-10 object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   ) : (
