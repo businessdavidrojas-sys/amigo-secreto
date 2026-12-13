@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import Compartir from "@/components/Compartir";
 import GaleriaFicha from "@/components/GaleriaFicha";
 import TarjetaCanasta from "@/components/TarjetaCanasta";
+import { TuCompraCorta } from "@/components/TuCompra";
 import { contenidoPara } from "@/content/contenido";
 import { canastaPorSlug, canastasColeccion, canastasSlugs } from "@/lib/canastas";
 import { metadatosPagina, urlSitio } from "@/lib/sitio";
@@ -194,6 +195,10 @@ export default async function FichaCanasta({
                 </li>
               ))}
             </ul>
+
+            <div className="mt-8">
+              <TuCompraCorta locale={locale} />
+            </div>
           </div>
         </div>
       </div>

@@ -115,15 +115,27 @@ export default async function Tema({ params }: { params: Promise<{ locale: strin
 
         <article className="max-w-3xl lg:col-start-2">
           <div className="space-y-12">
-            {tema.secciones.map((s) => (
-              <section key={s.titulo} id={idSeccion(s.titulo)} className="scroll-mt-28">
-                <h2 className="font-display text-2xl md:text-3xl">{s.titulo}</h2>
-                {s.parrafos.map((p, j) => (
-                  <p key={j} className="mt-4 text-[17px] leading-relaxed">{p}</p>
-                ))}
-                {s.lista && <Lista items={s.lista} />}
-              </section>
-            ))}
+            {tema.secciones.map((s, k) => {
+              // En el artículo de las tejedoras, "Lo que significa tu compra" cierra destacado.
+              const destacada = slug === "las-mujeres-detras-de-cada-pieza" && k === tema.secciones.length - 1;
+              return (
+                <section
+                  key={s.titulo}
+                  id={idSeccion(s.titulo)}
+                  className={`scroll-mt-28 ${destacada ? "bg-ocre p-8 text-jagua md:p-10" : ""}`}
+                >
+                  <h2 className={destacada ? "text-xs font-semibold uppercase tracking-[0.14em]" : "font-display text-2xl md:text-3xl"}>
+                    {s.titulo}
+                  </h2>
+                  {s.parrafos.map((p, j) => (
+                    <p key={j} className={destacada ? "mt-4 font-display text-2xl leading-snug md:text-3xl" : "mt-4 text-[17px] leading-relaxed"}>
+                      {p}
+                    </p>
+                  ))}
+                  {s.lista && <Lista items={s.lista} />}
+                </section>
+              );
+            })}
           </div>
 
           {tema.tabla && (

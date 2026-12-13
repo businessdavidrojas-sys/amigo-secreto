@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import TarjetaCanasta from "@/components/TarjetaCanasta";
+import TuCompra from "@/components/TuCompra";
 import { contenidoPara } from "@/content/contenido";
 import { canastasColeccion, canastasDestacadas, type FiltrosColeccion } from "@/lib/canastas";
 import { metadatosPagina } from "@/lib/sitio";
@@ -190,6 +191,9 @@ export default async function Inicio({
           </div>
         )}
       </section>
+
+      {/* 4b. Lo que significa tu compra */}
+      <TuCompra locale={locale} />
 
       {/* 5. Nuestra historia, en corto */}
       <section id="historia" className="scroll-mt-20 bg-jagua py-24 text-arena">

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import TarjetaCanasta from "@/components/TarjetaCanasta";
+import TuCompra from "@/components/TuCompra";
 import { contenidoPara } from "@/content/contenido";
 import { canastasColeccion, type Diseno, type Etnia, type FiltrosColeccion } from "@/lib/canastas";
 import { metadatosPagina } from "@/lib/sitio";
@@ -63,8 +64,13 @@ export default async function Coleccion({
         <Resultados locale={locale} busqueda={searchParams} />
       </Suspense>
 
+      {/* Lo que significa tu compra */}
+      <div className="mt-24">
+        <TuCompra locale={locale} puntos={false} />
+      </div>
+
       {/* Cierre: quien no encuentra su pieza, escribe */}
-      <section className="mt-24 bg-jagua py-20 text-arena">
+      <section className="bg-jagua py-20 text-arena">
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="font-display text-4xl md:text-5xl">{inicio("cierre_titulo")}</h2>
           <p className="mt-5 max-w-xl text-tarjeta">{inicio("cierre_texto")}</p>

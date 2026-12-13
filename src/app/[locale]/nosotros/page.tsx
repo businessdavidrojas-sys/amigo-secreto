@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import TuCompra from "@/components/TuCompra";
 import { contenidoPara } from "@/content/contenido";
 import { metadatosPagina } from "@/lib/sitio";
 
@@ -103,6 +104,9 @@ export default async function Nosotros({ params }: { params: Promise<{ locale: s
           </ol>
         </div>
       </section>
+
+      {/* Lo que significa tu compra. */}
+      <TuCompra locale={locale} puntos={false} />
 
       {/* El libro. */}
       <section aria-labelledby="libro" className="bg-tierra text-arena">
