@@ -22,7 +22,8 @@
   },
   "tarjeta": {
     "vendida": "Sold",
-    "reservada": "Reserved"
+    "reservada": "Reserved",
+    "disponible": "Available"
   },
   "pie": {
     "linea1": "Galería de Artes Indígenas · Wounaan and Emberá baskets from the Darién",
@@ -93,7 +94,13 @@
     "tema_pueblos": "Wounaan and Emberá: two peoples, two languages",
     "mensaje": "Hello, I saw the basket \"{nombre}\" on your website and I'm interested. Could you tell me more?",
     "ampliar": "Hover over or tap the photo to see the stitches up close.",
-    "cerrar": "Close"
+    "cerrar": "Close",
+    "como_se_hizo": "How this piece was made",
+    "relacionadas": "You may also like",
+    "compartir": "Share",
+    "copiado": "Link copied",
+    "ruta": "Breadcrumb",
+    "leer": "Read more"
   },
   "valores": {
     "peine": "Peine",

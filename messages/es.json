@@ -22,7 +22,8 @@
   },
   "tarjeta": {
     "vendida": "Vendida",
-    "reservada": "Reservada"
+    "reservada": "Reservada",
+    "disponible": "Disponible"
   },
   "pie": {
     "linea1": "Galería de Artes Indígenas · Canastas Wounaan y Emberá del Darién",
@@ -93,7 +94,13 @@
     "tema_pueblos": "Wounaan y Emberá: dos pueblos, dos lenguas",
     "mensaje": "Hola, vi la canasta \"{nombre}\" en su página web y me interesa. ¿Me pueden dar más información?",
     "ampliar": "Pasa el cursor o toca la foto para ver la puntada de cerca.",
-    "cerrar": "Cerrar"
+    "cerrar": "Cerrar",
+    "como_se_hizo": "Cómo se hizo esta pieza",
+    "relacionadas": "También te puede gustar",
+    "compartir": "Compartir",
+    "copiado": "Enlace copiado",
+    "ruta": "Ruta de navegación",
+    "leer": "Leer más"
   },
   "valores": {
     "peine": "Peine",

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Fotos de la ficha. Con el ratón, la foto se amplía donde está el cursor para
 // ver la puntada; al tocar o hacer clic se abre a pantalla completa.
@@ -19,6 +19,9 @@ export default function GaleriaFicha({
   const [actual, setActual] = useState(0);
   const [origen, setOrigen] = useState<string | null>(null);
   const [abierta, setAbierta] = useState(false);
+  const inicioX = useRef<number | null>(null);
+  const deslizo = useRef(false);
+  const mover = (paso: number) => setActual((a) => (a + paso + fotos.length) % fotos.length);
 
   // Pantalla completa: Esc cierra y la página de fondo no se desplaza.
   useEffect(() => {
@@ -41,7 +44,26 @@ export default function GaleriaFicha({
     <div>
       <button
         type="button"
-        onClick={() => setAbierta(true)}
+        onClick={() => {
+          // Tras deslizar con el dedo no se abre la pantalla completa.
+          if (deslizo.current) {
+            deslizo.current = false;
+            return;
+          }
+          setAbierta(true);
+        }}
+        onTouchStart={(e) => {
+          inicioX.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          if (inicioX.current === null || fotos.length < 2) return;
+          const dx = e.changedTouches[0].clientX - inicioX.current;
+          inicioX.current = null;
+          if (Math.abs(dx) > 40) {
+            deslizo.current = true;
+            mover(dx < 0 ? 1 : -1);
+          }
+        }}
         onPointerMove={(e) => {
           if (e.pointerType !== "mouse") return;
           const r = e.currentTarget.getBoundingClientRect();
@@ -61,6 +83,13 @@ export default function GaleriaFicha({
           style={origen ? { transform: "scale(2.2)", transformOrigin: origen } : undefined}
         />
       </button>
+      {fotos.length > 1 && (
+        <div className="mt-3 flex justify-center gap-2 md:hidden" aria-hidden="true">
+          {fotos.map((url, i) => (
+            <span key={url} className={`h-1.5 w-6 ${i === actual ? "bg-tierra" : "bg-jagua/20"}`} />
+          ))}
+        </div>
+      )}
       <p className="mt-2 text-sm text-texto-suave">{pista}</p>
 
       {fotos.length > 1 && (

@@ -65,3 +65,8 @@ body {
     }
   }
 }
+
+/* En la ficha de una canasta, la barra de compra reemplaza al botón fijo. */
+body:has([data-ficha]) .boton-whatsapp-fijo {
+  display: none;
+}
