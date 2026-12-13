@@ -136,7 +136,13 @@
   "nosotros": {
     "meta_titulo": "Our story · Galería de Artes Indígenas",
     "meta_texto": "A family gallery that travels to the Darién and works hand in hand with Wounaan and Emberá weavers.",
-    "boton": "Come meet us → Visit us"
+    "boton": "Come meet us → Visit us",
+    "antetitulo": "About us",
+    "ruta": "From the Darién to the city",
+    "historia": "Our story",
+    "escribenos": "Message us on WhatsApp",
+    "origen": "Tuira River, Darién",
+    "destino": "Casco Antiguo, Panama"
   },
   "visitanos": {
     "meta_titulo": "Visit us in Casco Antiguo, Panama",

@@ -136,7 +136,13 @@
   "nosotros": {
     "meta_titulo": "Nuestra historia · Galería de Artes Indígenas",
     "meta_texto": "Una galería familiar que viaja al Darién y trabaja mano a mano con tejedoras Wounaan y Emberá.",
-    "boton": "Ven a conocernos → Visítanos"
+    "boton": "Ven a conocernos → Visítanos",
+    "antetitulo": "Nosotros",
+    "ruta": "Del Darién a la ciudad",
+    "historia": "Nuestra historia",
+    "escribenos": "Escríbenos por WhatsApp",
+    "origen": "Río Tuira, Darién",
+    "destino": "Casco Antiguo, Panamá"
   },
   "visitanos": {
     "meta_titulo": "Visítanos en el Casco Antiguo, Panamá",
