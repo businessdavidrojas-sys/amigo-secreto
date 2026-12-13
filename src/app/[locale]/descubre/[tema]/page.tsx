@@ -4,9 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import Compartir from "@/components/Compartir";
-import EscalaPuntadas from "@/components/EscalaPuntadas";
 import Lista from "@/components/Lista";
-import ListaRevisable from "@/components/ListaRevisable";
 import TarjetaCanasta from "@/components/TarjetaCanasta";
 import { contenidoPara, temas } from "@/content/contenido";
 import { canastasColeccion } from "@/lib/canastas";
@@ -46,9 +44,6 @@ export default async function Tema({ params }: { params: Promise<{ locale: strin
   const anterior = lista[i - 1];
   const siguiente = lista[i + 1];
   const grupo = grupoDe(slug);
-  // La guía del coleccionista lleva casillas para revisar y la escala de puntadas.
-  const guia = slug === "guia-del-coleccionista";
-  const primeraLista = tema.secciones.findIndex((x) => x.lista);
 
   // Piezas para seguir después de leer: del pueblo del artículo si lo tiene.
   const piezas = (await canastasColeccion(locale, { etnia: etniaDeEnlaces(tema) })).slice(0, 3);
@@ -137,26 +132,7 @@ export default async function Tema({ params }: { params: Promise<{ locale: strin
                       {p}
                     </p>
                   ))}
-                  {s.lista &&
-                    (guia ? (
-                      <>
-                        {k === primeraLista && <p className="mt-4 text-sm font-semibold text-texto-suave">{t("revisa")}</p>}
-                        <ListaRevisable items={s.lista} contador={t.raw("marcados") as string} />
-                      </>
-                    ) : (
-                      <Lista items={s.lista} />
-                    ))}
-                  {guia && k === 3 && (
-                    <EscalaPuntadas
-                      titulo={t("escala_titulo")}
-                      nota={t("escala_nota")}
-                      filas={[
-                        { n: 30, etiqueta: t("escala_buena"), cantidad: t("puntadas", { n: 30 }) },
-                        { n: 60, etiqueta: t("escala_muchas"), cantidad: t("puntadas", { n: 60 }) },
-                        { n: 100, etiqueta: t("escala_pocas"), cantidad: t("puntadas", { n: 100 }) },
-                      ]}
-                    />
-                  )}
+                  {s.lista && <Lista items={s.lista} />}
                 </section>
               );
             })}

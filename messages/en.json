@@ -131,15 +131,7 @@
     "anterior": "Previous",
     "siguiente": "Next",
     "piezas": "Pieces from the collection",
-    "leer": "Read →",
-    "escala_titulo": "What the difference looks like in one inch",
-    "escala_nota": "Each line is a stitch, to scale within one inch (2.5 cm).",
-    "escala_buena": "A good basket",
-    "escala_muchas": "Many reach",
-    "escala_pocas": "A few weavers",
-    "puntadas": "{n} stitches",
-    "revisa": "Check your basket point by point",
-    "marcados": "{n} of {total} checked"
+    "leer": "Read →"
   },
   "nosotros": {
     "meta_titulo": "Our story · Galería de Arte Indígena",
