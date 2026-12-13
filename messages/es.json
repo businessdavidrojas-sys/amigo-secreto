@@ -48,7 +48,10 @@
     "ver_toda": "Ver toda la colección →",
     "sin_piezas": "Pronto subiremos piezas destacadas.",
     "cierre_titulo": "Ven a verlas en persona",
-    "cierre_texto": "Una foto no muestra lo fina que es una puntada. Te esperamos en el Casco Antiguo, o escríbenos y te mandamos fotos y medidas de cualquier pieza."
+    "cierre_texto": "Una foto no muestra lo fina que es una puntada. Te esperamos en el Casco Antiguo, o escríbenos y te mandamos fotos y medidas de cualquier pieza.",
+    "bajar": "Descubre su historia",
+    "n_piezas": "{n, plural, one {# pieza} other {# piezas}}",
+    "historia_enlace": "Conoce nuestra historia"
   },
   "coleccion": {
     "titulo": "La colección",

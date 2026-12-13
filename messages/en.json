@@ -48,7 +48,10 @@
     "ver_toda": "See the full collection →",
     "sin_piezas": "We will soon feature pieces here.",
     "cierre_titulo": "Come see them in person",
-    "cierre_texto": "A photo cannot show how fine a stitch is. Come visit us in Casco Antiguo, or write to us and we will send you photos and measurements of any piece."
+    "cierre_texto": "A photo cannot show how fine a stitch is. Come visit us in Casco Antiguo, or write to us and we will send you photos and measurements of any piece.",
+    "bajar": "Discover their story",
+    "n_piezas": "{n, plural, one {# piece} other {# pieces}}",
+    "historia_enlace": "Learn our story"
   },
   "coleccion": {
     "titulo": "The collection",

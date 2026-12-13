@@ -21,7 +21,7 @@ export default async function Encabezado({ locale }: { locale: string }) {
   const enlaces = rutas.map((r) => ({ href: `/${locale}${r.ruta}`, texto: r.texto }));
 
   return (
-    <header className="border-b border-jagua/20">
+    <header className="sticky top-0 z-30 border-b border-jagua/15 bg-arena/90 backdrop-blur">
       <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-6">
         <Link href={`/${locale}`} className="font-display text-xl">
           {sitio("nombre")}

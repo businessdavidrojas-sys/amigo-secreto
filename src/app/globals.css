@@ -4,7 +4,7 @@
 @theme {
   --color-arena: #d9c9a8;
   --color-tarjeta: #e8dcc4;
-  --color-jagua: #2b1a10;
+  --color-jagua: #1d2230; /* negro azulado del tinte de jagua */
   --color-tierra: #7a2e12;
   --color-ocre: #e9b25c;
   --color-texto-suave: #5a4636;
@@ -41,7 +41,22 @@ body {
   }
 }
 
+@keyframes bajar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
+  /* Flecha que invita a seguir bajando. */
+  .invita-bajar {
+    animation: bajar 1.8s ease-in-out infinite;
+  }
+
   @supports (animation-timeline: view()) {
     .aparecer {
       animation: aparecer linear both;
