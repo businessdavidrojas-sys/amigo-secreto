@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import GaleriaFicha from "@/components/GaleriaFicha";
 import { canastaPorSlug, canastasSlugs } from "@/lib/canastas";
+import { metadatosPagina } from "@/lib/sitio";
 
 const WHATSAPP = "https://wa.me/50766590759";
 
@@ -16,7 +17,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   const c = await canastaPorSlug(slug, locale);
-  return { title: c ? `${c.nombre} · Galería de Artes Indígenas` : "Galería de Artes Indígenas" };
+  if (!c) return { title: "Galería de Artes Indígenas" };
+  const t = await getTranslations({ locale, namespace: "ficha" });
+  return metadatosPagina(locale, `/coleccion/${slug}`, {
+    titulo: `${c.nombre} · Galería de Artes Indígenas`,
+    descripcion: c.descripcion ?? t("autenticidad"),
+    imagen: c.fotoUrls[0],
+  });
 }
 
 // Genera una ficha por cada canasta y por cada idioma al compilar.

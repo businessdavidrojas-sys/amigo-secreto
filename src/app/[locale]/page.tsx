@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import TarjetaCanasta from "@/components/TarjetaCanasta";
 import { contenidoPara } from "@/content/contenido";
 import { canastasDestacadas } from "@/lib/canastas";
+import { metadatosPagina } from "@/lib/sitio";
 
 const WHATSAPP = "https://wa.me/50766590759";
 
@@ -14,6 +16,17 @@ const PASOS = [
   "como-se-teje-una-hosig-di",
   "las-mujeres-detras-de-cada-pieza",
 ];
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const sitio = await getTranslations({ locale, namespace: "sitio" });
+  const t = await getTranslations({ locale, namespace: "inicio" });
+  return metadatosPagina(locale, "", { titulo: sitio("nombre"), descripcion: t("texto") });
+}
 
 // El titular lleva en cursiva lo que va después de la coma.
 function Titular({ texto }: { texto: string }) {
@@ -50,7 +63,8 @@ export default async function Inicio({
             src={principal.fotoUrl}
             alt={principal.nombre}
             fill
-            priority
+            preload
+            fetchPriority="high"
             sizes="100vw"
             className="-z-10 object-cover object-bottom md:object-center"
           />

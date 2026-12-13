@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Lista from "@/components/Lista";
 import { contenidoPara } from "@/content/contenido";
+import { metadatosPagina } from "@/lib/sitio";
 
 export async function generateMetadata({
   params,
@@ -11,7 +12,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "nosotros" });
-  return { title: t("meta_titulo"), description: t("meta_texto") };
+  return metadatosPagina(locale, "/nosotros", { titulo: t("meta_titulo"), descripcion: t("meta_texto") });
 }
 
 export default async function Nosotros({ params }: { params: Promise<{ locale: string }> }) {

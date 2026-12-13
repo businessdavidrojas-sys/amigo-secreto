@@ -18,12 +18,15 @@ export type TarjetaCanastaDatos = {
 export default async function TarjetaCanasta({
   datos,
   locale,
+  nivel = "h3",
 }: {
   datos: TarjetaCanastaDatos;
   locale: string;
+  nivel?: "h2" | "h3";
 }) {
   const t = await getTranslations("tarjeta");
   const v = await getTranslations("valores");
+  const Titulo = nivel;
   const medidas =
     datos.altoCm && datos.diametroCm ? `${datos.altoCm} × ${datos.diametroCm} cm` : null;
 
@@ -56,7 +59,7 @@ export default async function TarjetaCanasta({
           />
         )}
       </div>
-      <h3 className="mt-4 font-display text-xl">{datos.nombre}</h3>
+      <Titulo className="mt-4 font-display text-xl">{datos.nombre}</Titulo>
       <p className="mt-1 text-sm text-texto-suave">
         {[datos.tejedora, v(datos.etnia), medidas].filter(Boolean).join(" · ")}
       </p>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { contenidoPara } from "@/content/contenido";
+import { metadatosPagina } from "@/lib/sitio";
 
 export async function generateMetadata({
   params,
@@ -9,7 +10,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "visitanos" });
-  return { title: t("meta_titulo"), description: t("meta_texto") };
+  return metadatosPagina(locale, "/visitanos", { titulo: t("meta_titulo"), descripcion: t("meta_texto") });
 }
 
 export default async function Visitanos({ params }: { params: Promise<{ locale: string }> }) {
@@ -28,7 +29,15 @@ export default async function Visitanos({ params }: { params: Promise<{ locale: 
           {visitanos.datos.map((d) => (
             <div key={d.dato} className="grid grid-cols-[7rem_1fr] gap-4 py-4">
               <dt className="font-semibold">{d.dato}</dt>
-              <dd className="text-texto-suave">{d.texto}</dd>
+              <dd className="text-texto-suave">
+                {d.dato === "WhatsApp" ? (
+                  <a href="https://wa.me/50766590759" className="underline underline-offset-4 hover:text-tierra">
+                    {d.texto}
+                  </a>
+                ) : (
+                  d.texto
+                )}
+              </dd>
             </div>
           ))}
         </dl>

@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   },
   // Fotos de canastas y tejedoras: Supabase Storage.
   images: {
+    // AVIF primero: fotos más livianas en navegadores modernos.
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",

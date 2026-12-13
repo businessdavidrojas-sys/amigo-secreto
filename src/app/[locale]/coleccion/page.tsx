@@ -1,14 +1,29 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import TarjetaCanasta from "@/components/TarjetaCanasta";
 import { canastasColeccion, type Diseno, type Etnia, type FiltrosColeccion } from "@/lib/canastas";
+import { metadatosPagina } from "@/lib/sitio";
 
 type Params = Promise<{ locale: string }>;
 type Busqueda = Promise<Record<string, string | string[] | undefined>>;
 
 const DISENOS: Diseno[] = ["geometrico", "figurativo", "mixto"];
 const ETNIAS: Etnia[] = ["wounaan", "embera"];
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "coleccion" });
+  return metadatosPagina(locale, "/coleccion", {
+    titulo: `${t("titulo")} · Galería de Artes Indígenas`,
+    descripcion: t("texto"),
+  });
+}
 
 // Convierte la URL en filtros; valores desconocidos se ignoran.
 function leerFiltros(q: Record<string, string | string[] | undefined>): FiltrosColeccion {
@@ -99,7 +114,7 @@ async function Resultados({ locale, busqueda }: { locale: string; busqueda: Busq
       ) : (
         <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {piezas.map((c) => (
-            <TarjetaCanasta key={c.slug} datos={c} locale={locale} />
+            <TarjetaCanasta key={c.slug} datos={c} locale={locale} nivel="h2" />
           ))}
         </div>
       )}

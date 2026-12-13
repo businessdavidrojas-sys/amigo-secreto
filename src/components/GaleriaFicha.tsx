@@ -54,7 +54,8 @@ export default function GaleriaFicha({
           src={foto}
           alt={alt}
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover transition-transform duration-200 ease-out"
           style={origen ? { transform: "scale(2.2)", transformOrigin: origen } : undefined}

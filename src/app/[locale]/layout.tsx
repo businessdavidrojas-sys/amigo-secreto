@@ -6,9 +6,9 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import BarraContacto from "@/components/BarraContacto";
-import BotonWhatsApp from "@/components/BotonWhatsApp";
 import Encabezado from "@/components/Encabezado";
 import PiePagina from "@/components/PiePagina";
+import { urlSitio, vistaPrevia } from "@/lib/sitio";
 import "../globals.css";
 
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], style: ["normal", "italic"] });
@@ -28,7 +28,13 @@ export async function generateMetadata({
   const { locale } = await params;
   const sitio = await getTranslations({ locale, namespace: "sitio" });
   const inicio = await getTranslations({ locale, namespace: "inicio" });
-  return { title: sitio("nombre"), description: inicio("texto") };
+  return {
+    metadataBase: new URL(urlSitio()),
+    title: sitio("nombre"),
+    description: inicio("texto"),
+    openGraph: await vistaPrevia(locale, { titulo: sitio("nombre"), descripcion: inicio("texto") }),
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 // Layout raíz de cada idioma: aquí viven <html> y <body>.
@@ -52,7 +58,6 @@ export default async function LocaleLayout({
         <Encabezado locale={locale} />
         <div className="flex flex-1 flex-col">{children}</div>
         <PiePagina />
-        <BotonWhatsApp />
       </body>
     </html>
   );
