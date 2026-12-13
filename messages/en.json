@@ -21,7 +21,8 @@
     "etiqueta": "Contact"
   },
   "tarjeta": {
-    "vendida": "Sold"
+    "vendida": "Sold",
+    "reservada": "Reserved"
   },
   "pie": {
     "linea1": "Galería de Artes Indígenas · Wounaan and Emberá baskets from the Darién",
@@ -65,7 +66,13 @@
     "medianas": "Medium",
     "grandes": "Large",
     "disponibles": "Available",
-    "vacia": "No pieces match these filters."
+    "vacia": "No pieces match these filters.",
+    "pueblo": "People",
+    "diseno": "Design",
+    "tamano": "Size",
+    "quitar": "Clear filters",
+    "n_resultados": "{n, plural, =0 {No pieces} one {# piece} other {# pieces}}",
+    "vacia_texto": "Try fewer filters, or write to us and we will show you similar pieces."
   },
   "ficha": {
     "volver": "← Back to the collection",

@@ -58,16 +58,20 @@ export default async function TarjetaCanasta({
             className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
         )}
+        {datos.estado !== "disponible" && (
+          <span
+            className={`absolute left-3 top-3 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest ${
+              datos.estado === "vendida" ? "bg-jagua text-arena" : "bg-ocre text-jagua"
+            }`}
+          >
+            {t(datos.estado)}
+          </span>
+        )}
       </div>
-      <Titulo className="mt-4 font-display text-xl">{datos.nombre}</Titulo>
+      <Titulo className="mt-3 font-display text-lg leading-snug sm:mt-4 sm:text-xl">{datos.nombre}</Titulo>
       <p className="mt-1 text-sm text-texto-suave">
         {[datos.tejedora, v(datos.etnia), medidas].filter(Boolean).join(" · ")}
       </p>
-      {datos.estado === "vendida" && (
-        <span className="mt-2 inline-block text-xs font-semibold uppercase tracking-widest text-tierra">
-          {t("vendida")}
-        </span>
-      )}
     </Link>
   );
 }

@@ -21,7 +21,8 @@
     "etiqueta": "Contacto"
   },
   "tarjeta": {
-    "vendida": "Vendida"
+    "vendida": "Vendida",
+    "reservada": "Reservada"
   },
   "pie": {
     "linea1": "Galería de Artes Indígenas · Canastas Wounaan y Emberá del Darién",
@@ -65,7 +66,13 @@
     "medianas": "Medianas",
     "grandes": "Grandes",
     "disponibles": "Disponibles",
-    "vacia": "Ninguna pieza coincide con estos filtros."
+    "vacia": "Ninguna pieza coincide con estos filtros.",
+    "pueblo": "Pueblo",
+    "diseno": "Diseño",
+    "tamano": "Tamaño",
+    "quitar": "Quitar filtros",
+    "n_resultados": "{n, plural, =0 {Ninguna pieza} one {# pieza} other {# piezas}}",
+    "vacia_texto": "Prueba con menos filtros, o escríbenos y te mostramos piezas parecidas."
   },
   "ficha": {
     "volver": "← Volver a la colección",
