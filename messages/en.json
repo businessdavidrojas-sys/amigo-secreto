@@ -120,7 +120,18 @@
     "volver": "← Discover",
     "dato_curioso": "Did you know?",
     "meta_titulo": "Everything about Darién baskets · Discover",
-    "meta_texto": "How they are woven, what they are made of, and how to recognize an exceptional Wounaan or Emberá basket."
+    "meta_texto": "How they are woven, what they are made of, and how to recognize an exceptional Wounaan or Emberá basket.",
+    "para_empezar": "Start here",
+    "grupo_gente": "The people and their story",
+    "grupo_oficio": "The craft",
+    "grupo_coleccion": "For collectors",
+    "lectura": "{n} min read",
+    "articulo_n": "Article {n} of {total}",
+    "indice": "In this article",
+    "anterior": "Previous",
+    "siguiente": "Next",
+    "piezas": "Pieces from the collection",
+    "leer": "Read →"
   },
   "nosotros": {
     "meta_titulo": "Our story · Galería de Artes Indígenas",

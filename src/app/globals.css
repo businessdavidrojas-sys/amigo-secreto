@@ -66,6 +66,29 @@ body {
   }
 }
 
+/* Barra de lectura de los artículos: crece con el desplazamiento de la página.
+   Donde el navegador no lo soporta, no se muestra. */
+@keyframes leer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.barra-lectura {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .barra-lectura {
+    display: block;
+    animation: leer linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
 /* En la ficha de una canasta, la barra de compra reemplaza al botón fijo. */
 body:has([data-ficha]) .boton-whatsapp-fijo {
   display: none;

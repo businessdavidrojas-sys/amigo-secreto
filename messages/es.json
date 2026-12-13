@@ -120,7 +120,18 @@
     "volver": "← Descubre",
     "dato_curioso": "Dato curioso",
     "meta_titulo": "Todo sobre las canastas del Darién · Descubre",
-    "meta_texto": "Cómo se tejen, de qué están hechas y cómo reconocer una canasta Wounaan o Emberá excepcional."
+    "meta_texto": "Cómo se tejen, de qué están hechas y cómo reconocer una canasta Wounaan o Emberá excepcional.",
+    "para_empezar": "Para empezar",
+    "grupo_gente": "La gente y su historia",
+    "grupo_oficio": "El oficio",
+    "grupo_coleccion": "Para coleccionistas",
+    "lectura": "{n} min de lectura",
+    "articulo_n": "Artículo {n} de {total}",
+    "indice": "En este artículo",
+    "anterior": "Anterior",
+    "siguiente": "Siguiente",
+    "piezas": "Piezas de la colección",
+    "leer": "Leer →"
   },
   "nosotros": {
     "meta_titulo": "Nuestra historia · Galería de Artes Indígenas",

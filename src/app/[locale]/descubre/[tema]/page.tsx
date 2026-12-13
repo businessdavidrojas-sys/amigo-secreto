@@ -3,8 +3,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import Compartir from "@/components/Compartir";
 import Lista from "@/components/Lista";
+import TarjetaCanasta from "@/components/TarjetaCanasta";
 import { contenidoPara, temas } from "@/content/contenido";
+import { canastasColeccion } from "@/lib/canastas";
+import { etniaDeEnlaces, grupoDe, idSeccion, minutosLectura } from "@/lib/descubre";
 import { metadatosPagina } from "@/lib/sitio";
 
 // El título de la pestaña y de Google es el título del artículo.
@@ -31,76 +35,178 @@ export default async function Tema({ params }: { params: Promise<{ locale: strin
   const { locale, tema: slug } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("descubre");
-  const tema = contenidoPara(locale).temas.find((x) => x.slug === slug);
-  if (!tema) notFound();
+  const ficha = await getTranslations("ficha");
+  const inicio = await getTranslations("inicio");
+  const lista = contenidoPara(locale).temas;
+  const i = lista.findIndex((x) => x.slug === slug);
+  if (i < 0) notFound();
+  const tema = lista[i];
+  const anterior = lista[i - 1];
+  const siguiente = lista[i + 1];
+  const grupo = grupoDe(slug);
+
+  // Piezas para seguir después de leer: del pueblo del artículo si lo tiene.
+  const piezas = (await canastasColeccion(locale, { etnia: etniaDeEnlaces(tema) })).slice(0, 3);
+
+  const indice = tema.secciones.map((s) => ({ id: idSeccion(s.titulo), titulo: s.titulo }));
+  const enlacesIndice = (
+    <ol className="space-y-3 text-[15px]">
+      {indice.map((s) => (
+        <li key={s.id}>
+          <a href={`#${s.id}`} className="text-texto-suave hover:text-tierra hover:underline">
+            {s.titulo}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
-      <Link href={`/${locale}/descubre`} className="text-sm font-semibold text-tierra">
-        {t("volver")}
-      </Link>
-      <h1 className="mt-6 font-display text-4xl md:text-6xl leading-tight">{tema.titulo}</h1>
-      <p className="mt-6 text-xl text-texto-suave">{tema.bajada}</p>
+    <main className="flex-1">
+      {/* Barra de lectura: avanza con la página, solo con CSS. */}
+      <div aria-hidden="true" className="barra-lectura fixed inset-x-0 top-0 z-40 h-1 origin-left bg-ocre" />
+
+      <header className="mx-auto w-full max-w-6xl px-6 pb-12 pt-12">
+        <nav aria-label={ficha("ruta")} className="text-sm">
+          <Link href={`/${locale}/descubre`} className="font-semibold text-tierra hover:underline">
+            {t("antetitulo")}
+          </Link>
+          {grupo && (
+            <>
+              <span aria-hidden="true" className="mx-2 text-texto-suave">/</span>
+              <span className="text-texto-suave">{t(grupo.clave)}</span>
+            </>
+          )}
+        </nav>
+        <p className="mt-8 text-sm text-texto-suave">
+          {t("articulo_n", { n: i + 1, total: lista.length })} · {t("lectura", { n: minutosLectura(tema) })}
+        </p>
+        <h1 className="mt-3 max-w-4xl font-display text-4xl leading-tight md:text-6xl">{tema.titulo}</h1>
+        <p className="mt-6 max-w-3xl text-xl text-texto-suave">{tema.bajada}</p>
+        <div className="mt-6">
+          <Compartir titulo={tema.titulo} texto={ficha("compartir")} copiado={ficha("copiado")} />
+        </div>
+      </header>
 
       {/* La cifra del artículo, en una banda a todo el ancho. */}
       {tema.cifra && (
-        <div className="relative left-1/2 mt-12 w-screen -translate-x-1/2 bg-tierra py-14 text-arena">
-          <div className="mx-auto max-w-3xl px-6">
+        <div className="bg-tierra py-14 text-arena">
+          <div className="mx-auto max-w-6xl px-6">
             <p className="font-display text-5xl leading-none text-ocre md:text-7xl">{tema.cifra.valor}</p>
             <p className="mt-4 max-w-xl text-lg text-tarjeta">{tema.cifra.texto}</p>
           </div>
         </div>
       )}
 
-      <div className="mt-12 space-y-12">
-        {tema.secciones.map((s) => (
-          <section key={s.titulo}>
-            <h2 className="font-display text-2xl">{s.titulo}</h2>
-            {s.parrafos.map((p, i) => (
-              <p key={i} className="mt-4 text-[17px] leading-relaxed">{p}</p>
-            ))}
-            {s.lista && <Lista items={s.lista} />}
-          </section>
-        ))}
-      </div>
+      <div className={`mx-auto grid w-full max-w-6xl gap-10 px-6 pb-14 ${tema.cifra ? "pt-14" : "pt-0"} lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16`}>
+        {/* Índice: desplegable en el celular, fijo al costado en pantallas grandes. */}
+        {indice.length > 1 && (
+          <aside>
+            <details className="border border-jagua/20 bg-tarjeta/60 p-5 lg:hidden">
+              <summary className="cursor-pointer font-semibold">{t("indice")}</summary>
+              <div className="mt-4">{enlacesIndice}</div>
+            </details>
+            <nav aria-label={t("indice")} className="hidden lg:sticky lg:top-28 lg:block">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-tierra">{t("indice")}</p>
+              <div className="border-l border-jagua/20 pl-5">{enlacesIndice}</div>
+            </nav>
+          </aside>
+        )}
 
-      {tema.tabla && (
-        <div className="mt-12 overflow-x-auto">
-          <table className="w-full border-collapse text-left text-[15px]">
-            <thead>
-              <tr className="border-b border-jagua/40">
-                {tema.tabla.encabezados.map((h) => (
-                  <th key={h} className="py-3 pr-4 font-semibold">{h}</th>
+        <article className="max-w-3xl lg:col-start-2">
+          <div className="space-y-12">
+            {tema.secciones.map((s) => (
+              <section key={s.titulo} id={idSeccion(s.titulo)} className="scroll-mt-28">
+                <h2 className="font-display text-2xl md:text-3xl">{s.titulo}</h2>
+                {s.parrafos.map((p, j) => (
+                  <p key={j} className="mt-4 text-[17px] leading-relaxed">{p}</p>
                 ))}
-              </tr>
-            </thead>
-            <tbody>
-              {tema.tabla.filas.map((fila) => (
-                <tr key={fila[0]} className="border-b border-jagua/15 align-top">
-                  {fila.map((celda, i) => (
-                    <td key={i} className="py-3 pr-4">{celda}</td>
+                {s.lista && <Lista items={s.lista} />}
+              </section>
+            ))}
+          </div>
+
+          {tema.tabla && (
+            <div className="mt-12 overflow-x-auto">
+              <table className="w-full border-collapse text-left text-[15px]">
+                <thead>
+                  <tr className="border-b border-jagua/40">
+                    {tema.tabla.encabezados.map((h) => (
+                      <th key={h} className="py-3 pr-4 font-semibold">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {tema.tabla.filas.map((fila) => (
+                    <tr key={fila[0]} className="border-b border-jagua/15 align-top">
+                      {fila.map((celda, j) => (
+                        <td key={j} className="py-3 pr-4">{celda}</td>
+                      ))}
+                    </tr>
                   ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+                </tbody>
+              </table>
+            </div>
+          )}
 
-      {tema.datoCurioso && (
-        <aside className="aparecer mt-12 border-l-4 border-ocre bg-jagua p-7 text-arena">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ocre">{t("dato_curioso")}</p>
-          <p className="mt-3 text-[17px] leading-relaxed">{tema.datoCurioso}</p>
-        </aside>
-      )}
+          {tema.datoCurioso && (
+            <aside className="aparecer mt-12 border-l-4 border-ocre bg-jagua p-7 text-arena">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ocre">{t("dato_curioso")}</p>
+              <p className="mt-3 text-[17px] leading-relaxed">{tema.datoCurioso}</p>
+            </aside>
+          )}
 
-      <div className="mt-14 flex flex-wrap gap-6">
-        {tema.enlaces.map((e) => (
-          <Link key={e.href} href={`/${locale}${e.href}`} className="font-semibold text-tierra underline underline-offset-4">
-            {e.texto} →
-          </Link>
-        ))}
+          <div className="mt-14 flex flex-wrap gap-x-6 gap-y-3">
+            {tema.enlaces.map((e) => (
+              <Link key={e.href + e.texto} href={`/${locale}${e.href}`} className="font-semibold text-tierra underline underline-offset-4">
+                {e.texto} →
+              </Link>
+            ))}
+          </div>
+        </article>
       </div>
+
+      {/* Seguir leyendo: artículo anterior y siguiente. */}
+      <nav aria-label={t("antetitulo")} className="border-y border-jagua/15">
+        <div className="mx-auto grid max-w-6xl md:grid-cols-2">
+          {anterior ? (
+            <Link href={`/${locale}/descubre/${anterior.slug}`} className="group block px-6 py-10 hover:bg-tarjeta">
+              <span className="text-sm text-texto-suave">← {t("anterior")}</span>
+              <span className="mt-2 block font-display text-xl leading-snug group-hover:underline md:text-2xl">{anterior.titulo}</span>
+            </Link>
+          ) : (
+            <span className="hidden md:block" />
+          )}
+          {siguiente && (
+            <Link
+              href={`/${locale}/descubre/${siguiente.slug}`}
+              className="group block border-t border-jagua/15 px-6 py-10 hover:bg-tarjeta md:border-l md:border-t-0 md:text-right"
+            >
+              <span className="text-sm text-texto-suave">{t("siguiente")} →</span>
+              <span className="mt-2 block font-display text-xl leading-snug group-hover:underline md:text-2xl">{siguiente.titulo}</span>
+            </Link>
+          )}
+        </div>
+      </nav>
+
+      {/* De la lectura a las piezas. */}
+      {piezas.length > 0 && (
+        <section className="mx-auto w-full max-w-6xl px-6 py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-display text-3xl md:text-5xl">{t("piezas")}</h2>
+            <Link href={`/${locale}/coleccion`} className="font-semibold text-tierra hover:underline">
+              {inicio("ver_toda")}
+            </Link>
+          </div>
+          <div className="-mx-6 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
+            {piezas.map((x) => (
+              <div key={x.slug} className="w-[70%] shrink-0 snap-start sm:w-[45%] md:w-auto">
+                <TarjetaCanasta datos={x} locale={locale} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }
