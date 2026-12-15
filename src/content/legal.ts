@@ -71,6 +71,7 @@ export const PAGINAS_LEGALES: PaginaLegal[] = [
       {
         titulo: "Ley aplicable",
         parrafos: [
+          "Ley aplicable y tribunales: [RELLENAR: ley aplicable y tribunales competentes, según indique el abogado]",
         ],
       },
     ],
@@ -294,6 +295,7 @@ export const PAGINAS_LEGALES: PaginaLegal[] = [
       {
         titulo: "Ley aplicable",
         parrafos: [
+          "Ley aplicable y tribunales: [RELLENAR: ley aplicable y tribunales competentes, según indique el abogado]",
         ],
       },
     ],
