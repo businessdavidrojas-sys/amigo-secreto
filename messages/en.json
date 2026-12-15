@@ -169,7 +169,10 @@
     "como_llegar": "Get directions",
     "whatsapp": "Message us on WhatsApp",
     "antes": "Before you come",
-    "datos": "Store details"
+    "datos": "Store details",
+    "mapa_aviso": "The map is provided by Google Maps. When it loads, Google receives your IP address and may store cookies in your browser.",
+    "mapa_ver": "Show map",
+    "mapa_politica": "Cookie policy"
   },
   "galeria": {
     "por_dentro": "Inside the gallery",
@@ -187,5 +190,19 @@
     "pie_estanteria": "The basket shelves",
     "pie_mascaras_pared": "Masks on the stone wall",
     "pie_mascaras_interior": "The wall of masks"
+  },
+  "legal": {
+    "antetitulo": "Legal information",
+    "enlaces": "Legal information",
+    "aviso-legal": "Legal notice",
+    "privacidad": "Privacy",
+    "cookies": "Cookies",
+    "condiciones": "Terms of sale",
+    "devoluciones": "Returns",
+    "actualizado": "Last updated",
+    "solo_es": "These legal texts are in Spanish for now. An English version will follow.",
+    "pendiente": "Some of the gallery's details are still pending and will be added soon. If you need any of them, write to us.",
+    "paginas": "Legal pages",
+    "dato_pendiente": "pending"
   }
 }
