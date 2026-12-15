@@ -8,7 +8,7 @@ export type Puntada = "peine" | "escalera";
 export type Canasta = {
   slug: string;
   nombre: string;
-  etnia: Etnia;
+  etnia: Etnia | null; // puede faltar mientras se confirma el pueblo
   diseno: Diseno | null;
   puntada: Puntada | null;
   altoCm: number | null;
@@ -23,7 +23,7 @@ export type Canasta = {
 type Fila = {
   slug: string;
   nombre: Record<string, string>;
-  etnia: Etnia;
+  etnia: Etnia | null; // puede faltar mientras se confirma el pueblo
   diseno: Diseno | null;
   puntada: Puntada | null;
   alto_cm: number | null;
@@ -119,7 +119,7 @@ export type CanastaDetalle = {
   slug: string;
   nombre: string;
   descripcion: string | null;
-  etnia: Etnia;
+  etnia: Etnia | null; // puede faltar mientras se confirma el pueblo
   diseno: Diseno | null;
   puntada: Puntada | null;
   altoCm: number | null;
@@ -134,7 +134,7 @@ type FilaDetalle = {
   slug: string;
   nombre: Record<string, string>;
   descripcion: Record<string, string>;
-  etnia: Etnia;
+  etnia: Etnia | null; // puede faltar mientras se confirma el pueblo
   diseno: Diseno | null;
   puntada: Puntada | null;
   alto_cm: number | null;

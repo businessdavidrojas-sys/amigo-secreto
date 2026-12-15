@@ -6,7 +6,7 @@ export type TarjetaCanastaDatos = {
   slug: string;
   nombre: string;
   tejedora?: string | null;
-  etnia: "wounaan" | "embera";
+  etnia: "wounaan" | "embera" | null;
   altoCm?: number | null;
   diametroCm?: number | null;
   fotoUrl?: string | null;
@@ -48,7 +48,7 @@ export default async function TarjetaCanasta({
         ) : (
           <div className="patron flex h-full items-end p-5">
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-ocre">
-              {v(datos.etnia)}
+              {datos.etnia && v(datos.etnia)}
             </span>
           </div>
         )}
@@ -74,7 +74,7 @@ export default async function TarjetaCanasta({
       </div>
       <Titulo className="mt-3 font-display text-lg leading-snug sm:mt-4 sm:text-xl">{datos.nombre}</Titulo>
       <p className="mt-1 text-sm text-texto-suave">
-        {[datos.tejedora, v(datos.etnia), medidas].filter(Boolean).join(" · ")}
+        {[datos.tejedora, datos.etnia && v(datos.etnia), medidas].filter(Boolean).join(" · ")}
       </p>
     </Link>
   );

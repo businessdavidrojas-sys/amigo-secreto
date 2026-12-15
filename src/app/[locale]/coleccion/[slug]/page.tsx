@@ -33,7 +33,9 @@ export async function generateMetadata({
 // Genera una ficha por cada canasta y por cada idioma al compilar.
 export async function generateStaticParams() {
   const slugs = await canastasSlugs();
-  return routing.locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
+  // Con la colección vacía, Next pide al menos un resultado: uno de relleno que da 404.
+  const lista = slugs.length > 0 ? slugs : ["_"];
+  return routing.locales.flatMap((locale) => lista.map((slug) => ({ locale, slug })));
 }
 
 // Orden de los tintes en la lista "Los colores salen de la selva" de Descubre.
@@ -96,10 +98,10 @@ export default async function FichaCanasta({
   if (palma?.secciones[0]) {
     historias.push({ etiqueta: `${t("fibras")} · ${t("fibras_valor")}`, texto: primeraOracion(palma.secciones[0].parrafos[0]), href: palma.slug, enlace: palma.titulo });
   }
-  if (pueblos) historias.push({ etiqueta: v(c.etnia), texto: pueblos.bajada, href: pueblos.slug, enlace: pueblos.titulo });
+  if (pueblos && c.etnia) historias.push({ etiqueta: v(c.etnia), texto: pueblos.bajada, href: pueblos.slug, enlace: pueblos.titulo });
 
   // Piezas relacionadas: primero del mismo pueblo, luego del resto.
-  const mismas = await canastasColeccion(locale, { etnia: c.etnia });
+  const mismas = await canastasColeccion(locale, { etnia: c.etnia ?? undefined });
   const todas = await canastasColeccion(locale, {});
   const relacionadas = [...mismas, ...todas]
     .filter((x, i, arr) => x.slug !== c.slug && arr.findIndex((y) => y.slug === x.slug) === i)
@@ -112,7 +114,7 @@ export default async function FichaCanasta({
   const base = urlSitio();
   const migas = [
     { nombre: m("coleccion"), href: `/${locale}/coleccion` },
-    { nombre: v(c.etnia), href: `/${locale}/coleccion?etnia=${c.etnia}` },
+    ...(c.etnia ? [{ nombre: v(c.etnia), href: `/${locale}/coleccion?etnia=${c.etnia}` }] : []),
     { nombre: c.nombre, href: `/${locale}/coleccion/${c.slug}` },
   ];
   const datosEstructurados = {
@@ -158,7 +160,7 @@ export default async function FichaCanasta({
             </span>
             <h1 className="mt-4 font-display text-4xl leading-tight md:text-5xl">{c.nombre}</h1>
             <p className="mt-3 text-texto-suave">
-              {[c.tejedora && t("tejida_por", { tejedora: c.tejedora.nombre }), c.tejedora?.comunidad, v(c.etnia)]
+              {[c.tejedora && t("tejida_por", { tejedora: c.tejedora.nombre }), c.tejedora?.comunidad, c.etnia && v(c.etnia)]
                 .filter(Boolean)
                 .join(" · ")}
             </p>
