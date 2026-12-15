@@ -162,5 +162,15 @@
     "whatsapp": "Escribir por WhatsApp",
     "antes": "Antes de venir",
     "datos": "Datos de la tienda"
+  },
+  "galeria": {
+    "por_dentro": "Así es la galería por dentro",
+    "fachada_pie": "La entrada de la galería en el Casco Antiguo.",
+    "alt_fachada": "Fachada blanca de la galería con dos puertas en arco, un letrero de madera que dice Galería Arte Indígena y el número 844, con visitantes entrando.",
+    "alt_pasillo": "Pasillo de la tienda con canastas, máscaras y tejidos colgados en las paredes y en los estantes a ambos lados.",
+    "alt_mascaras_pared": "Máscaras tejidas de jaguares, aves y otros animales colgadas sobre una pared de piedra.",
+    "alt_mascaras_interior": "Pared cubierta de máscaras de animales talladas y pintadas, con la tienda al fondo.",
+    "alt_vitrina": "Canastas Wounaan y Emberá con zigzags, flores, mariposas y aves en primer plano, con vitrinas llenas de canastas detrás.",
+    "alt_estanteria": "Estantería de madera y vitrina llenas de canastas tejidas de distintos tamaños, colores y diseños."
   }
 }

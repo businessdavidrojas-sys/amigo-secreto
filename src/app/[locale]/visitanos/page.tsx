@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -34,6 +35,7 @@ export default async function Visitanos({ params }: { params: Promise<{ locale: 
   const t = await getTranslations("visitanos");
   const descubre = await getTranslations("descubre");
   const inicio = await getTranslations("inicio");
+  const g = await getTranslations("galeria");
   const { visitanos, temas } = contenidoPara(locale);
   const lecturas = ["guia-del-coleccionista", "como-se-teje-una-hosig-di"]
     .map((s) => temas.find((x) => x.slug === s))
@@ -41,22 +43,37 @@ export default async function Visitanos({ params }: { params: Promise<{ locale: 
 
   return (
     <main className="flex-1">
-      {/* Portada: invitación, estado del horario y las dos acciones. */}
-      <header className="mx-auto w-full max-w-6xl px-6 pb-14 pt-16">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tierra">{t("antetitulo")}</p>
-        <h1 className="mt-4 max-w-4xl font-display text-4xl leading-tight md:text-6xl">{visitanos.titulo}</h1>
-        <p className="mt-6 max-w-2xl text-lg text-texto-suave">{visitanos.texto}</p>
-        <div className="mt-6 min-h-6">
-          <EstadoHorario abierto={t("abierto")} cerrado={t("cerrado")} />
+      {/* Portada: invitación, estado del horario, las dos acciones y la fachada para reconocerla al llegar. */}
+      <header className="mx-auto grid w-full max-w-6xl gap-10 px-6 pb-14 pt-16 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-14">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tierra">{t("antetitulo")}</p>
+          <h1 className="mt-4 max-w-4xl font-display text-4xl leading-tight md:text-5xl lg:text-6xl">{visitanos.titulo}</h1>
+          <p className="mt-6 max-w-2xl text-lg text-texto-suave">{visitanos.texto}</p>
+          <div className="mt-6 min-h-6">
+            <EstadoHorario abierto={t("abierto")} cerrado={t("cerrado")} />
+          </div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={visitanos.mapaEnlace} className="bg-tierra px-6 py-3 text-center font-semibold text-arena hover:bg-jagua">
+              {t("como_llegar")} →
+            </a>
+            <a href={WHATSAPP} className="border border-jagua/40 px-6 py-3 text-center font-semibold hover:bg-tarjeta">
+              {t("whatsapp")}
+            </a>
+          </div>
         </div>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href={visitanos.mapaEnlace} className="bg-tierra px-6 py-3 text-center font-semibold text-arena hover:bg-jagua">
-            {t("como_llegar")} →
-          </a>
-          <a href={WHATSAPP} className="border border-jagua/40 px-6 py-3 text-center font-semibold hover:bg-tarjeta">
-            {t("whatsapp")}
-          </a>
-        </div>
+        <figure>
+          <div className="relative aspect-[4/3] overflow-hidden bg-tarjeta">
+            <Image
+              src="/galeria/fachada.webp"
+              alt={g("alt_fachada")}
+              fill
+              preload
+              sizes="(min-width: 1152px) 520px, (min-width: 768px) 45vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="mt-3 text-sm text-texto-suave">{g("fachada_pie")}</figcaption>
+        </figure>
       </header>
 
       {/* Datos y mapa. */}
@@ -103,6 +120,29 @@ export default async function Visitanos({ params }: { params: Promise<{ locale: 
             </a>
           </div>
         </div>
+      </section>
+
+      {/* La galería por dentro: lo que se ve al entrar. */}
+      <section aria-labelledby="por-dentro" className="mx-auto w-full max-w-6xl px-6 pt-20">
+        <h2 id="por-dentro" className="font-display text-3xl md:text-4xl">{g("por_dentro")}</h2>
+        <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:grid-rows-2 md:gap-4">
+          {[
+            { src: "pasillo", alt: "alt_pasillo", clase: "row-span-2 aspect-[3/4] md:aspect-auto" },
+            { src: "mascaras-pared", alt: "alt_mascaras_pared", clase: "aspect-[4/3]" },
+            { src: "vitrina", alt: "alt_vitrina", clase: "aspect-[4/3]" },
+            { src: "mascaras-interior", alt: "alt_mascaras_interior", clase: "col-span-2 aspect-[4/3] md:col-span-1 md:row-span-2 md:row-start-1 md:col-start-3 md:aspect-auto" },
+          ].map((f) => (
+            <li key={f.src} className={`aparecer relative overflow-hidden bg-tarjeta ${f.clase}`}>
+              <Image
+                src={`/galeria/${f.src}.webp`}
+                alt={g(f.alt)}
+                fill
+                sizes="(min-width: 1152px) 370px, (min-width: 768px) 33vw, 50vw"
+                className="object-cover transition-transform duration-700 hover:scale-[1.03]"
+              />
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Antes de venir: dos lecturas para mirar mejor las canastas en la tienda. */}

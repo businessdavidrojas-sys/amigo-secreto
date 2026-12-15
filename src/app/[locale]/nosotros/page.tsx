@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -25,6 +26,7 @@ export default async function Nosotros({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const t = await getTranslations("nosotros");
   const inicio = await getTranslations("inicio");
+  const g = await getTranslations("galeria");
   const { nosotros, temas } = contenidoPara(locale);
   const [empezo, viaje, trabajamos, libro, tejedoras] = nosotros.secciones;
   const historia = [empezo, viaje];
@@ -88,6 +90,11 @@ export default async function Nosotros({ params }: { params: Promise<{ locale: s
           )}
         </div>
       </section>
+
+      {/* La galería hoy: la estantería de canastas, a todo el ancho. */}
+      <div className="relative aspect-[4/3] w-full bg-tarjeta md:aspect-[21/9]">
+        <Image src="/galeria/estanteria.webp" alt={g("alt_estanteria")} fill sizes="100vw" className="object-cover" />
+      </div>
 
       {/* Cómo trabajamos: cuatro compromisos. */}
       <section aria-labelledby="trabajamos" className="bg-tarjeta">

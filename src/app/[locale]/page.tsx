@@ -57,6 +57,7 @@ export default async function Inicio({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("inicio");
+  const g = await getTranslations("galeria");
   const c = await getTranslations("coleccion");
   const d = await getTranslations("descubre");
   const m = await getTranslations("menu");
@@ -357,13 +358,23 @@ export default async function Inicio({
 
       {/* 8. Cierre */}
       <div className="patron h-3" aria-hidden="true" />
-      <section className="bg-jagua py-24 text-arena">
-        <div className="mx-auto max-w-6xl px-6">
-          <h2 className="font-display text-4xl md:text-5xl">{t("cierre_titulo")}</h2>
-          <p className="mt-5 max-w-xl text-tarjeta">{t("cierre_texto")}</p>
-          <a href={WHATSAPP} className="mt-8 inline-block bg-ocre px-5 py-3.5 font-semibold text-jagua transition-transform hover:-translate-y-0.5">
-            {t("escribenos")}
-          </a>
+      <section className="bg-jagua text-arena">
+        <div className="mx-auto grid max-w-6xl md:grid-cols-2 md:items-center">
+          <div className="px-6 py-20 md:py-24 md:pr-14">
+            <h2 className="font-display text-4xl md:text-5xl">{t("cierre_titulo")}</h2>
+            <p className="mt-5 max-w-xl text-tarjeta">{t("cierre_texto")}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={WHATSAPP} className="bg-ocre px-5 py-3.5 font-semibold text-jagua transition-transform hover:-translate-y-0.5">
+                {t("escribenos")}
+              </a>
+              <Link href={`/${locale}/visitanos`} className="border-[1.5px] border-arena px-5 py-3.5 font-semibold transition-colors hover:bg-arena hover:text-jagua">
+                {m("visitanos")}
+              </Link>
+            </div>
+          </div>
+          <div className="relative aspect-[4/3] md:my-12">
+            <Image src="/galeria/fachada.webp" alt={g("alt_fachada")} fill sizes="(min-width: 1152px) 576px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+          </div>
         </div>
       </section>
     </main>

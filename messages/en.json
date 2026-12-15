@@ -162,5 +162,15 @@
     "whatsapp": "Message us on WhatsApp",
     "antes": "Before you come",
     "datos": "Store details"
+  },
+  "galeria": {
+    "por_dentro": "Inside the gallery",
+    "fachada_pie": "The gallery's entrance in Casco Antiguo.",
+    "alt_fachada": "White façade of the gallery with two arched doorways, a wooden sign reading Galería Arte Indígena and the number 844, with visitors walking in.",
+    "alt_pasillo": "Aisle of the shop with baskets, masks and weavings hanging on the walls and shelves on both sides.",
+    "alt_mascaras_pared": "Woven masks of jaguars, birds and other animals hanging on a stone wall.",
+    "alt_mascaras_interior": "Wall covered with carved and painted animal masks, with the shop in the background.",
+    "alt_vitrina": "Wounaan and Emberá baskets with zigzags, flowers, butterflies and birds in the foreground, with display cases full of baskets behind.",
+    "alt_estanteria": "Wooden shelving and a display case filled with woven baskets of different sizes, colors and designs."
   }
 }
