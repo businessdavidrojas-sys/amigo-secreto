@@ -60,7 +60,18 @@ export default async function Coleccion({
         <p className="mt-5 max-w-2xl text-lg text-texto-suave">{t("texto")}</p>
       </header>
 
-      <Suspense fallback={null}>
+      {/* Mientras llegan las piezas se reserva su espacio, para que lo de abajo no salte. */}
+      <Suspense
+        fallback={
+          <div aria-hidden="true" className="min-h-svh border-t border-jagua/15">
+            <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-5 gap-y-10 px-6 pt-24 lg:grid-cols-3">
+              {Array.from({ length: 6 }, (_, i) => (
+                <div key={i} className="aspect-square animate-pulse bg-tarjeta" />
+              ))}
+            </div>
+          </div>
+        }
+      >
         <Resultados locale={locale} busqueda={searchParams} />
       </Suspense>
 
