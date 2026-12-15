@@ -96,7 +96,7 @@ Foto · \[Nombre de la pieza\] · \[Tejedora\] · \[Etnia\] · \[alto × diámet
 - Precio: no se muestra en la versión 1 (el campo ya queda en la base de datos para la fase de venta)
 - Botón: **Me interesa esta canasta**
 - Bloque "Aprende más": enlaces a los temas que la explican (por ejemplo, *De palma a canasta* si tiene tintes naturales destacados).
-- Nota de autenticidad: Cada pieza sale de la galería con el nombre de su tejedora y su comunidad.
+- Nota de autenticidad: Cada pieza la tejió a mano una artesana Wounaan o Emberá del Darién.
 
 **Mensaje que abre el botón de WhatsApp** *(se arma solo con los datos de la ficha)*
 
@@ -420,7 +420,7 @@ Muy pronto vamos a presentar aquí a las tejedoras con su nombre, su comunidad y
 | Página | Título | Descripción |
 | --- | --- | --- |
 | Inicio | Canastas Wounaan y Emberá · Galería de Arte Indígena | Canastas Hosig Di tejidas a mano en el Darién. Trabajamos directo con las tejedoras desde el Casco Antiguo de Panamá. |
-| Colección | Colección de canastas Hosig Di · Hechas en Panamá | Canastas únicas de chunga y tintes naturales, con el nombre de su tejedora y su comunidad. Consulta por WhatsApp. |
+| Colección | Colección de canastas Hosig Di · Hechas en Panamá | Canastas únicas de chunga y tintes naturales, tejidas a mano por artesanas Wounaan y Emberá del Darién. Consulta por WhatsApp. |
 | Descubre | Todo sobre las canastas del Darién · Descubre | Cómo se tejen, de qué están hechas y cómo reconocer una canasta Wounaan o Emberá excepcional. |
 | Nosotros | Nuestra historia · Galería de Arte Indígena | Una galería familiar que viaja al Darién y trabaja mano a mano con tejedoras Wounaan y Emberá. |
 | Visítanos | Visítanos en el Casco Antiguo, Panamá | Dirección, horario y contacto de la Galería de Arte Indígena. Ven a ver las canastas en persona. |
