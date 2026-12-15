@@ -161,7 +161,10 @@
     "como_llegar": "Cómo llegar",
     "whatsapp": "Escribir por WhatsApp",
     "antes": "Antes de venir",
-    "datos": "Datos de la tienda"
+    "datos": "Datos de la tienda",
+    "mapa_aviso": "El mapa lo muestra Google Maps. Al cargarlo, Google recibe tu dirección IP y puede guardar cookies en tu navegador.",
+    "mapa_ver": "Ver mapa",
+    "mapa_politica": "Política de cookies"
   },
   "galeria": {
     "por_dentro": "Así es la galería por dentro",
@@ -179,5 +182,18 @@
     "pie_estanteria": "Las estanterías de canastas",
     "pie_mascaras_pared": "Máscaras sobre la pared de piedra",
     "pie_mascaras_interior": "La pared de máscaras"
+  },
+  "legal": {
+    "antetitulo": "Información legal",
+    "enlaces": "Información legal",
+    "aviso-legal": "Aviso legal",
+    "privacidad": "Privacidad",
+    "cookies": "Cookies",
+    "condiciones": "Condiciones de venta",
+    "devoluciones": "Devoluciones",
+    "actualizado": "Última actualización",
+    "solo_es": "",
+    "pendiente": "Texto pendiente de revisión legal. Lo marcado en color falta completarlo o revisarlo.",
+    "paginas": "Páginas legales"
   }
 }

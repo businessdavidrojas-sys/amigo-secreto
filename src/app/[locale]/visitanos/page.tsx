@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import EstadoHorario from "@/components/EstadoHorario";
+import MapaDiferido from "@/components/MapaDiferido";
 import { contenidoPara } from "@/content/contenido";
 import { metadatosPagina } from "@/lib/sitio";
 
@@ -108,12 +109,14 @@ export default async function Visitanos({ params }: { params: Promise<{ locale: 
           </div>
 
           <div className="flex flex-col">
-            <iframe
-              title={t("mapa_titulo")}
+            {/* Google Maps solo se carga si la persona lo pide (cookies de terceros). */}
+            <MapaDiferido
               src={visitanos.mapaUrl}
-              className="min-h-80 w-full flex-1 border-0 bg-arena"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              titulo={t("mapa_titulo")}
+              aviso={t("mapa_aviso")}
+              boton={t("mapa_ver")}
+              politica={t("mapa_politica")}
+              politicaHref={`/${locale}/legal/cookies`}
             />
             <a href={visitanos.mapaEnlace} className="mt-3 inline-block text-sm font-semibold text-tierra underline underline-offset-4">
               {t("mapa_enlace")}

@@ -19,6 +19,13 @@ body {
   overflow-x: clip; /* las bandas a todo el ancho no crean barra horizontal */
 }
 
+/* Foco visible al navegar con teclado (Tab): un contorno del color del texto,
+   así se ve tanto en fondos claros como oscuros. El ratón no lo muestra. */
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
 /* Relleno de marcador cuando una pieza aún no tiene foto: patrón geométrico
    sobre color de marca, para que el hueco se vea intencional y no roto. */
 .patron {
@@ -216,10 +223,12 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   gap: 2rem;
   padding-block: 5rem 3rem;
 }
-.recorrido-pista {
+.recorrido-lista {
   display: flex;
   align-items: center;
   gap: 1.25rem;
+}
+.recorrido-pista {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 1.5rem;
@@ -238,8 +247,10 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   transform: scaleX(0);
 }
 @media (min-width: 768px) {
-  .recorrido-pista {
+  .recorrido-lista {
     gap: 2rem;
+  }
+  .recorrido-pista {
     padding-inline: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
     scroll-padding-inline: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
   }

@@ -385,7 +385,9 @@ export default async function Inicio({
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ocre">{g("recorrido_ante")}</p>
             <h2 id="recorrido" className="mt-3 font-display text-4xl md:text-5xl">{g("por_dentro")}</h2>
           </div>
-          <ul className="recorrido-pista">
+          {/* Enfocable: sin la animación es una tira que se recorre también con las flechas del teclado. */}
+          <div className="recorrido-pista" tabIndex={0}>
+          <ul className="recorrido-lista">
             {RECORRIDO.map((f) => (
               <li key={f.src} className="shrink-0 snap-start">
                 <figure>
@@ -405,6 +407,7 @@ export default async function Inicio({
               </li>
             ))}
           </ul>
+          </div>
           <div aria-hidden="true" className="mx-auto h-0.5 w-full max-w-6xl px-6">
             <div className="h-full bg-arena/15">
               <div className="recorrido-avance h-full origin-left bg-ocre" />

@@ -1,4 +1,6 @@
-import { getTranslations } from "next-intl/server";
+import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
+import { PAGINAS_LEGALES } from "@/content/legal";
 import BotonWhatsApp from "./BotonWhatsApp";
 
 // Pie de página con contacto y datos de la galería, en todas las páginas.
@@ -6,6 +8,8 @@ import BotonWhatsApp from "./BotonWhatsApp";
 export default async function PiePagina() {
   const t = await getTranslations("pie");
   const c = await getTranslations("contacto");
+  const l = await getTranslations("legal");
+  const locale = await getLocale();
 
   return (
     <footer className="border-t border-jagua/20">
@@ -20,6 +24,17 @@ export default async function PiePagina() {
         </p>
         <p className="pt-2">{t("nota")}</p>
         <p>{t("derechos")}</p>
+        <nav aria-label={l("enlaces")} className="pt-3">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {PAGINAS_LEGALES.map((x) => (
+              <li key={x.slug}>
+                <Link href={`/${locale}/legal/${x.slug}`} className="underline underline-offset-4 hover:text-tierra">
+                  {l(x.slug)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
       <BotonWhatsApp />
     </footer>
