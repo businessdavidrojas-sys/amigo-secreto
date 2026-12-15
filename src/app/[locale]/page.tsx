@@ -43,7 +43,7 @@ function Titular({ texto }: { texto: string }) {
   return (
     <>
       {texto.slice(0, i + 1)}{" "}
-      <em className="italic text-ocre">{texto.slice(i + 2)}</em>
+      <em className="italic text-tierra">{texto.slice(i + 2)}</em>
     </>
   );
 }
@@ -93,24 +93,24 @@ export default async function Inicio({
       {/* 1. Portada: fondo cálido, titular a la izquierda y canastas recortadas que
           se turnan sobre un arco, sobresaliendo de él. Animación solo con CSS. */}
       <section
-        className="relative isolate grid overflow-hidden text-arena md:min-h-[calc(100svh-112px)] md:grid-cols-[1.05fr_1fr]"
-        style={{ background: "radial-gradient(ellipse at 72% 60%, #b5541c 0%, #7a2e12 48%, #4d1d0b 100%)" }}
+        className="relative isolate grid overflow-hidden border-t border-jagua/10 text-jagua md:min-h-[calc(100svh-112px)] md:grid-cols-[1.05fr_1fr]"
+        style={{ background: "radial-gradient(ellipse at 72% 58%, #f3ecdd 0%, #e8dcc4 45%, #d9c9a8 100%)" }}
       >
         <div className="order-2 flex flex-col justify-center px-6 pb-14 pt-4 md:order-1 md:py-16 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ocre">{t("antetitulo")}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tierra">{t("antetitulo")}</p>
           <h1 className="mt-4 font-display text-5xl leading-[1.02] md:text-6xl lg:text-7xl">
             <Titular texto={t("titular")} />
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-tarjeta">{t("texto")}</p>
+          <p className="mt-6 max-w-xl text-lg text-texto-suave">{t("texto")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={`/${locale}/coleccion`} className="bg-ocre px-5 py-3.5 font-semibold text-jagua transition-transform hover:-translate-y-0.5">
               {t("ver_coleccion")}
             </Link>
-            <a href={WHATSAPP} className="border-[1.5px] border-arena px-5 py-3.5 font-semibold transition-colors hover:bg-arena hover:text-tierra">
+            <a href={WHATSAPP} className="border-[1.5px] border-jagua px-5 py-3.5 font-semibold transition-colors hover:bg-jagua hover:text-arena">
               {t("escribenos")}
             </a>
           </div>
-          <a href="#historia" className="mt-12 hidden items-center gap-2 text-sm font-semibold text-tarjeta hover:text-ocre md:inline-flex">
+          <a href="#historia" className="mt-12 hidden items-center gap-2 text-sm font-semibold text-texto-suave hover:text-tierra md:inline-flex">
             {t("bajar")}
             <svg aria-hidden="true" viewBox="0 0 24 24" className="invita-bajar h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M6 9l6 6 6-6" />
@@ -120,14 +120,14 @@ export default async function Inicio({
 
         <div className="relative order-1 mx-auto aspect-[6/5] w-full max-w-md md:order-2 md:aspect-auto md:max-w-none">
           {/* El arco, con el tejido de fondo */}
-          <div aria-hidden="true" className="absolute inset-x-[12%] bottom-[16%] top-[30%] rounded-t-full bg-ocre md:inset-x-[14%] md:bottom-[18%] md:top-[34%]">
+          <div aria-hidden="true" className="absolute inset-x-[12%] bottom-[16%] top-[30%] rounded-t-full bg-tierra md:inset-x-[14%] md:bottom-[18%] md:top-[34%]">
             <div className="patron absolute inset-0 rounded-t-full opacity-25 mix-blend-multiply" />
           </div>
           {portada.length > 0 ? (
             portada.map((x, i) => (
               <div key={x.slug} className="portada-diapo absolute inset-0" style={{ animationDelay: `${i * 5 - 1}s` }}>
                 {/* Sombra en el piso y la canasta, más alta que el arco */}
-                <div aria-hidden="true" className="absolute bottom-[14%] left-1/2 h-[5%] w-[52%] -translate-x-1/2 rounded-[50%] bg-black/35 blur-md md:bottom-[16%]" />
+                <div aria-hidden="true" className="absolute bottom-[14%] left-1/2 h-[5%] w-[52%] -translate-x-1/2 rounded-[50%] bg-[#3a1a0c]/40 blur-md md:bottom-[16%]" />
                 <div className="portada-canasta absolute inset-x-[18%] bottom-[17%] top-[6%] md:inset-x-[21%] md:bottom-[19%] md:top-[10%]">
                   <Image
                     src={`/portada/${x.slug}.webp`}
@@ -144,7 +144,7 @@ export default async function Inicio({
                   className="group absolute inset-x-6 bottom-[4%] flex items-center justify-between gap-4 text-sm md:inset-x-[14%]"
                 >
                   <span className="font-display text-lg">{x.nombre}</span>
-                  <span className="shrink-0 font-semibold text-ocre">
+                  <span className="shrink-0 font-semibold text-tierra">
                     {t("ver_pieza")} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </Link>
@@ -157,8 +157,8 @@ export default async function Inicio({
           {portada.length > 1 && (
             <div aria-hidden="true" className="absolute inset-x-6 top-4 flex gap-1.5 md:inset-x-[14%] md:top-8">
               {portada.map((x, i) => (
-                <span key={x.slug} className="h-0.5 flex-1 overflow-hidden bg-arena/25">
-                  <span className="portada-barra block h-full origin-left scale-x-0 bg-ocre" style={{ animationDelay: `${i * 5 - 1}s` }} />
+                <span key={x.slug} className="h-0.5 flex-1 overflow-hidden bg-jagua/15">
+                  <span className="portada-barra block h-full origin-left scale-x-0 bg-tierra" style={{ animationDelay: `${i * 5 - 1}s` }} />
                 </span>
               ))}
             </div>
