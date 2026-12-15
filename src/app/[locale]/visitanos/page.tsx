@@ -3,8 +3,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import EstadoHorario from "@/components/EstadoHorario";
+import JsonLd from "@/components/JsonLd";
 import { contenidoPara } from "@/content/contenido";
-import { metadatosPagina } from "@/lib/sitio";
+import { datosGaleria, metadatosPagina } from "@/lib/sitio";
 
 export async function generateMetadata({
   params,
@@ -43,6 +44,7 @@ export default async function Visitanos({ params }: { params: Promise<{ locale: 
 
   return (
     <main className="flex-1">
+      <JsonLd datos={datosGaleria(locale, t("meta_texto"), visitanos.mapaEnlace)} />
       {/* Portada: invitación, estado del horario, las dos acciones y la fachada para reconocerla al llegar. */}
       <header className="mx-auto grid w-full max-w-6xl gap-10 px-6 pb-14 pt-16 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-14">
         <div>

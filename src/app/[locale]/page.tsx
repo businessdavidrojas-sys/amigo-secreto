@@ -4,12 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Carrusel from "@/components/Carrusel";
+import JsonLd from "@/components/JsonLd";
 import TarjetaCanasta, { TONOS } from "@/components/TarjetaCanasta";
 import TuCompra from "@/components/TuCompra";
 import { recorteAlto, recorteDe } from "@/lib/recortes";
 import { contenidoPara } from "@/content/contenido";
 import { canastasColeccion, canastasDestacadas, type FiltrosColeccion } from "@/lib/canastas";
-import { metadatosPagina } from "@/lib/sitio";
+import { datosGaleria, datosSitio, metadatosPagina } from "@/lib/sitio";
 
 const WHATSAPP = "https://wa.me/50766590759";
 
@@ -43,9 +44,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const sitio = await getTranslations({ locale, namespace: "sitio" });
   const t = await getTranslations({ locale, namespace: "inicio" });
-  return metadatosPagina(locale, "", { titulo: sitio("nombre"), descripcion: t("texto") });
+  return metadatosPagina(locale, "", { titulo: t("meta_titulo"), descripcion: t("meta_texto") });
 }
 
 // El titular lleva en cursiva lo que va después de la coma.
@@ -74,7 +74,7 @@ export default async function Inicio({
   const m = await getTranslations("menu");
   const destacadas = await canastasDestacadas(locale);
   const principal = destacadas.find((x) => x.fotoUrl);
-  const { temas, nosotros } = contenidoPara(locale);
+  const { temas, nosotros, visitanos } = contenidoPara(locale);
   const pasos = PASOS.map((slug) => temas.find((x) => x.slug === slug)).filter((x) => x !== undefined);
   const respaldo = temas.find((x) => x.slug === "las-mejores-canastas-del-mundo");
   const primerViaje = nosotros.secciones[1];
@@ -110,6 +110,8 @@ export default async function Inicio({
 
   return (
     <main className="flex flex-1 flex-col">
+      <JsonLd datos={datosSitio()} />
+      <JsonLd datos={datosGaleria(locale, t("meta_texto"), visitanos.mapaEnlace)} />
       {/* 1. Portada: fondo cálido, titular a la izquierda y canastas recortadas que
           se turnan sobre un arco, sobresaliendo de él. Animación solo con CSS. */}
       <section

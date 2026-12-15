@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
-import { canastasDestacadas } from "./canastas";
 
 const NOMBRE = "Galería de Arte Indígena";
 
@@ -24,21 +23,20 @@ export function alternativas(locale: string, ruta: string): Metadata["alternates
   };
 }
 
-// Vista previa al compartir (WhatsApp, Facebook...). Sin imagen propia, usa la
-// foto de la primera pieza destacada.
+// Vista previa al compartir (WhatsApp, Facebook...).
 export async function vistaPrevia(
   locale: string,
   datos: { titulo: string; descripcion?: string; imagen?: string | null },
 ): Promise<Metadata["openGraph"]> {
-  const imagen =
-    datos.imagen ?? (await canastasDestacadas(locale)).find((c) => c.fotoUrl)?.fotoUrl ?? undefined;
+  // Sin imagen propia: la tarjeta de la galería en su idioma (public/og-es.jpg, og-en.jpg).
+  const imagen = datos.imagen ?? `/og-${locale === "en" ? "en" : "es"}.jpg`;
   return {
     siteName: NOMBRE,
     type: "website",
     locale: locale === "en" ? "en_US" : "es_PA",
     title: datos.titulo,
     description: datos.descripcion,
-    images: imagen ? [imagen] : undefined,
+    images: [imagen],
   };
 }
 
@@ -53,5 +51,48 @@ export async function metadatosPagina(
     description: datos.descripcion,
     alternates: alternativas(locale, ruta),
     openGraph: await vistaPrevia(locale, datos),
+  };
+}
+
+// La galería para buscadores (schema.org): tienda y galería de arte en el
+// Casco Antiguo, con horario, teléfono y su ficha de Google Maps.
+// Falta la calle exacta: agregar streetAddress cuando esté confirmada.
+export function datosGaleria(locale: string, descripcion: string, mapa: string) {
+  const base = urlSitio();
+  return {
+    "@context": "https://schema.org",
+    "@type": ["ArtGallery", "Store"],
+    "@id": `${base}/#galeria`,
+    name: NOMBRE,
+    url: `${base}/${locale}`,
+    description: descripcion,
+    image: [`${base}/galeria/fachada.webp`, `${base}/og-es.jpg`],
+    telephone: "+507 6659-0759",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Casco Antiguo, Ciudad de Panamá",
+      addressCountry: "PA",
+    },
+    hasMap: mapa,
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "09:00",
+        closes: "19:00",
+      },
+    ],
+    knowsLanguage: ["es", "en"],
+  };
+}
+
+// El sitio, para que Google muestre su nombre en los resultados.
+export function datosSitio() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: NOMBRE,
+    url: `${urlSitio()}/`,
+    inLanguage: routing.locales,
   };
 }

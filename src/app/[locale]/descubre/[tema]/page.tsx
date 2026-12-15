@@ -5,12 +5,13 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import Compartir from "@/components/Compartir";
+import JsonLd from "@/components/JsonLd";
 import Lista from "@/components/Lista";
 import TarjetaCanasta from "@/components/TarjetaCanasta";
 import { contenidoPara, temas } from "@/content/contenido";
 import { canastasColeccion } from "@/lib/canastas";
 import { etniaDeEnlaces, grupoDe, idSeccion, minutosLectura } from "@/lib/descubre";
-import { metadatosPagina } from "@/lib/sitio";
+import { metadatosPagina, urlSitio } from "@/lib/sitio";
 
 // El título de la pestaña y de Google es el título del artículo.
 export async function generateMetadata({
@@ -64,8 +65,23 @@ export default async function Tema({ params }: { params: Promise<{ locale: strin
     </ol>
   );
 
+  // El artículo para buscadores (schema.org). Sin fecha: no consta cuándo se publicó.
+  const base = urlSitio();
+  const articulo = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: tema.titulo,
+    description: tema.bajada,
+    inLanguage: locale,
+    image: [`${base}${foto?.src ?? `/og-${locale === "en" ? "en" : "es"}.jpg`}`],
+    mainEntityOfPage: `${base}/${locale}/descubre/${tema.slug}`,
+    author: { "@type": "Organization", name: "Galería de Arte Indígena", url: `${base}/${locale}` },
+    publisher: { "@type": "Organization", name: "Galería de Arte Indígena", url: `${base}/${locale}` },
+  };
+
   return (
     <main className="flex-1">
+      <JsonLd datos={articulo} />
       {/* Barra de lectura: avanza con la página, solo con CSS. */}
       <div aria-hidden="true" className="barra-lectura fixed inset-x-0 top-0 z-40 h-1 origin-left bg-ocre" />
 

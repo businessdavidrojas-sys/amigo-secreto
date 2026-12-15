@@ -58,7 +58,9 @@
     "anteriores": "Previous pieces",
     "siguientes": "More pieces",
     "ver_n": "See all {n} pieces",
-    "ver_pieza": "See this piece"
+    "ver_pieza": "See this piece",
+    "meta_titulo": "Wounaan and Emberá Baskets from the Darién · Galería de Arte Indígena, Panama",
+    "meta_texto": "Baskets handwoven by Wounaan and Emberá artisans from the Darién. Visit us in Casco Antiguo, Panama, or message us on WhatsApp: we ship worldwide with DHL."
   },
   "coleccion": {
     "titulo": "The collection",
@@ -78,7 +80,8 @@
     "tamano": "Size",
     "quitar": "Clear filters",
     "n_resultados": "{n, plural, =0 {No pieces} one {# piece} other {# pieces}}",
-    "vacia_texto": "Try fewer filters, or write to us and we will show you similar pieces."
+    "vacia_texto": "Try fewer filters, or write to us and we will show you similar pieces.",
+    "meta_titulo": "Handwoven Wounaan and Emberá Baskets · The Collection"
   },
   "ficha": {
     "volver": "← Back to the collection",
@@ -105,7 +108,10 @@
     "compartir": "Share",
     "copiado": "Link copied",
     "ruta": "Breadcrumb",
-    "leer": "Read more"
+    "leer": "Read more",
+    "meta_tipo": "Handwoven basket from the Darién",
+    "meta_texto": "{nombre}: a{diseno, select, geometrico { geometric} figurativo { figurative} mixto { mixed-design} other {}} basket handwoven by {etnia, select, wounaan {a Wounaan artisan} embera {an Emberá artisan} other {a Wounaan or Emberá artisan}} from the Darién{medidas}. See it at our gallery in Casco Antiguo, Panama, or ask us on WhatsApp.",
+    "meta_medidas": ", {alto} cm tall and {diametro} cm wide"
   },
   "valores": {
     "peine": "Peine",

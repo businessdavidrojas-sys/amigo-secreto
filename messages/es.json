@@ -58,7 +58,9 @@
     "anteriores": "Piezas anteriores",
     "siguientes": "Más piezas",
     "ver_n": "Ver las {n} piezas",
-    "ver_pieza": "Ver esta pieza"
+    "ver_pieza": "Ver esta pieza",
+    "meta_titulo": "Canastas Wounaan y Emberá del Darién · Galería de Arte Indígena, Panamá",
+    "meta_texto": "Canastas tejidas a mano por artesanas Wounaan y Emberá del Darién. Visítanos en el Casco Antiguo de Panamá o escríbenos por WhatsApp: enviamos a todo el mundo con DHL."
   },
   "coleccion": {
     "titulo": "La colección",
@@ -78,7 +80,8 @@
     "tamano": "Tamaño",
     "quitar": "Quitar filtros",
     "n_resultados": "{n, plural, =0 {Ninguna pieza} one {# pieza} other {# piezas}}",
-    "vacia_texto": "Prueba con menos filtros, o escríbenos y te mostramos piezas parecidas."
+    "vacia_texto": "Prueba con menos filtros, o escríbenos y te mostramos piezas parecidas.",
+    "meta_titulo": "Canastas Wounaan y Emberá hechas a mano · La colección"
   },
   "ficha": {
     "volver": "← Volver a la colección",
@@ -105,7 +108,10 @@
     "compartir": "Compartir",
     "copiado": "Enlace copiado",
     "ruta": "Ruta de navegación",
-    "leer": "Leer más"
+    "leer": "Leer más",
+    "meta_tipo": "Canasta tejida a mano del Darién",
+    "meta_texto": "{nombre}: canasta{diseno, select, geometrico { geométrica} figurativo { figurativa} mixto { de diseño mixto} other {}} tejida a mano por {etnia, select, wounaan {una artesana wounaan} embera {una artesana emberá} other {una artesana wounaan o emberá}} del Darién{medidas}. Puedes verla en la galería del Casco Antiguo, Panamá, o pedirla por WhatsApp.",
+    "meta_medidas": ", de {alto} cm de alto y {diametro} cm de diámetro"
   },
   "valores": {
     "peine": "Peine",

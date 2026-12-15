@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import Compartir from "@/components/Compartir";
 import GaleriaFicha from "@/components/GaleriaFicha";
+import JsonLd from "@/components/JsonLd";
 import TarjetaCanasta from "@/components/TarjetaCanasta";
 import { TuCompraCorta } from "@/components/TuCompra";
 import { contenidoPara } from "@/content/contenido";
@@ -24,8 +25,16 @@ export async function generateMetadata({
   if (!c) return { title: "Galería de Arte Indígena" };
   const t = await getTranslations({ locale, namespace: "ficha" });
   return metadatosPagina(locale, `/coleccion/${slug}`, {
-    titulo: `${c.nombre} · Galería de Arte Indígena`,
-    descripcion: c.descripcion ?? t("autenticidad"),
+    titulo: `${c.nombre} · ${t("meta_tipo")} · Galería de Arte Indígena`,
+    // La descripción de la pieza si la tiene; si no, una armada con sus datos reales.
+    descripcion:
+      c.descripcion ??
+      t("meta_texto", {
+        nombre: c.nombre,
+        diseno: c.diseno ?? "otro",
+        etnia: c.etnia ?? "otra",
+        medidas: c.altoCm && c.diametroCm ? t("meta_medidas", { alto: c.altoCm, diametro: c.diametroCm }) : "",
+      }),
     imagen: c.fotoUrls[0],
   });
 }
@@ -125,8 +134,7 @@ export default async function FichaCanasta({
 
   return (
     <main data-ficha className="flex flex-1 flex-col">
-      {/* "<" escapado: un nombre con "</script>" no puede cerrar la etiqueta y ejecutar código. */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados).replace(/</g, "\\u003c") }} />
+      <JsonLd datos={datosEstructurados} />
 
       <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-8">
         <nav aria-label={t("ruta")} className="text-sm">
