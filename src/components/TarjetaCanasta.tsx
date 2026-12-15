@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { recorteDe } from "@/lib/recortes";
 
 export type TarjetaCanastaDatos = {
   slug: string;
@@ -15,8 +16,7 @@ export type TarjetaCanastaDatos = {
   diseno?: "geometrico" | "figurativo" | "mixto" | null;
 };
 
-// Paneles de color cálido detrás de cada foto; el fondo crema de la foto se
-// funde con el panel (mix-blend-multiply) y la canasta queda como en una vitrina.
+// Paneles de color cálido detrás de cada canasta recortada, como en una vitrina.
 export const TONOS = ["#ebc37e", "#e2ab8e", "#d3cdaf", "#d8b38f", "#e6bb9a"];
 export function tonoDe(slug: string) {
   let h = 0;
@@ -41,19 +41,31 @@ export default async function TarjetaCanasta({
   const t = await getTranslations("tarjeta");
   const v = await getTranslations("valores");
   const Titulo = nivel;
+  const recorte = datos.fotoUrl ? recorteDe(datos.slug) : null;
   const medidas =
     datos.altoCm && datos.diametroCm ? `${datos.altoCm} × ${datos.diametroCm} cm` : null;
 
   return (
     <Link href={`/${locale}/coleccion/${datos.slug}`} className="aparecer group block">
       <div className="relative aspect-square overflow-hidden" style={{ backgroundColor: tonoDe(datos.slug) }}>
-        {datos.fotoUrl ? (
+        {recorte ? (
+          // La canasta recortada, sin teñir, con su sombra sobre el panel.
+          <div className={`absolute inset-[9%] transition duration-500 group-hover:scale-[1.04] ${datos.fotoUrl2 ? "group-hover:opacity-0" : ""}`}>
+            <Image
+              src={recorte}
+              alt={datos.nombre}
+              fill
+              sizes={sizes}
+              className="object-contain drop-shadow-[0_14px_16px_rgba(58,26,12,0.28)]"
+            />
+          </div>
+        ) : datos.fotoUrl ? (
           <Image
             src={datos.fotoUrl}
             alt={datos.nombre}
             fill
             sizes={sizes}
-            className={`object-cover mix-blend-multiply transition duration-500 group-hover:scale-[1.04] ${datos.fotoUrl2 ? "group-hover:opacity-0" : ""}`}
+            className={`object-cover transition duration-500 group-hover:scale-[1.04] ${datos.fotoUrl2 ? "group-hover:opacity-0" : ""}`}
           />
         ) : (
           <div className="patron flex h-full items-end p-5">
@@ -69,7 +81,7 @@ export default async function TarjetaCanasta({
             alt=""
             fill
             sizes={sizes}
-            className="object-cover opacity-0 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-100"
+            className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
         )}
         {datos.estado !== "disponible" && (

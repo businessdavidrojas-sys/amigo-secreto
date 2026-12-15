@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import Carrusel from "@/components/Carrusel";
 import TarjetaCanasta, { TONOS } from "@/components/TarjetaCanasta";
 import TuCompra from "@/components/TuCompra";
+import { recorteAlto, recorteDe } from "@/lib/recortes";
 import { contenidoPara } from "@/content/contenido";
 import { canastasColeccion, canastasDestacadas, type FiltrosColeccion } from "@/lib/canastas";
 import { metadatosPagina } from "@/lib/sitio";
@@ -86,18 +87,25 @@ export default async function Inicio({
     { texto: c("geometricas"), filtros: { diseno: "geometrico" }, consulta: "diseno=geometrico" },
     { texto: c("figurativas"), filtros: { diseno: "figurativo" }, consulta: "diseno=figurativo" },
   ];
-  // Cada puerta usa una foto distinta, y distinta de la portada.
+  // Cada puerta usa una foto distinta.
   const usadas = new Set([principal?.fotoUrl]);
   const conPiezas = await Promise.all(entradas.map(async (e) => ({ ...e, piezas: await canastasColeccion(locale, e.filtros) })));
   const puertas = conPiezas
     .filter((e) => e.piezas.length > 0)
     .map((e, i) => {
-      const p = e.piezas.find((x) => x.fotoUrl && !usadas.has(x.fotoUrl)) ?? e.piezas.find((x) => x.fotoUrl);
+      // Mejor una pieza con recorte, para ponerla sin teñir sobre el panel.
+      // Y una que no esté ya girando en la portada.
+      const libres = e.piezas.filter((x) => x.fotoUrl && !usadas.has(x.fotoUrl));
+      const p =
+        libres.find((x) => recorteAlto(x.slug) && !PORTADA.includes(x.slug)) ??
+        libres.find((x) => recorteDe(x.slug)) ??
+        libres[0] ??
+        e.piezas.find((x) => x.fotoUrl);
       usadas.add(p?.fotoUrl);
-      return { ...e, n: e.piezas.length, foto: p?.fotoUrl ?? null, tono: TONOS[i % TONOS.length] };
+      return { ...e, n: e.piezas.length, foto: p ? (recorteDe(p.slug) ?? p.fotoUrl) : null, tono: TONOS[i % TONOS.length] };
     });
   const todas = await canastasColeccion(locale, {});
-  // Canastas de la portada, ya recortadas en /public/portada; solo las que siguen en la colección.
+  // Canastas de la portada, ya recortadas en /public/recortes; solo las que siguen en la colección.
   const portada = PORTADA.map((slug) => todas.find((x) => x.slug === slug)).filter((x) => x !== undefined);
 
   return (
@@ -142,7 +150,7 @@ export default async function Inicio({
                 <div aria-hidden="true" className="absolute bottom-[12%] left-1/2 h-[5%] w-[56%] -translate-x-1/2 rounded-[50%] bg-[#3a1a0c]/40 blur-md md:bottom-[13%]" />
                 <div className="portada-canasta absolute inset-x-[15%] bottom-[14.5%] top-[3%] md:inset-x-[16%] md:bottom-[15.5%] md:top-[6%]">
                   <Image
-                    src={`/portada/${x.slug}.webp`}
+                    src={`/recortes/${x.slug}.webp`}
                     alt={x.nombre}
                     fill
                     preload={i === 0}
@@ -243,7 +251,7 @@ export default async function Inicio({
                           alt=""
                           fill
                           sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
-                          className={`object-contain mix-blend-multiply transition-transform duration-700 [mask-image:radial-gradient(closest-side,black_62%,transparent)] group-hover:scale-105 ${
+                          className={`object-contain drop-shadow-[0_18px_20px_rgba(58,26,12,0.3)] transition-transform duration-700 group-hover:scale-105 ${
                             i === 0 ? "object-bottom" : "object-right-bottom"
                           }`}
                         />
