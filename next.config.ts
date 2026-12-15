@@ -6,6 +6,19 @@ const withNextIntl = createNextIntlPlugin();
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // Canastas renombradas al revisar las fotos: las direcciones viejas siguen llevando a su ficha.
+  async redirects() {
+    const renombradas: [string, string][] = [
+      ["aguilas-harpias", "peces-cafe-y-negro"],
+      ["palmera-y-tapires", "flores-y-hojas"],
+      ["plato-bajo-negro-crema-vino", "plana-negro-crema-y-vino"],
+    ];
+    return renombradas.map(([viejo, nuevo]) => ({
+      source: `/:locale(es|en)/coleccion/${viejo}`,
+      destination: `/:locale/coleccion/${nuevo}`,
+      permanent: true,
+    }));
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

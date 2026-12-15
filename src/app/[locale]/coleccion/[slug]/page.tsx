@@ -81,6 +81,7 @@ export default async function FichaCanasta({
   const textoCompra = c.estado === "vendida" ? inicio("escribenos") : t("me_interesa");
 
   const fichaTecnica: [string, string | null][] = [
+    [t("pueblo"), c.etnia ? v(c.etnia) : t("pueblo_pregunta")],
     [t("medidas"), medidas],
     [t("puntada"), c.puntada ? v(c.puntada) : null],
     [t("diseno"), c.diseno ? v(c.diseno) : null],

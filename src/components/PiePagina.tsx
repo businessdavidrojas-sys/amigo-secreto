@@ -16,7 +16,14 @@ export default async function PiePagina() {
           <a href="https://wa.me/50766590759" className="underline underline-offset-4 hover:text-tierra">
             {c("whatsapp")}
           </a>{" "}
-          · {t("instagram")}
+          ·{" "}
+          <a href="https://www.instagram.com/galeriadearteindigena/" className="underline underline-offset-4 hover:text-tierra">
+            {t("instagram")}
+          </a>{" "}
+          ·{" "}
+          <a href="mailto:panama_business@hotmail.com" className="underline underline-offset-4 hover:text-tierra">
+            panama_business@hotmail.com
+          </a>
         </p>
         <p className="pt-2">{t("nota")}</p>
         <p>{t("derechos")}</p>

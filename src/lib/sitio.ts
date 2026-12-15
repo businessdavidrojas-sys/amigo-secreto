@@ -68,6 +68,8 @@ export function datosGaleria(locale: string, descripcion: string, mapa: string) 
     description: descripcion,
     image: [`${base}/galeria/fachada.webp`, `${base}/og-es.jpg`],
     telephone: "+507 6659-0759",
+    email: "panama_business@hotmail.com",
+    sameAs: ["https://www.instagram.com/galeriadearteindigena/"],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Casco Antiguo, Ciudad de Panamá",

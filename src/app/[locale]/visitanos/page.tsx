@@ -18,6 +18,11 @@ export async function generateMetadata({
 }
 
 const WHATSAPP = "https://wa.me/50766590759";
+const INSTAGRAM = "https://www.instagram.com/galeriadearteindigena/";
+
+// Enlace para los datos de contacto: WhatsApp, correo e Instagram.
+const enlaceDe = (texto: string) =>
+  texto.startsWith("+507") ? WHATSAPP : texto.includes("@") && !texto.startsWith("@") ? `mailto:${texto}` : texto.startsWith("@") ? INSTAGRAM : null;
 
 // Un ícono por dato, en el mismo orden que visitanos.datos.
 const ICONOS = [
@@ -96,8 +101,8 @@ export default async function Visitanos({ params }: { params: Promise<{ locale: 
                     {d.dato}
                   </dt>
                   <dd className="mt-1">
-                    {d.dato === "WhatsApp" ? (
-                      <a href={WHATSAPP} className="font-semibold underline underline-offset-4 hover:text-tierra">
+                    {enlaceDe(d.texto) ? (
+                      <a href={enlaceDe(d.texto)!} className="font-semibold underline underline-offset-4 hover:text-tierra">
                         {d.texto}
                       </a>
                     ) : (

@@ -40,7 +40,7 @@ Casco Antiguo, Panamá · Abierto todos los días, 9:00 a. m. – 7:00 p. m. · 
 | Cifra | Explicación |
 | --- | --- |
 | 3 años | puede tomar tejer una de las canastas más grandes |
-| 100 | puntadas por pulgada logran las tejedoras más finas |
+| 100 | puntadas por pulgada alcanzan unas pocas tejedoras. Una buena canasta pasa de 30. |
 | 0 bocetos | el diseño completo se planifica de memoria |
 | 1 hectárea | de selva da fibra para apenas dos canastas pequeñas al año |
 
@@ -386,7 +386,7 @@ Muy pronto vamos a presentar aquí a las tejedoras con su nombre, su comunidad y
 | Horario | Todos los días, 9:00 a. m. – 7:00 p. m. |
 | WhatsApp | +507 6659-0759 |
 | Correo | \[correo\] |
-| Instagram | @galeriadearteindigena \[confirmar el usuario exacto\] |
+| Instagram | @galeriadearteindigena |
 | Envíos | Enviamos a todo el mundo con DHL |
 | Idiomas | Te atendemos en español e inglés |
 
@@ -411,7 +411,7 @@ Muy pronto vamos a presentar aquí a las tejedoras con su nombre, su comunidad y
 
 - Galería de Arte Indígena · Canastas Wounaan y Emberá del Darién
 - Casco Antiguo, Panamá · Todos los días, 9:00 a. m. – 7:00 p. m. · Envíos a todo el mundo con DHL
-- WhatsApp +507 6659-0759 · \[correo\] · @galeriadearteindigena
+- WhatsApp +507 6659-0759 · panama_business@hotmail.com · @galeriadearteindigena
 - Cada canasta está hecha a mano y es única. Las fotos pueden variar ligeramente en color.
 - © \[año\] Galería de Arte Indígena
 

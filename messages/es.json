@@ -29,7 +29,7 @@
     "linea1": "Galería de Arte Indígena · Canastas Wounaan y Emberá del Darién",
     "linea2": "Casco Antiguo, Panamá · Todos los días, 9:00 a. m. – 7:00 p. m. · Envíos a todo el mundo con DHL",
     "nota": "Cada canasta está hecha a mano y es única. Las fotos pueden variar ligeramente en color.",
-    "derechos": "© [año] Galería de Arte Indígena",
+    "derechos": "© 2026 Galería de Arte Indígena",
     "instagram": "@galeriadearteindigena"
   },
   "inicio": {
@@ -41,7 +41,7 @@
     "cifra1": "3 años",
     "cifra1_texto": "puede tomar tejer una de las canastas más grandes",
     "cifra2": "100",
-    "cifra2_texto": "puntadas por pulgada logran las tejedoras más finas",
+    "cifra2_texto": "puntadas por pulgada alcanzan unas pocas tejedoras. Una buena canasta pasa de 30.",
     "cifra3": "0 bocetos",
     "cifra3_texto": "el diseño completo se planifica de memoria",
     "cifra4": "1 hectárea",
@@ -89,6 +89,8 @@
     "me_interesa": "Me interesa esta canasta",
     "vendida": "Esta pieza ya encontró casa. Escríbenos y te mostramos canastas parecidas.",
     "ficha_tecnica": "Ficha técnica",
+    "pueblo": "Pueblo",
+    "pueblo_pregunta": "Wounaan o Emberá: pregúntanos",
     "medidas": "Medidas",
     "puntada": "Puntada",
     "diseno": "Diseño",
