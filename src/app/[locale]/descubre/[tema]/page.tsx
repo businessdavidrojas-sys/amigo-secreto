@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -44,6 +45,8 @@ export default async function Tema({ params }: { params: Promise<{ locale: strin
   const anterior = lista[i - 1];
   const siguiente = lista[i + 1];
   const grupo = grupoDe(slug);
+  // Fotos propias de la galería que acompañan a un artículo.
+  const foto = slug === "como-se-teje-una-hosig-di" ? { src: "/descubre/tejido-en-proceso.webp", alt: "alt_tejido" as const } : undefined;
 
   // Piezas para seguir después de leer: del pueblo del artículo si lo tiene.
   const piezas = (await canastasColeccion(locale, { etnia: etniaDeEnlaces(tema) })).slice(0, 3);
@@ -91,9 +94,16 @@ export default async function Tema({ params }: { params: Promise<{ locale: strin
       {/* La cifra del artículo, en una banda a todo el ancho. */}
       {tema.cifra && (
         <div className="bg-tierra py-14 text-arena">
-          <div className="mx-auto max-w-6xl px-6">
-            <p className="font-display text-5xl leading-none text-ocre md:text-7xl">{tema.cifra.valor}</p>
-            <p className="mt-4 max-w-xl text-lg text-tarjeta">{tema.cifra.texto}</p>
+          <div className={`mx-auto max-w-6xl px-6 ${foto ? "grid items-center gap-10 md:grid-cols-2" : ""}`}>
+            <div>
+              <p className="font-display text-5xl leading-none text-ocre md:text-7xl">{tema.cifra.valor}</p>
+              <p className="mt-4 max-w-xl text-lg text-tarjeta">{tema.cifra.texto}</p>
+            </div>
+            {foto && (
+              <div className="relative aspect-square w-full overflow-hidden">
+                <Image src={foto.src} alt={t(foto.alt)} fill sizes="(min-width: 768px) 560px, 100vw" className="object-cover" />
+              </div>
+            )}
           </div>
         </div>
       )}
