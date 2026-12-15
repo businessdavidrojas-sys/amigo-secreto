@@ -21,6 +21,16 @@ const PASOS = [
 ];
 
 // Tira que se desliza con el dedo en el celular y es cuadrícula en escritorio.
+// Fotos del local para el recorrido, en el orden de una visita: la puerta, el pasillo y adentro.
+const RECORRIDO = [
+  { src: "fachada", clave: "fachada", vertical: false },
+  { src: "pasillo", clave: "pasillo", vertical: true },
+  { src: "vitrina", clave: "vitrina", vertical: false },
+  { src: "estanteria", clave: "estanteria", vertical: false },
+  { src: "mascaras-pared", clave: "mascaras_pared", vertical: false },
+  { src: "mascaras-interior", clave: "mascaras_interior", vertical: true },
+];
+
 const PORTADA = ["zigzag-rojo-y-amarillo", "mariposas", "guacamayos-en-ramas", "conica-amarillo-y-rojo", "aguilas-harpias"];
 
 const TIRA = "-mx-6 flex snap-x snap-mandatory scroll-px-6 md:scroll-px-0 gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0";
@@ -356,24 +366,57 @@ export default async function Inicio({
         </section>
       )}
 
-      {/* 8. Cierre */}
+      {/* 8. Recorrido por la galería: al bajar, la sección se queda fija y las fotos
+          del local pasan de lado, como caminando por la tienda. Solo CSS
+          (animation-timeline); sin soporte o con movimiento reducido es una tira
+          que se desliza con el dedo. */}
       <div className="patron h-3" aria-hidden="true" />
-      <section className="bg-jagua text-arena">
-        <div className="mx-auto grid max-w-6xl md:grid-cols-2 md:items-center">
-          <div className="px-6 py-20 md:py-24 md:pr-14">
-            <h2 className="font-display text-4xl md:text-5xl">{t("cierre_titulo")}</h2>
-            <p className="mt-5 max-w-xl text-tarjeta">{t("cierre_texto")}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={WHATSAPP} className="bg-ocre px-5 py-3.5 font-semibold text-jagua transition-transform hover:-translate-y-0.5">
-                {t("escribenos")}
-              </a>
-              <Link href={`/${locale}/visitanos`} className="border-[1.5px] border-arena px-5 py-3.5 font-semibold transition-colors hover:bg-arena hover:text-jagua">
-                {m("visitanos")}
-              </Link>
+      <section aria-labelledby="recorrido" className="recorrido bg-jagua text-arena">
+        <div className="recorrido-fijo">
+          <div className="mx-auto w-full max-w-6xl px-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ocre">{g("recorrido_ante")}</p>
+            <h2 id="recorrido" className="mt-3 font-display text-4xl md:text-5xl">{g("por_dentro")}</h2>
+          </div>
+          <ul className="recorrido-pista">
+            {RECORRIDO.map((f) => (
+              <li key={f.src} className="shrink-0 snap-start">
+                <figure>
+                  <div className={`relative overflow-hidden bg-[#2a3042] ${f.vertical ? "recorrido-vertical" : "recorrido-horizontal"}`}>
+                    <Image
+                      src={`/galeria/${f.src}.webp`}
+                      alt={g(`alt_${f.clave}`)}
+                      fill
+                      sizes={f.vertical ? "(min-width: 768px) 36vw, 80vw" : "(min-width: 768px) 64vw, 85vw"}
+                      loading="eager"
+                      fetchPriority="low"
+                      className="recorrido-foto object-cover"
+                    />
+                  </div>
+                  <figcaption className="mt-3 text-sm text-tarjeta">{g(`pie_${f.clave}`)}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          <div aria-hidden="true" className="mx-auto h-0.5 w-full max-w-6xl px-6">
+            <div className="h-full bg-arena/15">
+              <div className="recorrido-avance h-full origin-left bg-ocre" />
             </div>
           </div>
-          <div className="relative aspect-[4/3] md:my-12">
-            <Image src="/galeria/fachada.webp" alt={g("alt_fachada")} fill sizes="(min-width: 1152px) 576px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+        </div>
+      </section>
+
+      {/* 9. Cierre, a continuación del recorrido */}
+      <section className="bg-jagua pb-24 pt-8 text-arena">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="font-display text-4xl md:text-5xl">{t("cierre_titulo")}</h2>
+          <p className="mt-5 max-w-xl text-tarjeta">{t("cierre_texto")}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={WHATSAPP} className="bg-ocre px-5 py-3.5 font-semibold text-jagua transition-transform hover:-translate-y-0.5">
+              {t("escribenos")}
+            </a>
+            <Link href={`/${locale}/visitanos`} className="border-[1.5px] border-arena px-5 py-3.5 font-semibold transition-colors hover:bg-arena hover:text-jagua">
+              {m("visitanos")}
+            </Link>
           </div>
         </div>
       </section>

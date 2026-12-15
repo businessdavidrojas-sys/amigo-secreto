@@ -171,6 +171,13 @@
     "alt_mascaras_pared": "Woven masks of jaguars, birds and other animals hanging on a stone wall.",
     "alt_mascaras_interior": "Wall covered with carved and painted animal masks, with the shop in the background.",
     "alt_vitrina": "Wounaan and Emberá baskets with zigzags, flowers, butterflies and birds in the foreground, with display cases full of baskets behind.",
-    "alt_estanteria": "Wooden shelving and a display case filled with woven baskets of different sizes, colors and designs."
+    "alt_estanteria": "Wooden shelving and a display case filled with woven baskets of different sizes, colors and designs.",
+    "recorrido_ante": "Walk through the gallery",
+    "pie_fachada": "The entrance, in Casco Antiguo",
+    "pie_pasillo": "The aisle",
+    "pie_vitrina": "The display cases",
+    "pie_estanteria": "The basket shelves",
+    "pie_mascaras_pared": "Masks on the stone wall",
+    "pie_mascaras_interior": "The wall of masks"
   }
 }

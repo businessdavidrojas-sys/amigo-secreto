@@ -205,3 +205,99 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   }
 }
 
+
+/* Recorrido por la galería (Inicio). Por defecto, una tira que se desliza con
+   el dedo. Si el navegador tiene animaciones ligadas al scroll y no se pidió
+   menos movimiento, la sección mide varias pantallas, su contenido se queda
+   fijo y la tira avanza de lado mientras se baja. */
+.recorrido-fijo {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-block: 5rem 3rem;
+}
+.recorrido-pista {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.5rem;
+  padding-inline: 1.5rem;
+  scrollbar-width: none;
+}
+.recorrido-horizontal {
+  aspect-ratio: 4 / 3;
+  height: min(58svh, 63vw);
+}
+.recorrido-vertical {
+  aspect-ratio: 3 / 4;
+  height: min(58svh, 110vw);
+}
+.recorrido-avance {
+  transform: scaleX(0);
+}
+@media (min-width: 768px) {
+  .recorrido-pista {
+    gap: 2rem;
+    padding-inline: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
+    scroll-padding-inline: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
+  }
+  .recorrido-horizontal,
+  .recorrido-vertical {
+    height: 56svh;
+  }
+}
+
+@keyframes recorrer {
+  to {
+    transform: translateX(calc(-100% + 100vw));
+  }
+}
+@keyframes recorrido-foto {
+  from {
+    transform: scale(1.18) translateX(6%);
+  }
+  to {
+    transform: scale(1.18) translateX(-6%);
+  }
+}
+@keyframes avanzar {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .recorrido {
+      height: 420svh;
+      view-timeline-name: --recorrido;
+    }
+    .recorrido-fijo {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+      justify-content: center;
+      padding-block: 5.5rem 2rem;
+    }
+    .recorrido-pista {
+      width: max-content;
+      overflow: visible;
+      animation: recorrer linear both;
+      animation-timeline: --recorrido;
+      animation-range: contain 5% contain 95%;
+    }
+    .recorrido-foto {
+      animation: recorrido-foto linear both;
+      animation-timeline: --recorrido;
+      animation-range: contain 0% contain 100%;
+    }
+    .recorrido-avance {
+      animation: avanzar linear both;
+      animation-timeline: --recorrido;
+      animation-range: contain 5% contain 95%;
+    }
+  }
+}

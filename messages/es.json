@@ -171,6 +171,13 @@
     "alt_mascaras_pared": "Máscaras tejidas de jaguares, aves y otros animales colgadas sobre una pared de piedra.",
     "alt_mascaras_interior": "Pared cubierta de máscaras de animales talladas y pintadas, con la tienda al fondo.",
     "alt_vitrina": "Canastas Wounaan y Emberá con zigzags, flores, mariposas y aves en primer plano, con vitrinas llenas de canastas detrás.",
-    "alt_estanteria": "Estantería de madera y vitrina llenas de canastas tejidas de distintos tamaños, colores y diseños."
+    "alt_estanteria": "Estantería de madera y vitrina llenas de canastas tejidas de distintos tamaños, colores y diseños.",
+    "recorrido_ante": "Recorre la galería",
+    "pie_fachada": "La entrada, en el Casco Antiguo",
+    "pie_pasillo": "El pasillo",
+    "pie_vitrina": "Las vitrinas",
+    "pie_estanteria": "Las estanterías de canastas",
+    "pie_mascaras_pared": "Máscaras sobre la pared de piedra",
+    "pie_mascaras_interior": "La pared de máscaras"
   }
 }
