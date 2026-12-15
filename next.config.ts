@@ -9,7 +9,9 @@ const nextConfig: NextConfig = {
   // Canastas renombradas al revisar las fotos: las direcciones viejas siguen llevando a su ficha.
   async redirects() {
     const renombradas: [string, string][] = [
-      ["aguilas-harpias", "peces-cafe-y-negro"],
+      ["aguilas-harpias", "murcielagos-cafe-y-negro"],
+      ["peces-cafe-y-negro", "murcielagos-cafe-y-negro"],
+      ["aves-silvestres", "peces-azul-y-cafe"],
       ["palmera-y-tapires", "flores-y-hojas"],
       ["plato-bajo-negro-crema-vino", "plana-negro-crema-y-vino"],
     ];

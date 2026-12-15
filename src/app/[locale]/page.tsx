@@ -33,7 +33,7 @@ const RECORRIDO = [
   { src: "mascaras-interior", clave: "mascaras_interior", vertical: true },
 ];
 
-const PORTADA = ["zigzag-rojo-y-amarillo", "mariposas", "guacamayos-en-ramas", "conica-amarillo-y-rojo", "peces-cafe-y-negro"];
+const PORTADA = ["zigzag-rojo-y-amarillo", "mariposas", "guacamayos-en-ramas", "conica-amarillo-y-rojo", "murcielagos-cafe-y-negro"];
 
 const TIRA = "-mx-6 flex snap-x snap-mandatory scroll-px-6 md:scroll-px-0 gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0";
 const TIRA_ITEM = "w-[78%] shrink-0 snap-start sm:w-[45%] md:w-auto";

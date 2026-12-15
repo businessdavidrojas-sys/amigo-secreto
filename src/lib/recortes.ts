@@ -3,9 +3,9 @@
 // sobre un panel de color sin teñirlas. Una pieza nueva sin recorte se
 // muestra con su foto normal.
 const RECORTES: Record<string, number> = {
-  "peces-cafe-y-negro": 0.74,
+  "murcielagos-cafe-y-negro": 0.74,
   "ajedrez-blanco-y-negro": 0.95,
-  "aves-silvestres": 0.88,
+  "peces-azul-y-cafe": 0.88,
   "conica-amarillo-y-rojo": 0.6,
   "figura-humana-y-choza": 1.03,
   "futbol-messi-y-ronaldo": 0.92,
