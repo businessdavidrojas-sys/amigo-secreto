@@ -127,15 +127,16 @@ export default async function Inicio({
       </section>
 
       {/* 2. Cifras */}
-      <section className="bg-tierra py-16 text-arena">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-6 md:grid-cols-4">
+      {/* Sobre el fondo claro, como fichas de museo: línea fina arriba y la cifra en terracota. */}
+      <section className="mx-auto w-full max-w-6xl px-6 pt-16">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-x-10">
           {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="aparecer">
-              <p className="font-display text-4xl text-ocre md:text-6xl">{t(`cifra${n}`)}</p>
-              <p className="mt-3 text-[15px] text-tarjeta">{t(`cifra${n}_texto`)}</p>
+            <div key={n} className="aparecer flex flex-col border-t border-jagua/30 pt-5">
+              <dt className="order-2 mt-2 text-[15px] leading-snug text-texto-suave">{t(`cifra${n}_texto`)}</dt>
+              <dd className="order-1 font-display text-3xl leading-none text-tierra md:text-4xl">{t(`cifra${n}`)}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
 
       {/* 3. Entrar a la colección: mosaico editorial, una puerta grande y las demás alrededor */}
