@@ -12,7 +12,17 @@ export type TarjetaCanastaDatos = {
   fotoUrl?: string | null;
   fotoUrl2?: string | null;
   estado: "disponible" | "reservada" | "vendida";
+  diseno?: "geometrico" | "figurativo" | "mixto" | null;
 };
+
+// Paneles de color cálido detrás de cada foto; el fondo crema de la foto se
+// funde con el panel (mix-blend-multiply) y la canasta queda como en una vitrina.
+export const TONOS = ["#ebc37e", "#e2ab8e", "#d3cdaf", "#d8b38f", "#e6bb9a"];
+export function tonoDe(slug: string) {
+  let h = 0;
+  for (const ch of slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return TONOS[h % TONOS.length];
+}
 
 // Tarjeta de una canasta en la cuadrícula. Los datos llegarán desde Supabase.
 export default async function TarjetaCanasta({
@@ -36,14 +46,14 @@ export default async function TarjetaCanasta({
 
   return (
     <Link href={`/${locale}/coleccion/${datos.slug}`} className="aparecer group block">
-      <div className="relative aspect-square overflow-hidden bg-tarjeta">
+      <div className="relative aspect-square overflow-hidden" style={{ backgroundColor: tonoDe(datos.slug) }}>
         {datos.fotoUrl ? (
           <Image
             src={datos.fotoUrl}
             alt={datos.nombre}
             fill
             sizes={sizes}
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            className={`object-cover mix-blend-multiply transition duration-500 group-hover:scale-[1.04] ${datos.fotoUrl2 ? "group-hover:opacity-0" : ""}`}
           />
         ) : (
           <div className="patron flex h-full items-end p-5">
@@ -59,7 +69,7 @@ export default async function TarjetaCanasta({
             alt=""
             fill
             sizes={sizes}
-            className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            className="object-cover opacity-0 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-100"
           />
         )}
         {datos.estado !== "disponible" && (
@@ -74,7 +84,7 @@ export default async function TarjetaCanasta({
       </div>
       <Titulo className="mt-3 font-display text-lg leading-snug sm:mt-4 sm:text-xl">{datos.nombre}</Titulo>
       <p className="mt-1 text-sm text-texto-suave">
-        {[datos.tejedora, datos.etnia && v(datos.etnia), medidas].filter(Boolean).join(" · ")}
+        {[datos.tejedora, datos.etnia && v(datos.etnia), medidas].filter(Boolean).join(" · ") || (datos.diseno && v(datos.diseno))}
       </p>
     </Link>
   );

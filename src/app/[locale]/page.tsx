@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import TarjetaCanasta from "@/components/TarjetaCanasta";
+import Carrusel from "@/components/Carrusel";
+import TarjetaCanasta, { TONOS } from "@/components/TarjetaCanasta";
 import TuCompra from "@/components/TuCompra";
 import { contenidoPara } from "@/content/contenido";
 import { canastasColeccion, canastasDestacadas, type FiltrosColeccion } from "@/lib/canastas";
@@ -71,14 +72,17 @@ export default async function Inicio({
     { texto: c("geometricas"), filtros: { diseno: "geometrico" }, consulta: "diseno=geometrico" },
     { texto: c("figurativas"), filtros: { diseno: "figurativo" }, consulta: "diseno=figurativo" },
   ];
-  const puertas = (
-    await Promise.all(
-      entradas.map(async (e) => {
-        const piezas = await canastasColeccion(locale, e.filtros);
-        return { ...e, n: piezas.length, foto: piezas.find((p) => p.fotoUrl)?.fotoUrl ?? null };
-      }),
-    )
-  ).filter((p) => p.n > 0);
+  // Cada puerta usa una foto distinta, y distinta de la portada.
+  const usadas = new Set([principal?.fotoUrl]);
+  const conPiezas = await Promise.all(entradas.map(async (e) => ({ ...e, piezas: await canastasColeccion(locale, e.filtros) })));
+  const puertas = conPiezas
+    .filter((e) => e.piezas.length > 0)
+    .map((e, i) => {
+      const p = e.piezas.find((x) => x.fotoUrl && !usadas.has(x.fotoUrl)) ?? e.piezas.find((x) => x.fotoUrl);
+      usadas.add(p?.fotoUrl);
+      return { ...e, n: e.piezas.length, foto: p?.fotoUrl ?? null, tono: TONOS[i % TONOS.length] };
+    });
+  const todas = await canastasColeccion(locale, {});
 
   return (
     <main className="flex flex-1 flex-col">
@@ -134,44 +138,82 @@ export default async function Inicio({
         </div>
       </section>
 
-      {/* 3. Entrar a la colección por pueblo o por estilo */}
+      {/* 3. Entrar a la colección: mosaico editorial, una puerta grande y las demás alrededor */}
       {puertas.length > 0 && (
         <section className="mx-auto w-full max-w-6xl px-6 pt-24">
           <h2 className="font-display text-4xl md:text-5xl">{c("titulo")}</h2>
           <p className="mt-4 max-w-2xl text-lg text-texto-suave">{c("texto")}</p>
-          <ul className={`mt-10 ${TIRA} md:grid-cols-4`}>
-            {puertas.map((p) => (
-              <li key={p.consulta} className={`aparecer ${TIRA_ITEM}`}>
-                <Link
-                  href={`/${locale}/coleccion?${p.consulta}`}
-                  className="group relative isolate flex aspect-[3/4] items-end overflow-hidden bg-jagua p-5 text-arena"
-                >
-                  {p.foto ? (
-                    <Image
-                      src={p.foto}
-                      alt=""
-                      fill
-                      sizes="(min-width: 768px) 25vw, (min-width: 640px) 45vw, 78vw"
-                      className="-z-10 object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div aria-hidden="true" className="patron absolute inset-0 -z-10" />
-                  )}
-                  <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-jagua/90 via-jagua/20 to-transparent" />
-                  <div>
-                    <p className="font-display text-3xl">{p.texto}</p>
-                    <p className="mt-1 text-sm text-tarjeta">
-                      {t("n_piezas", { n: p.n })} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            ))}
+          <ul className="mt-10 grid grid-cols-2 gap-4 md:h-[34rem] md:grid-cols-4 md:grid-rows-2">
+            {[...puertas, null].map((p, i, lista) => {
+              // La primera ocupa 2×2; las demás reparten el otro bloque de 2×2.
+              const resto = lista.length - 1;
+              const forma =
+                i === 0
+                  ? "col-span-2 aspect-square md:aspect-auto md:row-span-2"
+                  : resto === 1
+                    ? "col-span-2 aspect-[2/1] md:aspect-auto md:row-span-2"
+                    : resto === 2 || (resto === 3 && i === 1)
+                      ? "col-span-2 aspect-[2/1] md:aspect-auto"
+                      : "aspect-square md:aspect-auto";
+              if (!p)
+                return (
+                  <li key="todas" className={`aparecer ${forma}`}>
+                    <Link
+                      href={`/${locale}/coleccion`}
+                      className="group flex h-full flex-col justify-between bg-jagua p-6 text-arena transition-colors hover:bg-tierra"
+                    >
+                      <span className="font-display text-5xl text-ocre md:text-6xl">{todas.length}</span>
+                      <span>
+                        <span className="block font-display text-2xl md:text-3xl">{t("todas_titulo")}</span>
+                        <span className="mt-1 inline-block text-sm text-tarjeta transition-transform group-hover:translate-x-1">→</span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              return (
+                <li key={p.consulta} className={`aparecer ${forma}`}>
+                  <Link
+                    href={`/${locale}/coleccion?${p.consulta}`}
+                    className="group relative isolate flex h-full overflow-hidden p-6"
+                    style={{ backgroundColor: p.tono }}
+                  >
+                    {p.foto ? (
+                      // La canasta entera, al lado o debajo del texto, nunca encima.
+                      <div
+                        className={`absolute -z-10 ${
+                          i === 0 ? "inset-x-6 bottom-4 top-28" : forma.includes("col-span-2") ? "inset-y-3 right-3 w-1/2" : "inset-x-3 bottom-2 top-20"
+                        }`}
+                        style={{ backgroundColor: p.tono }}
+                      >
+                        <Image
+                          src={p.foto}
+                          alt=""
+                          fill
+                          sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
+                          className={`object-contain mix-blend-multiply transition-transform duration-700 [mask-image:radial-gradient(closest-side,black_62%,transparent)] group-hover:scale-105 ${
+                            i === 0 ? "object-bottom" : "object-right-bottom"
+                          }`}
+                        />
+                      </div>
+                    ) : (
+                      <div aria-hidden="true" className="patron absolute inset-0 -z-10" />
+                    )}
+                    <div className="self-start">
+                      <p className={`font-display leading-none ${i === 0 ? "text-4xl md:text-5xl" : "text-2xl md:text-3xl"}`}>{p.texto}</p>
+                      <p className="mt-2 text-sm font-semibold text-tierra">
+                        {t("n_piezas", { n: p.n })}{" "}
+                        <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                      </p>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}
 
-      {/* 4. Piezas destacadas */}
+      {/* 4. Toda la colección en una tira con flechas */}
       <section className="mx-auto w-full max-w-6xl px-6 py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-display text-4xl md:text-5xl">{t("piezas_titulo")}</h2>
@@ -179,15 +221,26 @@ export default async function Inicio({
             {t("ver_toda")}
           </Link>
         </div>
-        {destacadas.length === 0 ? (
+        {todas.length === 0 ? (
           <p className="mt-8 text-texto-suave">{t("sin_piezas")}</p>
         ) : (
-          <div className={`mt-10 ${TIRA} md:grid-cols-3`}>
-            {destacadas.slice(0, 3).map((x) => (
-              <div key={x.slug} className={TIRA_ITEM}>
-                <TarjetaCanasta datos={x} locale={locale} />
-              </div>
-            ))}
+          <div className="mt-8">
+            <Carrusel etiqueta={t("piezas_titulo")} anterior={t("anteriores")} siguiente={t("siguientes")}>
+              {todas.slice(0, 12).map((x) => (
+                <li key={x.slug} className="w-[72%] shrink-0 snap-start sm:w-[42%] md:w-[30%] lg:w-[23%]">
+                  <TarjetaCanasta datos={x} locale={locale} sizes="(min-width: 1024px) 23vw, (min-width: 768px) 30vw, (min-width: 640px) 42vw, 72vw" />
+                </li>
+              ))}
+              <li className="w-[72%] shrink-0 snap-start sm:w-[42%] md:w-[30%] lg:w-[23%]">
+                <Link
+                  href={`/${locale}/coleccion`}
+                  className="group flex aspect-square flex-col justify-end bg-jagua p-6 text-arena transition-colors hover:bg-tierra"
+                >
+                  <span className="font-display text-2xl">{t("ver_n", { n: todas.length })}</span>
+                  <span aria-hidden="true" className="mt-2 text-ocre transition-transform group-hover:translate-x-1">→</span>
+                </Link>
+              </li>
+            </Carrusel>
           </div>
         )}
       </section>

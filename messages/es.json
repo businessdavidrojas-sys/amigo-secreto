@@ -53,7 +53,11 @@
     "cierre_texto": "Una foto no muestra lo fina que es una puntada. Te esperamos en el Casco Antiguo, o escríbenos y te mandamos fotos y medidas de cualquier pieza.",
     "bajar": "Descubre su historia",
     "n_piezas": "{n, plural, one {# pieza} other {# piezas}}",
-    "historia_enlace": "Conoce nuestra historia"
+    "historia_enlace": "Conoce nuestra historia",
+    "todas_titulo": "Toda la colección",
+    "anteriores": "Piezas anteriores",
+    "siguientes": "Más piezas",
+    "ver_n": "Ver las {n} piezas"
   },
   "coleccion": {
     "titulo": "La colección",
