@@ -21,15 +21,9 @@ export type PaginaLegal = {
   secciones: SeccionLegal[];
 };
 
-// Datos de la galería: los mismos en todas las páginas.
-const TITULAR = "[RELLENAR: nombre o razón social del titular]";
-const RUC = "[RELLENAR: RUC u otra identificación fiscal]";
-const DOMICILIO = "[RELLENAR: dirección completa en el Casco Antiguo, Ciudad de Panamá]";
-const EMAIL = "panama_business@hotmail.com";
-const WHATSAPP = "+507 6659-0759";
-const ACTUALIZADO = "15 de diciembre de 2026";
+import { ACTUALIZADO, DOMICILIO, EMAIL, RUC, TITULAR, WHATSAPP } from "./legal-datos";
+import { PAGINAS_LEGALES_EN } from "./legal.en";
 
-export const ACTUALIZACION = ACTUALIZADO;
 
 export const PAGINAS_LEGALES: PaginaLegal[] = [
   {
@@ -352,6 +346,10 @@ export const PAGINAS_LEGALES: PaginaLegal[] = [
   },
 ];
 
-export function paginaLegal(slug: string): PaginaLegal | undefined {
-  return PAGINAS_LEGALES.find((p) => p.slug === slug);
+export function paginasLegales(locale: string): PaginaLegal[] {
+  return locale === "en" ? PAGINAS_LEGALES_EN : PAGINAS_LEGALES;
+}
+
+export function paginaLegal(slug: string, locale: string): PaginaLegal | undefined {
+  return paginasLegales(locale).find((p) => p.slug === slug);
 }

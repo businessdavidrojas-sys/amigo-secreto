@@ -6,7 +6,7 @@ Este documento se preparó sin asesoría jurídica, para la revisión del abogad
 
 - **Caso:** galería establecida en Panamá que vende a consumidores de la Unión Europea. La venta se cierra por WhatsApp o email; la web no cobra ni recoge datos.
 - **Textos legales:** están en `src/content/legal.ts`.
-- **Páginas:** `/es/legal/aviso-legal`, `/es/legal/privacidad`, `/es/legal/cookies`, `/es/legal/condiciones` y `/es/legal/devoluciones`, enlazadas en el pie. En inglés (`/en/legal/…`) se muestra el texto en español, con un aviso de que la versión inglesa llegará tras la revisión.
+- **Páginas:** `/es/legal/aviso-legal`, `/es/legal/privacidad`, `/es/legal/cookies`, `/es/legal/condiciones` y `/es/legal/devoluciones`, enlazadas en el pie. La versión en inglés (`/en/legal/…`) está en `src/content/legal.en.ts`: es una traducción del texto en español, que es el que revisó el abogado. Los datos comunes (titular, RUC, dirección, correo, fecha) están en `src/content/legal-datos.ts`.
 - **Marcas en los textos:**
   - `[RELLENAR: …]` es un dato que falta (en la web aparece como «pendiente»).
   - `[REVISAR: …]` eran las dudas para el abogado; ya revisadas y quitadas del texto.

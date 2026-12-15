@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { ACTUALIZACION, PAGINAS_LEGALES, paginaLegal } from "@/content/legal";
+import { PAGINAS_LEGALES, paginaLegal, paginasLegales } from "@/content/legal";
+import { ACTUALIZADO, ACTUALIZADO_EN } from "@/content/legal-datos";
 import { metadatosPagina } from "@/lib/sitio";
 
 export function generateStaticParams() {
@@ -16,19 +17,19 @@ export async function generateMetadata({
   params: Promise<{ locale: string; pagina: string }>;
 }): Promise<Metadata> {
   const { locale, pagina } = await params;
-  const p = paginaLegal(pagina);
+  const p = paginaLegal(pagina, locale);
   if (!p) return {};
   return metadatosPagina(locale, `/legal/${p.slug}`, { titulo: p.titulo, descripcion: p.bajada });
 }
 
 // Lo que aún falta ([RELLENAR: …]) se muestra como «pendiente».
-function Texto({ texto, pendiente, lang }: { texto: string; pendiente: string; lang?: string }) {
+function Texto({ texto, pendiente }: { texto: string; pendiente: string }) {
   const partes = texto.split(/(\[RELLENAR[^\]]*\])/);
   return (
     <>
       {partes.map((parte, i) =>
         parte.startsWith("[RELLENAR") ? (
-          <span key={i} lang={lang} className="whitespace-nowrap border border-dashed border-jagua/40 px-1.5 text-[0.9em] italic text-texto-suave">
+          <span key={i} className="whitespace-nowrap border border-dashed border-jagua/40 px-1.5 text-[0.9em] italic text-texto-suave">
             {pendiente}
           </span>
         ) : (
@@ -42,7 +43,7 @@ function Texto({ texto, pendiente, lang }: { texto: string; pendiente: string; l
 export default async function Legal({ params }: { params: Promise<{ locale: string; pagina: string }> }) {
   const { locale, pagina } = await params;
   setRequestLocale(locale);
-  const p = paginaLegal(pagina);
+  const p = paginaLegal(pagina, locale);
   if (!p) notFound();
   const t = await getTranslations("legal");
 
@@ -53,7 +54,7 @@ export default async function Legal({ params }: { params: Promise<{ locale: stri
         <nav aria-label={t("paginas")} className="md:sticky md:top-28 md:self-start">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tierra">{t("antetitulo")}</p>
           <ul className="mt-4 flex flex-wrap gap-2 md:flex-col md:gap-1">
-            {PAGINAS_LEGALES.map((x) => (
+            {paginasLegales(locale).map((x) => (
               <li key={x.slug}>
                 <Link
                   href={`/${locale}/legal/${x.slug}`}
@@ -69,30 +70,27 @@ export default async function Legal({ params }: { params: Promise<{ locale: stri
           </ul>
         </nav>
 
-        <article lang="es" className="max-w-3xl">
-          {t("solo_es") && (
-            <p lang={locale} className="mb-8 border-l-4 border-ocre bg-tarjeta p-4 text-sm">{t("solo_es")}</p>
-          )}
+        <article className="max-w-3xl">
           <h1 className="font-display text-4xl leading-tight md:text-5xl">{p.titulo}</h1>
           <p className="mt-4 text-lg text-texto-suave">{p.bajada}</p>
           <p className="mt-4 text-sm text-texto-suave">
-            {t("actualizado")}: {ACTUALIZACION}
+            {t("actualizado")}: {locale === "en" ? ACTUALIZADO_EN : ACTUALIZADO}
           </p>
-          <p lang={locale} className="mt-6 border-l-4 border-ocre bg-tarjeta p-4 text-sm">{t("pendiente")}</p>
+          <p className="mt-6 border-l-4 border-ocre bg-tarjeta p-4 text-sm">{t("pendiente")}</p>
 
           {p.secciones.map((s) => (
             <section key={s.titulo} className="mt-12">
               <h2 className="font-display text-2xl md:text-3xl">{s.titulo}</h2>
               {s.parrafos?.map((x, i) => (
                 <p key={i} className="mt-4 text-[17px] leading-relaxed">
-                  <Texto texto={x} pendiente={t("dato_pendiente")} lang={locale} />
+                  <Texto texto={x} pendiente={t("dato_pendiente")} />
                 </p>
               ))}
               {s.lista && (
                 <ul className="mt-4 list-disc space-y-2 pl-6 text-[17px] leading-relaxed marker:text-tierra">
                   {s.lista.map((x, i) => (
                     <li key={i}>
-                      <Texto texto={x} pendiente={t("dato_pendiente")} lang={locale} />
+                      <Texto texto={x} pendiente={t("dato_pendiente")} />
                     </li>
                   ))}
                 </ul>
@@ -112,7 +110,7 @@ export default async function Legal({ params }: { params: Promise<{ locale: stri
                         <tr key={i} className="border-b border-jagua/15 align-top">
                           {fila.map((celda, j) => (
                             <td key={j} className="py-3 pr-4">
-                              <Texto texto={celda} pendiente={t("dato_pendiente")} lang={locale} />
+                              <Texto texto={celda} pendiente={t("dato_pendiente")} />
                             </td>
                           ))}
                         </tr>
@@ -123,7 +121,7 @@ export default async function Legal({ params }: { params: Promise<{ locale: stri
               )}
               {s.despues?.map((x, i) => (
                 <p key={i} className="mt-4 text-[17px] leading-relaxed">
-                  <Texto texto={x} pendiente={t("dato_pendiente")} lang={locale} />
+                  <Texto texto={x} pendiente={t("dato_pendiente")} />
                 </p>
               ))}
             </section>
