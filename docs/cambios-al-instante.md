@@ -1,26 +1,20 @@
 # Cambios de canastas al instante
 
-La web guarda una copia de la colección para cargar rápido. Sin este aviso, un cambio hecho en Supabase (una canasta nueva, una vendida, un nombre corregido) tarda de 15 a 30 minutos en verse.
+La web guarda una copia de la colección para cargar rápido. Para que un cambio hecho en Supabase (una canasta nueva, una vendida, un nombre corregido) se vea enseguida, la base de datos avisa a la web cada vez que cambian las tablas `canastas` o `tejedoras`, y la siguiente visita ya ve los datos nuevos.
 
-Con el aviso, Supabase llama a la web cada vez que cambia una canasta o una tejedora, y la siguiente visita ya ve los datos nuevos.
+**Estado:** activo desde el 15 de diciembre de 2026. Probado en la web en vivo: un cambio de estado se vio en la ficha a los pocos segundos.
 
-## Cómo se activa (una sola vez)
+## Cómo está montado
 
-1. **Inventar una clave.** Una frase larga que nadie adivine, por ejemplo cuatro o cinco palabras al azar con números. No la compartas ni la pongas en el código.
-2. **Vercel:** proyecto → Settings → Environment Variables → añadir `REVALIDAR_SECRETO` con esa clave (entorno Production). Después, Deployments → el último → Redeploy, para que la web la lea.
-3. **Supabase:** Database → Webhooks → Create a new hook:
-   - Name: `avisar-web-canastas`
-   - Table: `canastas` · Events: Insert, Update y Delete
-   - Type: HTTP Request · Method: POST
-   - URL: `https://amigo-secreto-jade-tau.vercel.app/api/revalidar` (cambiarla cuando haya dominio propio)
-   - HTTP Headers: añadir `x-revalidar-secreto` con la misma clave
-4. Repetir el paso 3 con la tabla `tejedoras` (nombre `avisar-web-tejedoras`).
+- **Web:** `src/app/api/revalidar/route.ts`. Solo responde si la petición trae la clave correcta en la cabecera `x-revalidar-secreto`.
+- **Vercel:** la variable `REVALIDAR_SECRETO` (tipo sensible, entorno Production) guarda la clave.
+- **Supabase:** la misma clave está en Vault con el nombre `revalidar_secreto`. Los triggers `avisar_web` de `canastas` y `tejedoras` llaman a `privado.avisar_web()`, que manda el aviso con `pg_net`. Ver `supabase/migrations/20261216100000_avisar_web.sql`.
+- La clave no está escrita en el código ni en el repositorio.
 
-## Cómo comprobar que funciona
+## Si algo cambia
 
-Cambiar algo pequeño de una canasta en Supabase (por ejemplo, el estado) y recargar su ficha: el cambio debe verse en unos segundos. En Supabase, el webhook muestra cada llamada; debe responder 200.
-
-- **401:** la clave de Supabase y la de Vercel no coinciden.
-- **503:** falta la variable `REVALIDAR_SECRETO` en Vercel, o no se hizo el Redeploy.
-
-El código está en `src/app/api/revalidar/route.ts`.
+- **Dominio propio:** cambiar la URL dentro de `privado.avisar_web()` (y en la migración).
+- **Cambiar la clave:** poner la nueva en Vercel (y volver a desplegar) y en Vault (`vault.update_secret`).
+- **Ver si los avisos llegan:** en Supabase, `select status_code, content, created from net._http_response order by created desc limit 10;`. Debe responder 200.
+  - **401:** la clave de Vault y la de Vercel no coinciden.
+  - **503:** falta la variable `REVALIDAR_SECRETO` en Vercel o no se volvió a desplegar.
