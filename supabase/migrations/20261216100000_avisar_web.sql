@@ -21,7 +21,7 @@ begin
   select decrypted_secret into clave from vault.decrypted_secrets where name = 'revalidar_secreto';
   if clave is not null then
     perform net.http_post(
-      url := 'https://amigo-secreto-jade-tau.vercel.app/api/revalidar',
+      url := 'https://galeria-arte-indigena.vercel.app/api/revalidar',
       headers := jsonb_build_object('Content-Type', 'application/json', 'x-revalidar-secreto', clave),
       body := '{}'::jsonb
     );
