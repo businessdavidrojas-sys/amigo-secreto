@@ -95,34 +95,65 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
 }
 
 /* Portada del Inicio: canastas recortadas que se turnan sobre el arco.
-   Solo CSS: cada diapositiva dura 5 s de un ciclo de 25 s. Sin la
-   animación (o con movimiento reducido) se ve solo la primera. */
+   Solo CSS. La primera canasta se queda 2,5 s para que la página no se vea
+   quieta; después cada una dura 5 s de un ciclo de 25 s, con un fundido
+   largo (1,5 s) que se cruza con la siguiente. Sin la animación (o con
+   movimiento reducido) se ve solo la primera. */
 .portada-diapo ~ .portada-diapo {
   opacity: 0;
   visibility: hidden;
+}
+
+@keyframes portada-inicio {
+  0%,
+  62.5% {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(1.01);
+  }
 }
 
 @keyframes portada {
   0% {
     opacity: 0;
     visibility: visible;
-    transform: translateY(28px) scale(0.95);
+    transform: translateY(20px) scale(0.97);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  4%,
-  18% {
+  6%,
+  20% {
     opacity: 1;
     visibility: visible;
     transform: none;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
   }
-  22% {
+  26% {
     opacity: 0;
     visibility: visible;
-    transform: translateY(-14px) scale(1.02);
+    transform: translateY(-10px) scale(1.01);
   }
-  22.1%,
+  26.1%,
   100% {
     opacity: 0;
     visibility: hidden;
+  }
+}
+
+@keyframes portada-barra-inicio {
+  0% {
+    transform: scaleX(0);
+  }
+  99.9% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
   }
 }
 
@@ -150,16 +181,27 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
+  /* La primera: 2,5 s quieta y se va; vuelve al ciclo a los 22,5 s. */
   .portada-diapo {
-    animation: portada 25s linear infinite;
+    animation:
+      portada-inicio 4s forwards,
+      portada 25s linear 22.5s infinite;
   }
   .portada-diapo ~ .portada-diapo {
-    opacity: 0;
+    animation: portada 25s linear infinite;
+    animation-delay: calc(2.5s + (var(--i) - 1) * 5s);
   }
   .portada-canasta {
     animation: flotar 6s ease-in-out infinite;
   }
   .portada-barra {
+    animation:
+      portada-barra-inicio 2.5s linear forwards,
+      portada-barra 25s linear 22.5s infinite;
+  }
+  .portada-barra.siguiente {
     animation: portada-barra 25s linear infinite;
+    animation-delay: calc(2.5s + (var(--i) - 1) * 5s);
   }
 }
+

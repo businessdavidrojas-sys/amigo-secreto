@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -93,12 +94,12 @@ export default async function Inicio({
       {/* 1. Portada: fondo cálido, titular a la izquierda y canastas recortadas que
           se turnan sobre un arco, sobresaliendo de él. Animación solo con CSS. */}
       <section
-        className="relative isolate grid overflow-hidden border-t border-jagua/10 text-jagua md:min-h-[calc(100svh-112px)] md:grid-cols-[1.05fr_1fr]"
+        className="relative isolate grid overflow-hidden border-t border-jagua/10 text-jagua md:min-h-[calc(100svh-112px)] md:grid-cols-[1fr_1.15fr]"
         style={{ background: "radial-gradient(ellipse at 72% 58%, #f3ecdd 0%, #e8dcc4 45%, #d9c9a8 100%)" }}
       >
         <div className="order-2 flex flex-col justify-center px-6 pb-14 pt-4 md:order-1 md:py-16 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-10">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tierra">{t("antetitulo")}</p>
-          <h1 className="mt-4 font-display text-5xl leading-[1.02] md:text-6xl lg:text-7xl">
+          <h1 className="mt-4 font-display text-5xl leading-[1.02] md:text-6xl">
             <Titular texto={t("titular")} />
           </h1>
           <p className="mt-6 max-w-xl text-lg text-texto-suave">{t("texto")}</p>
@@ -118,30 +119,30 @@ export default async function Inicio({
           </a>
         </div>
 
-        <div className="relative order-1 mx-auto aspect-[6/5] w-full max-w-md md:order-2 md:aspect-auto md:max-w-none">
+        <div className="relative order-1 mx-auto aspect-[10/9] w-full max-w-lg md:order-2 md:aspect-auto md:max-w-none">
           {/* El arco, con el tejido de fondo */}
-          <div aria-hidden="true" className="absolute inset-x-[12%] bottom-[16%] top-[30%] rounded-t-full bg-tierra md:inset-x-[14%] md:bottom-[18%] md:top-[34%]">
+          <div aria-hidden="true" className="absolute inset-x-[9%] bottom-[14%] top-[30%] rounded-t-full bg-tierra md:inset-x-[10%] md:bottom-[15%] md:top-[30%]">
             <div className="patron absolute inset-0 rounded-t-full opacity-25 mix-blend-multiply" />
           </div>
           {portada.length > 0 ? (
             portada.map((x, i) => (
-              <div key={x.slug} className="portada-diapo absolute inset-0" style={{ animationDelay: `${i * 5 - 1}s` }}>
+              <div key={x.slug} className="portada-diapo absolute inset-0" style={{ "--i": i } as CSSProperties}>
                 {/* Sombra en el piso y la canasta, más alta que el arco */}
-                <div aria-hidden="true" className="absolute bottom-[14%] left-1/2 h-[5%] w-[52%] -translate-x-1/2 rounded-[50%] bg-[#3a1a0c]/40 blur-md md:bottom-[16%]" />
-                <div className="portada-canasta absolute inset-x-[18%] bottom-[17%] top-[6%] md:inset-x-[21%] md:bottom-[19%] md:top-[10%]">
+                <div aria-hidden="true" className="absolute bottom-[12%] left-1/2 h-[5%] w-[56%] -translate-x-1/2 rounded-[50%] bg-[#3a1a0c]/40 blur-md md:bottom-[13%]" />
+                <div className="portada-canasta absolute inset-x-[15%] bottom-[14.5%] top-[3%] md:inset-x-[16%] md:bottom-[15.5%] md:top-[6%]">
                   <Image
                     src={`/portada/${x.slug}.webp`}
                     alt={x.nombre}
                     fill
                     preload={i === 0}
                     fetchPriority={i === 0 ? "high" : "low"}
-                    sizes="(min-width: 768px) 34vw, 70vw"
+                    sizes="(min-width: 768px) 48vw, 85vw"
                     className="object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,0.35)]"
                   />
                 </div>
                 <Link
                   href={`/${locale}/coleccion/${x.slug}`}
-                  className="group absolute inset-x-6 bottom-[4%] flex items-center justify-between gap-4 text-sm md:inset-x-[14%]"
+                  className="group absolute inset-x-6 bottom-[3%] flex items-center justify-between gap-4 text-sm md:inset-x-[12%]"
                 >
                   <span className="font-display text-lg">{x.nombre}</span>
                   <span className="shrink-0 font-semibold text-tierra">
@@ -155,10 +156,10 @@ export default async function Inicio({
           )}
           {/* Barras que avanzan con cada canasta */}
           {portada.length > 1 && (
-            <div aria-hidden="true" className="absolute inset-x-6 top-4 flex gap-1.5 md:inset-x-[14%] md:top-8">
+            <div aria-hidden="true" className="absolute inset-x-6 top-3 z-10 flex gap-1.5 md:inset-x-[12%] md:top-6">
               {portada.map((x, i) => (
                 <span key={x.slug} className="h-0.5 flex-1 overflow-hidden bg-jagua/15">
-                  <span className="portada-barra block h-full origin-left scale-x-0 bg-tierra" style={{ animationDelay: `${i * 5 - 1}s` }} />
+                  <span className={`portada-barra block h-full origin-left scale-x-0 bg-tierra${i > 0 ? " siguiente" : ""}`} style={{ "--i": i } as CSSProperties} />
                 </span>
               ))}
             </div>
