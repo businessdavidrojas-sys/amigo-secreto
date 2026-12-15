@@ -20,6 +20,8 @@ const PASOS = [
 ];
 
 // Tira que se desliza con el dedo en el celular y es cuadrícula en escritorio.
+const PORTADA = ["zigzag-rojo-y-amarillo", "mariposas", "guacamayos-en-ramas", "conica-amarillo-y-rojo", "aguilas-harpias"];
+
 const TIRA = "-mx-6 flex snap-x snap-mandatory scroll-px-6 md:scroll-px-0 gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0";
 const TIRA_ITEM = "w-[78%] shrink-0 snap-start sm:w-[45%] md:w-auto";
 
@@ -83,12 +85,18 @@ export default async function Inicio({
       return { ...e, n: e.piezas.length, foto: p?.fotoUrl ?? null, tono: TONOS[i % TONOS.length] };
     });
   const todas = await canastasColeccion(locale, {});
+  // Canastas de la portada, ya recortadas en /public/portada; solo las que siguen en la colección.
+  const portada = PORTADA.map((slug) => todas.find((x) => x.slug === slug)).filter((x) => x !== undefined);
 
   return (
     <main className="flex flex-1 flex-col">
-      {/* 1. Portada dividida: el titular a la izquierda, la canasta entera y limpia a la derecha */}
-      <section className="grid bg-jagua text-arena md:min-h-[calc(100svh-112px)] md:grid-cols-[1.1fr_1fr]">
-        <div className="order-2 flex flex-col justify-center px-6 pb-12 pt-10 md:order-1 md:py-16 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-12">
+      {/* 1. Portada: fondo cálido, titular a la izquierda y canastas recortadas que
+          se turnan sobre un arco, sobresaliendo de él. Animación solo con CSS. */}
+      <section
+        className="relative isolate grid overflow-hidden text-arena md:min-h-[calc(100svh-112px)] md:grid-cols-[1.05fr_1fr]"
+        style={{ background: "radial-gradient(ellipse at 72% 60%, #b5541c 0%, #7a2e12 48%, #4d1d0b 100%)" }}
+      >
+        <div className="order-2 flex flex-col justify-center px-6 pb-14 pt-4 md:order-1 md:py-16 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-10">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ocre">{t("antetitulo")}</p>
           <h1 className="mt-4 font-display text-5xl leading-[1.02] md:text-6xl lg:text-7xl">
             <Titular texto={t("titular")} />
@@ -98,7 +106,7 @@ export default async function Inicio({
             <Link href={`/${locale}/coleccion`} className="bg-ocre px-5 py-3.5 font-semibold text-jagua transition-transform hover:-translate-y-0.5">
               {t("ver_coleccion")}
             </Link>
-            <a href={WHATSAPP} className="border-[1.5px] border-arena px-5 py-3.5 font-semibold transition-colors hover:bg-arena hover:text-jagua">
+            <a href={WHATSAPP} className="border-[1.5px] border-arena px-5 py-3.5 font-semibold transition-colors hover:bg-arena hover:text-tierra">
               {t("escribenos")}
             </a>
           </div>
@@ -110,30 +118,50 @@ export default async function Inicio({
           </a>
         </div>
 
-        <div className="relative order-1 aspect-square bg-[#ece3d4] md:order-2 md:aspect-auto">
-          {principal?.fotoUrl ? (
-            <>
-              <Image
-                src={principal.fotoUrl}
-                alt={principal.nombre}
-                fill
-                preload
-                fetchPriority="high"
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover"
-              />
-              <Link
-                href={`/${locale}/coleccion/${principal.slug}`}
-                className="group absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 bg-jagua/90 px-6 py-4 text-sm text-arena backdrop-blur hover:bg-jagua"
-              >
-                <span className="font-display text-lg">{principal.nombre}</span>
-                <span className="shrink-0 font-semibold">
-                  {t("ver_pieza")} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
-                </span>
-              </Link>
-            </>
+        <div className="relative order-1 mx-auto aspect-[6/5] w-full max-w-md md:order-2 md:aspect-auto md:max-w-none">
+          {/* El arco, con el tejido de fondo */}
+          <div aria-hidden="true" className="absolute inset-x-[12%] bottom-[16%] top-[30%] rounded-t-full bg-ocre md:inset-x-[14%] md:bottom-[18%] md:top-[34%]">
+            <div className="patron absolute inset-0 rounded-t-full opacity-25 mix-blend-multiply" />
+          </div>
+          {portada.length > 0 ? (
+            portada.map((x, i) => (
+              <div key={x.slug} className="portada-diapo absolute inset-0" style={{ animationDelay: `${i * 5 - 1}s` }}>
+                {/* Sombra en el piso y la canasta, más alta que el arco */}
+                <div aria-hidden="true" className="absolute bottom-[14%] left-1/2 h-[5%] w-[52%] -translate-x-1/2 rounded-[50%] bg-black/35 blur-md md:bottom-[16%]" />
+                <div className="portada-canasta absolute inset-x-[18%] bottom-[17%] top-[6%] md:inset-x-[21%] md:bottom-[19%] md:top-[10%]">
+                  <Image
+                    src={`/portada/${x.slug}.webp`}
+                    alt={x.nombre}
+                    fill
+                    preload={i === 0}
+                    fetchPriority={i === 0 ? "high" : "low"}
+                    sizes="(min-width: 768px) 34vw, 70vw"
+                    className="object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,0.35)]"
+                  />
+                </div>
+                <Link
+                  href={`/${locale}/coleccion/${x.slug}`}
+                  className="group absolute inset-x-6 bottom-[4%] flex items-center justify-between gap-4 text-sm md:inset-x-[14%]"
+                >
+                  <span className="font-display text-lg">{x.nombre}</span>
+                  <span className="shrink-0 font-semibold text-ocre">
+                    {t("ver_pieza")} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                  </span>
+                </Link>
+              </div>
+            ))
           ) : (
             <div aria-hidden="true" className="patron absolute inset-0" />
+          )}
+          {/* Barras que avanzan con cada canasta */}
+          {portada.length > 1 && (
+            <div aria-hidden="true" className="absolute inset-x-6 top-4 flex gap-1.5 md:inset-x-[14%] md:top-8">
+              {portada.map((x, i) => (
+                <span key={x.slug} className="h-0.5 flex-1 overflow-hidden bg-arena/25">
+                  <span className="portada-barra block h-full origin-left scale-x-0 bg-ocre" style={{ animationDelay: `${i * 5 - 1}s` }} />
+                </span>
+              ))}
+            </div>
           )}
         </div>
       </section>
