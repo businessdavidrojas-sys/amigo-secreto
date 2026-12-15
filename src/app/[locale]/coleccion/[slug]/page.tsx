@@ -211,7 +211,7 @@ export default async function FichaCanasta({
           <div className="mx-auto max-w-6xl px-6">
             <h2 className="font-display text-3xl md:text-5xl">{t("como_se_hizo")}</h2>
             <ul
-              className={`-mx-6 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 ${
+              className={`-mx-6 mt-10 flex snap-x snap-mandatory scroll-px-6 md:scroll-px-0 gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 ${
                 historias.length % 3 === 0 ? "lg:grid-cols-3" : historias.length >= 4 ? "lg:grid-cols-4" : ""
               }`}
             >
@@ -240,7 +240,7 @@ export default async function FichaCanasta({
               {inicio("ver_toda")}
             </Link>
           </div>
-          <div className="-mx-6 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
+          <div className="-mx-6 mt-10 flex snap-x snap-mandatory scroll-px-6 md:scroll-px-0 gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
             {relacionadas.map((x) => (
               <div key={x.slug} className="w-[70%] shrink-0 snap-start sm:w-[45%] md:w-auto">
                 <TarjetaCanasta datos={x} locale={locale} />

@@ -220,7 +220,7 @@ export default async function Tema({ params }: { params: Promise<{ locale: strin
               {inicio("ver_toda")}
             </Link>
           </div>
-          <div className="-mx-6 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
+          <div className="-mx-6 mt-10 flex snap-x snap-mandatory scroll-px-6 md:scroll-px-0 gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
             {piezas.map((x) => (
               <div key={x.slug} className="w-[70%] shrink-0 snap-start sm:w-[45%] md:w-auto">
                 <TarjetaCanasta datos={x} locale={locale} />
