@@ -57,7 +57,8 @@
     "todas_titulo": "The whole collection",
     "anteriores": "Previous pieces",
     "siguientes": "More pieces",
-    "ver_n": "See all {n} pieces"
+    "ver_n": "See all {n} pieces",
+    "ver_pieza": "See this piece"
   },
   "coleccion": {
     "titulo": "The collection",

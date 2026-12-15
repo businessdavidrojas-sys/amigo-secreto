@@ -86,26 +86,11 @@ export default async function Inicio({
 
   return (
     <main className="flex flex-1 flex-col">
-      {/* 1. Portada a todo el ancho */}
-      <section className="relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden bg-jagua text-arena">
-        {principal?.fotoUrl ? (
-          <Image
-            src={principal.fotoUrl}
-            alt={principal.nombre}
-            fill
-            preload
-            fetchPriority="high"
-            sizes="100vw"
-            className="-z-10 object-cover object-bottom md:object-center"
-          />
-        ) : (
-          <div aria-hidden="true" className="patron absolute inset-0 -z-10" />
-        )}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-jagua via-jagua/65 to-jagua/10" />
-
-        <div className="mx-auto w-full max-w-6xl px-6 pb-12 pt-40">
+      {/* 1. Portada dividida: el titular a la izquierda, la canasta entera y limpia a la derecha */}
+      <section className="grid bg-jagua text-arena md:min-h-[calc(100svh-112px)] md:grid-cols-[1.1fr_1fr]">
+        <div className="order-2 flex flex-col justify-center px-6 pb-12 pt-10 md:order-1 md:py-16 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-12">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ocre">{t("antetitulo")}</p>
-          <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[1.02] md:text-7xl lg:text-8xl">
+          <h1 className="mt-4 font-display text-5xl leading-[1.02] md:text-6xl lg:text-7xl">
             <Titular texto={t("titular")} />
           </h1>
           <p className="mt-6 max-w-xl text-lg text-tarjeta">{t("texto")}</p>
@@ -117,12 +102,39 @@ export default async function Inicio({
               {t("escribenos")}
             </a>
           </div>
-          <a href="#historia" className="mt-12 inline-flex items-center gap-2 text-sm font-semibold text-tarjeta hover:text-ocre">
+          <a href="#historia" className="mt-12 hidden items-center gap-2 text-sm font-semibold text-tarjeta hover:text-ocre md:inline-flex">
             {t("bajar")}
             <svg aria-hidden="true" viewBox="0 0 24 24" className="invita-bajar h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M6 9l6 6 6-6" />
             </svg>
           </a>
+        </div>
+
+        <div className="relative order-1 aspect-square bg-[#ece3d4] md:order-2 md:aspect-auto">
+          {principal?.fotoUrl ? (
+            <>
+              <Image
+                src={principal.fotoUrl}
+                alt={principal.nombre}
+                fill
+                preload
+                fetchPriority="high"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+              />
+              <Link
+                href={`/${locale}/coleccion/${principal.slug}`}
+                className="group absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 bg-jagua/90 px-6 py-4 text-sm text-arena backdrop-blur hover:bg-jagua"
+              >
+                <span className="font-display text-lg">{principal.nombre}</span>
+                <span className="shrink-0 font-semibold">
+                  {t("ver_pieza")} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                </span>
+              </Link>
+            </>
+          ) : (
+            <div aria-hidden="true" className="patron absolute inset-0" />
+          )}
         </div>
       </section>
 
