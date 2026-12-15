@@ -62,7 +62,7 @@ Estas frases aparecen en la web; la mayoría vienen de `docs/contenido.md`. Para
 
 | Frase | Dónde | Duda |
 |---|---|---|
-| «Te decimos quién la hizo, de qué comunidad viene y con qué la tiñó» | Inicio y Colección (`messages/*.json`, `coleccion.texto`) | **Hoy no se cumple:** las 15 piezas no tienen tejedora, pueblo ni tintes cargados. O se completan los datos, o se cambia la frase. |
+| ~~«Te decimos quién la hizo, de qué comunidad viene y con qué la tiñó»~~ | Inicio y Colección (`messages/*.json`, `coleccion.texto`) | **Resuelto:** cambiada por «Pregúntanos por cualquiera y te contamos lo que sabemos de ella». Antes no se cumplía: las 15 piezas no tienen tejedora, pueblo ni tintes cargados. O se completan los datos, o se cambia la frase. |
 | «Sin intermediarios: conocemos a cada artesana por su nombre y sabemos de qué río viene cada pieza» | Portada del Inicio (`inicio.texto`) y Nosotros | ¿Se cumple para todas las piezas? |
 | «Desde 2001» y «más de dos décadas» | Inicio y Nosotros (`contenido.ts`, alrededor de las líneas 394 y 405) | ¿Hay documentación de la fecha? |
 | «1996: un curador de museo las describió entre las más finas que había visto» (Dr. Andrew Hunter Whiteford) | Descubre, «¿Las mejores canastas del mundo?» (línea 356 y siguientes) | ¿Se tiene la referencia exacta de la fuente? |

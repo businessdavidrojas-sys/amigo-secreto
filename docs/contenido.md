@@ -77,7 +77,7 @@ Nuestra galería aparece en *The Best Baskets in the World*, un libro dedicado a
 **Encabezado de la página**
 
 - Título: **La colección**
-- Texto: Cada canasta de esta página la tejió a mano una artesana Wounaan o Emberá del Darién. Ninguna se repite. Te decimos quién la hizo, de qué comunidad viene y con qué la tiñó.
+- Texto: Cada canasta de esta página la tejió a mano una artesana Wounaan o Emberá del Darién. Ninguna se repite. Pregúntanos por cualquiera y te contamos lo que sabemos de ella.
 
 **Filtros** *(chips arriba de la cuadrícula)*
 
