@@ -125,7 +125,8 @@ export default async function FichaCanasta({
 
   return (
     <main data-ficha className="flex flex-1 flex-col">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados) }} />
+      {/* "<" escapado: un nombre con "</script>" no puede cerrar la etiqueta y ejecutar código. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados).replace(/</g, "\\u003c") }} />
 
       <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-8">
         <nav aria-label={t("ruta")} className="text-sm">
