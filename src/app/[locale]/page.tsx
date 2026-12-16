@@ -356,7 +356,8 @@ export default async function Inicio({
 
       {/* 6. Cómo nace una canasta: los artículos de Descubre en orden, como
           láminas oscuras con un detalle de tejido, en el tono de la portada.
-          Las fotos son de canastas de la galería (la 3, una a medio tejer). */}
+          Fotos: 1, la selva con su río; 2, una palma con espinas; 3 y 4, canastas
+          de la galería (la 3, una a medio tejer). */}
       <section className="bg-[#16110d] py-24 text-[#f4efe6] md:py-32">
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -376,7 +377,7 @@ export default async function Inicio({
               <li key={tema.slug} className={`aparecer ${TIRA_ITEM}`}>
                 <Link href={`/${locale}/descubre/${tema.slug}`} className="group relative block aspect-[3/4] overflow-hidden bg-[#2a211a] ring-1 ring-[#f4efe6]/10">
                   <Image
-                    src={`/pasos/${i + 1}.webp`}
+                    src={`/pasos/${i + 1}-v2.webp`}
                     alt=""
                     fill
                     sizes="(min-width: 768px) 25vw, 78vw"
