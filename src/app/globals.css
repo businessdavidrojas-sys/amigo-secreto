@@ -101,49 +101,14 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   display: none;
 }
 
-/* Portada del Inicio: canastas recortadas que se turnan sobre el arco.
+/* Portada del Inicio: canastas recortadas que se turnan.
    Solo CSS. La primera canasta se queda 2,5 s para que la página no se vea
    quieta; después cada una dura 5 s de un ciclo de 25 s, con un fundido
    largo (1,5 s) que se cruza con la siguiente. Sin la animación (o con
    movimiento reducido) se ve solo la primera. */
-.portada-diapo ~ .portada-diapo,
-.portada-arco ~ .portada-arco {
+.portada-diapo ~ .portada-diapo {
   opacity: 0;
   visibility: hidden;
-}
-
-/* El arco cambia de color con cada canasta: solo se funde, no se mueve. */
-@keyframes portada-arco-inicio {
-  0%,
-  62.5% {
-    opacity: 1;
-    visibility: visible;
-  }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@keyframes portada-arco {
-  0% {
-    opacity: 0;
-    visibility: visible;
-  }
-  6%,
-  20% {
-    opacity: 1;
-    visibility: visible;
-  }
-  26% {
-    opacity: 0;
-    visibility: visible;
-  }
-  26.1%,
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
 }
 
 @keyframes portada-inicio {
@@ -233,15 +198,6 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
     animation: portada 25s linear infinite;
     animation-delay: calc(2.5s + (var(--i) - 1) * 5s);
   }
-  .portada-arco {
-    animation:
-      portada-arco-inicio 4s forwards,
-      portada-arco 25s linear 22.5s infinite;
-  }
-  .portada-arco ~ .portada-arco {
-    animation: portada-arco 25s linear infinite;
-    animation-delay: calc(2.5s + (var(--i) - 1) * 5s);
-  }
   .portada-canasta {
     animation: flotar 6s ease-in-out infinite;
   }
@@ -280,11 +236,6 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   .fondo-texto > div {
     background: linear-gradient(90deg, rgba(36, 20, 12, 0.72) 0%, rgba(36, 20, 12, 0.62) 45%, rgba(36, 20, 12, 0.35) 100%);
   }
-}
-
-/* El arco de color de la portada, con los bordes difuminados como un aura. */
-.portada-arco {
-  filter: blur(18px);
 }
 
 /* Recorrido por la galería (Inicio). Por defecto, una tira que se desliza con

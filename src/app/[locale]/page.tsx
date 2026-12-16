@@ -34,16 +34,6 @@ const RECORRIDO = [
 ];
 
 // Canastas de estudio, recortadas, que se turnan en la portada.
-// Color del arco detrás de cada canasta de la portada, elegido para que
-// contraste con sus colores.
-const ARCO: Record<string, string> = {
-  "zigzag-rojo-y-amarillo": "#1f5a55",
-  mariposas: "#7a2e12",
-  "guacamayos-en-ramas": "#24452f",
-  "conica-amarillo-y-rojo": "#9ab8b4",
-  "murcielagos-cafe-y-negro": "#2c3e5c",
-};
-
 const PORTADA = ["zigzag-rojo-y-amarillo", "mariposas", "guacamayos-en-ramas", "conica-amarillo-y-rojo", "murcielagos-cafe-y-negro"];
 
 const TIRA = "-mx-6 flex snap-x snap-mandatory scroll-px-6 md:scroll-px-0 gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0";
@@ -124,9 +114,8 @@ export default async function Inicio({
       <JsonLd datos={datosSitio()} />
       <JsonLd datos={datosGaleria(locale, t("meta_texto"), visitanos.mapaEnlace)} />
       {/* 1. Portada: el texto va sobre la estantería de la galería, que se funde
-          con el fondo claro; en lo claro, las canastas de estudio recortadas se
-          turnan sobre un arco de color que se pierde como un aura. Animación solo
-          con CSS. */}
+          con el fondo claro; en lo claro se turnan las canastas de estudio
+          recortadas, solas. Animación solo con CSS. */}
       <section
         className="relative isolate grid overflow-hidden text-jagua md:min-h-[calc(100svh-112px)] md:grid-cols-[1fr_1.1fr]"
         style={{ background: "radial-gradient(ellipse at 72% 58%, #f3ecdd 0%, #e8dcc4 45%, #d9c9a8 100%)" }}
@@ -159,20 +148,10 @@ export default async function Inicio({
         </div>
 
         <div className="relative order-1 mx-auto aspect-[10/9] w-full max-w-lg md:order-2 md:aspect-auto md:max-w-none">
-          {/* El arco cambia de color con cada canasta y se difumina en el fondo */}
-          <div aria-hidden="true" className="absolute inset-x-[9%] bottom-[14%] top-[30%] md:inset-x-[10%] md:bottom-[15%] md:top-[30%]">
-            {(portada.length > 0 ? portada : [{ slug: "" }]).map((x, i) => (
-              <div
-                key={x.slug || "vacio"}
-                className="portada-arco absolute inset-0 rounded-t-full"
-                style={{ "--i": i, backgroundColor: ARCO[x.slug] ?? "#7a2e12" } as CSSProperties}
-              />
-            ))}
-          </div>
           {portada.length > 0 ? (
             portada.map((x, i) => (
               <div key={x.slug} className="portada-diapo absolute inset-0" style={{ "--i": i } as CSSProperties}>
-                {/* Sombra en el piso y la canasta, más alta que el arco */}
+                {/* Sombra en el piso y la canasta */}
                 <div aria-hidden="true" className="absolute bottom-[12%] left-1/2 h-[5%] w-[56%] -translate-x-1/2 rounded-[50%] bg-[#3a1a0c]/40 blur-md md:bottom-[13%]" />
                 <div className="portada-canasta absolute inset-x-[15%] bottom-[14.5%] top-[3%] md:inset-x-[16%] md:bottom-[15.5%] md:top-[6%]">
                   <Image
