@@ -127,7 +127,7 @@ export default async function Inicio({
           canasta se ve en una sala ambientada que ocupa toda la pantalla, con un
           fundido lento entre una y otra. El texto se pone del lado libre de cada
           foto. Solo CSS. */}
-      <section className="portada relative isolate -mt-[72px] h-[100svh] min-h-[620px] overflow-hidden bg-[#16110d] text-[#f4efe6] [container-type:size]">
+      <section className="portada relative isolate -mt-[73px] h-[100svh] min-h-[620px] overflow-hidden bg-[#16110d] text-[#f4efe6] [container-type:size]">
         {portada.map((x, i) => {
           const { caja, lado } = ESCENA[x.slug];
           const [izq, arriba, ancho, alto] = caja;
