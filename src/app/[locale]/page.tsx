@@ -209,7 +209,7 @@ export default async function Inicio({
 
       {/* 3. Entrar a la colección: mosaico editorial, una puerta grande y las demás alrededor */}
       {puertas.length > 0 && (
-        <section data-continua className="mx-auto w-full max-w-6xl px-6 pt-24">
+        <section className="mx-auto w-full max-w-6xl px-6 pt-24">
           <h2 className="font-display text-4xl md:text-5xl">{c("titulo")}</h2>
           <p className="mt-4 max-w-2xl text-lg text-texto-suave">{c("texto")}</p>
           <ul className="mt-10 grid grid-cols-2 gap-4 md:h-[34rem] md:grid-cols-4 md:grid-rows-2">
@@ -450,9 +450,8 @@ export default async function Inicio({
         </div>
       </section>
 
-      {/* 9. Cierre, a continuación del recorrido (para el deslizamiento entre
-          secciones cuenta como parte de él) */}
-      <section data-continua className="bg-jagua pb-24 pt-8 text-arena">
+      {/* 9. Cierre, a continuación del recorrido */}
+      <section className="bg-jagua pb-24 pt-8 text-arena">
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="font-display text-4xl md:text-5xl">{t("cierre_titulo")}</h2>
           <p className="mt-5 max-w-xl text-tarjeta">{t("cierre_texto")}</p>

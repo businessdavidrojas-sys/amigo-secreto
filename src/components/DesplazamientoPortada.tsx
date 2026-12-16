@@ -2,13 +2,10 @@
 
 import { useEffect } from "react";
 
-// En el Inicio, cada sección se siente como una pantalla aparte: al empezar a
-// bajar (o subir) desde el borde de una sección, la página se desliza sola
-// hasta el principio de la siguiente (o de la anterior). Las secciones más
-// altas que la pantalla se recorren con normalidad por dentro, y el
-// deslizamiento llega cuando se alcanza su final. Una sección marcada con
-// data-continua se trata como parte de la anterior. Si la persona pidió menos
-// movimiento, no hace nada.
+// En el Inicio, la portada funciona como una pantalla aparte: al empezar a
+// bajar desde ella, la página se desliza sola hasta la sección siguiente, y al
+// subir desde justo debajo vuelve a la portada. El resto de la página se
+// desplaza con normalidad. Si la persona pidió menos movimiento, no hace nada.
 const DURACION = 1000;
 const ALTO_ENCABEZADO = 73;
 const MARGEN = 4;
@@ -27,21 +24,11 @@ export default function DesplazamientoPortada() {
     let toqueX = 0;
     let toqueGuiado = false;
 
-    // Tramos de la página: dónde empieza cada uno (dejando sitio al encabezado
-    // fijo) y dónde termina (su final pegado al borde inferior de la pantalla).
-    const tramos = () => {
-      const bloques = [
-        ...document.querySelectorAll<HTMLElement>("main > section:not([data-continua]), body > footer"),
-      ];
-      const maximo = document.documentElement.scrollHeight - window.innerHeight;
-      return bloques.map((b, i) => {
-        const arriba = b.getBoundingClientRect().top + window.scrollY;
-        const siguiente = bloques[i + 1];
-        const abajo = siguiente ? siguiente.getBoundingClientRect().top + window.scrollY : document.documentElement.scrollHeight;
-        const inicio = Math.min(maximo, Math.max(0, arriba - (i === 0 ? 0 : ALTO_ENCABEZADO)));
-        const fin = Math.min(maximo, Math.max(inicio, abajo - window.innerHeight));
-        return { inicio, fin };
-      });
+    // Dónde empieza la sección que sigue a la portada, dejando sitio al
+    // encabezado fijo.
+    const destino = () => {
+      const portada = document.querySelector<HTMLElement>("section.portada");
+      return portada ? portada.offsetTop + portada.offsetHeight - ALTO_ENCABEZADO : null;
     };
 
     const ir = (a: number) => {
@@ -61,27 +48,13 @@ export default function DesplazamientoPortada() {
     };
 
     // A dónde debe deslizarse un gesto hacia abajo (+1) o arriba (-1);
-    // null si se deja el desplazamiento normal.
+    // null si se deja el desplazamiento normal (fuera de la portada).
     const objetivo = (sentido: 1 | -1): number | null => {
       const y = window.scrollY;
-      const t = tramos();
-      let i = 0;
-      while (i + 1 < t.length && t[i + 1].inicio <= y + MARGEN) i++;
-      const actual = t[i];
-      if (!actual) return null;
-      if (sentido > 0) {
-        if (y < actual.fin - MARGEN) return null; // aún queda sección por recorrer
-        const sig = t[i + 1];
-        return sig && sig.inicio > y + MARGEN ? sig.inicio : null;
-      }
-      const ant = t[i - 1];
-      if (y <= actual.inicio + MARGEN) return ant && ant.fin < y - MARGEN ? ant.fin : null;
-      // Subiendo desde la sección siguiente, ya asoma el final de esta: se
-      // desliza hasta su final (o su principio, si cabe en pantalla).
-      if (y > actual.fin + MARGEN) return actual.fin;
-      // Dentro de una sección: si cabe en pantalla, vuelve a su principio;
-      // si es más alta, se recorre con normalidad.
-      return actual.fin <= actual.inicio + MARGEN ? actual.inicio : null;
+      const d = destino();
+      if (d === null) return null;
+      if (sentido > 0) return y < d - MARGEN ? d : null;
+      return y > 0 && y <= d + MARGEN ? 0 : null;
     };
 
     const rueda = (e: WheelEvent) => {
