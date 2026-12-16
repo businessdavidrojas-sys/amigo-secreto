@@ -39,7 +39,7 @@ export default function MenuMovil({
               key={e.href}
               href={e.href}
               onClick={() => setAbierto(false)}
-              className="border-b border-jagua/10 px-4 py-3.5 last:border-b-0"
+              className="border-b border-jagua/10 px-4 py-3.5 transition-colors last:border-b-0 hover:bg-arena/70 hover:text-tierra"
             >
               {e.texto}
             </Link>

@@ -152,7 +152,7 @@ export default async function Inicio({
 
               {/* El texto, del lado libre */}
               <div className={`portada-texto portada-${lado} absolute flex flex-col justify-end px-6 pb-12 lg:justify-center lg:pb-0`}>
-                <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.3em] text-[#f4efe6]/75 md:mb-5 md:text-[11px]">{t("antetitulo")}</p>
+                <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.3em] text-[#fbf8f2]/90 md:mb-5 md:text-[11px]">{t("antetitulo")}</p>
                 {i === 0 ? (
                   <h1 className="font-lujo text-[2.5rem] font-light leading-[1.05] min-[400px]:text-[2.8rem] md:text-[3.4rem] xl:text-[3.8rem]">
                     <Titular texto={t("titular")} lujo />
@@ -162,12 +162,12 @@ export default async function Inicio({
                     <Titular texto={t("titular")} lujo />
                   </p>
                 )}
-                <span aria-hidden="true" className="mt-5 block h-px w-14 bg-[#f4efe6]/50 md:mt-7" />
+                <span aria-hidden="true" className="mt-5 block h-px w-14 bg-[#fbf8f2]/70 md:mt-7" />
                 <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.28em] md:mt-6">{x.nombre}</p>
-                <p className="mt-2 max-w-sm font-lujo text-lg italic leading-snug text-[#f4efe6]/85 md:text-xl">{t(`portada_frases.${x.slug}`)}</p>
+                <p className="mt-2 max-w-sm font-lujo text-xl italic leading-snug text-[#fbf8f2]/95 md:text-[1.4rem]">{t(`portada_frases.${x.slug}`)}</p>
                 <Link
                   href={`/${locale}/coleccion/${x.slug}`}
-                  className="mt-4 self-start border-b border-[#f4efe6]/60 pb-1 text-[11px] font-medium uppercase tracking-[0.28em] transition-colors hover:border-[#f4efe6]"
+                  className="mt-5 self-start border-b border-[#fbf8f2]/70 pb-1 text-[11px] font-medium uppercase tracking-[0.28em] transition-colors hover:border-[#f4efe6]"
                 >
                   {t("ver_pieza")}
                 </Link>

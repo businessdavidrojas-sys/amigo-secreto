@@ -28,7 +28,7 @@ export default function CambioIdioma({ locale }: { locale: string }) {
               e.preventDefault();
               router.push(destino + consulta);
             }}
-            className="text-sm font-semibold uppercase tracking-wider text-tierra"
+            className="enlace-menu text-sm font-semibold uppercase tracking-wider text-tierra"
           >
             {l}
           </Link>

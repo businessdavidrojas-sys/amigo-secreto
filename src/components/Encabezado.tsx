@@ -31,7 +31,7 @@ export default async function Encabezado({ locale }: { locale: string }) {
         <div className="flex items-center gap-6">
           <nav aria-label={t("principal")} className="hidden gap-6 text-[15px] md:flex">
             {enlaces.map((e) => (
-              <Link key={e.href} href={e.href} className="hover:text-tierra">
+              <Link key={e.href} href={e.href} className="enlace-menu">
                 {e.texto}
               </Link>
             ))}

@@ -102,6 +102,32 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   display: none;
 }
 
+/* Enlaces del menú: una línea fina que crece desde el centro al pasar el
+   cursor o con el foco del teclado. */
+.enlace-menu {
+  position: relative;
+  padding-block: 0.35rem;
+  transition: color 0.3s ease;
+}
+.enlace-menu::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.enlace-menu:hover {
+  color: var(--color-tierra);
+}
+.enlace-menu:hover::after,
+.enlace-menu:focus-visible::after {
+  transform: scaleX(1);
+}
+
 /* Encabezado transparente sobre la portada del Inicio (ver MarcoEncabezado). */
 .encabezado {
   transition:
@@ -123,6 +149,9 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
 }
 .encabezado[data-transparente] a:hover {
   color: #fff;
+}
+.encabezado[data-transparente] .enlace-menu {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
 }
 .encabezado[data-transparente] .bg-tarjeta {
   color: var(--color-jagua);
@@ -162,6 +191,8 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
    un velo suave de ese lado para leerlo bien. */
 .portada-texto {
   inset: 0;
+  color: #fbf8f2;
+  text-shadow: 0 1px 16px rgba(10, 7, 5, 0.35);
   background: linear-gradient(180deg, transparent 38%, rgba(22, 17, 13, 0.82) 70%);
 }
 @media (min-width: 1024px) {
@@ -194,11 +225,11 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   0% {
     opacity: 0;
   }
-  4.17%,
+  5%,
   25% {
     opacity: 1;
   }
-  29.17%,
+  30%,
   100% {
     opacity: 0;
   }
@@ -206,26 +237,26 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
 
 @keyframes portada-texto {
   0%,
-  2.78% {
+  0.83% {
     opacity: 0;
     visibility: hidden;
   }
-  2.79% {
+  0.84% {
     opacity: 0;
     visibility: visible;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
-  6.94%,
-  22.2% {
+  3.6%,
+  23.3% {
     opacity: 1;
     visibility: visible;
     transform: none;
   }
-  25% {
+  25.5% {
     opacity: 0;
     visibility: visible;
   }
-  25.05%,
+  25.55%,
   100% {
     opacity: 0;
     visibility: hidden;
@@ -238,11 +269,13 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   }
   .portada-sala,
   .portada-texto {
-    animation: portada-sala 36s cubic-bezier(0.45, 0, 0.25, 1) infinite both;
-    animation-delay: calc(var(--i) * 9s - 2.5s);
+    animation: portada-sala 36s cubic-bezier(0.4, 0, 0.2, 1) infinite both;
+    animation-delay: calc(var(--i) * 9s - 1.8s);
+    will-change: opacity;
   }
   .portada-texto {
     animation-name: portada-texto;
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
   }
 }
 
