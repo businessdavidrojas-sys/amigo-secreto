@@ -128,17 +128,15 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   color: var(--color-jagua);
 }
 
-/* Portada del Inicio: 4 escenas de 9 s en un ciclo de 36 s. En cada una:
-   sobre el fondo oscuro aparece el recorte de la canasta (1,2 s), se queda un
-   momento, la sala se arma a su alrededor (1,5 s) y el recorte se retira bajo
-   la foto, que ya muestra la misma canasta en el mismo lugar. Luego entra el
-   texto, y al final todo se va al oscuro antes de la escena siguiente. La
-   primera escena ya se ve completa al cargar. Sin animación (o con movimiento
-   reducido) queda solo la primera sala con su texto. */
+/* Portada del Inicio: 4 salas ambientadas de 9 s en un ciclo de 36 s, con un
+   fundido lento (1,5 s) que se cruza con la siguiente. El texto de cada una
+   entra un poco después y se va antes del cambio. La primera ya se ve completa
+   al cargar. Sin animación (o con movimiento reducido) queda solo la primera
+   sala con su texto. */
 
 /* La foto cubre la pantalla como un object-fit: cover, pero en una caja propia
-   para que el recorte quede exactamente sobre la canasta de la foto. En
-   vertical se corre para que la canasta quede a la vista, arriba del texto. */
+   para poder correrla: en vertical, para que la canasta quede a la vista,
+   arriba del texto. */
 .portada-lienzo {
   --ancho: max(100cqw, 177.78cqh);
   --alto: max(100cqh, 56.25cqw);
@@ -188,67 +186,46 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   }
 }
 
-.portada-modelo {
-  opacity: 0;
-}
 .portada-escena ~ .portada-escena {
   visibility: hidden;
 }
 
-@keyframes portada-modelo {
+@keyframes portada-sala {
   0% {
     opacity: 0;
-    transform: translateY(12px);
   }
-  3.33% {
-    opacity: 1;
-    transform: none;
-  }
-  10.28% {
+  4.17%,
+  25% {
     opacity: 1;
   }
-  11.1%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes portada-sala {
-  0%,
-  6.11% {
-    opacity: 0;
-  }
-  10.28%,
-  21.67% {
-    opacity: 1;
-  }
-  25%,
+  29.17%,
   100% {
     opacity: 0;
   }
 }
 
 @keyframes portada-texto {
-  0% {
+  0%,
+  2.78% {
     opacity: 0;
     visibility: hidden;
   }
-  8.33% {
+  2.79% {
     opacity: 0;
     visibility: visible;
     transform: translateY(8px);
   }
-  11.67%,
-  21.1% {
+  6.94%,
+  22.2% {
     opacity: 1;
     visibility: visible;
     transform: none;
   }
-  23.3% {
+  25% {
     opacity: 0;
     visibility: visible;
   }
-  23.35%,
+  25.05%,
   100% {
     opacity: 0;
     visibility: hidden;
@@ -259,14 +236,10 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   .portada-escena ~ .portada-escena {
     visibility: visible;
   }
-  .portada-modelo,
   .portada-sala,
   .portada-texto {
     animation: portada-sala 36s cubic-bezier(0.45, 0, 0.25, 1) infinite both;
-    animation-delay: calc(var(--i) * 9s - 3.7s);
-  }
-  .portada-modelo {
-    animation-name: portada-modelo;
+    animation-delay: calc(var(--i) * 9s - 2.5s);
   }
   .portada-texto {
     animation-name: portada-texto;

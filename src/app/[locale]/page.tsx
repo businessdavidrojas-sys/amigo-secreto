@@ -7,7 +7,7 @@ import Carrusel from "@/components/Carrusel";
 import JsonLd from "@/components/JsonLd";
 import TarjetaCanasta, { TONOS } from "@/components/TarjetaCanasta";
 import TuCompra from "@/components/TuCompra";
-import { recorteAlto, recorteDe } from "@/lib/recortes";
+import { proporcionRecorte, recorteAlto, recorteDe } from "@/lib/recortes";
 import { contenidoPara } from "@/content/contenido";
 import { canastasColeccion, canastasDestacadas, type FiltrosColeccion } from "@/lib/canastas";
 import { datosGaleria, datosSitio, metadatosPagina } from "@/lib/sitio";
@@ -35,8 +35,12 @@ const RECORRIDO = [
 
 // Canastas de estudio, recortadas, que se turnan en la portada.
 const PORTADA = ["mariposas", "conica-amarillo-y-rojo", "zigzag-rojo-y-amarillo", "plana-negro-crema-y-vino"];
+// Canastas recortadas de la vitrina, bajo la portada.
+const VITRINA = ["guacamayos-en-ramas", "murcielagos-cafe-y-negro", "rosas-y-aves", "grecas-rosa-y-amarillo", "guacamayos-y-tucanes"];
+
 // Dónde está cada canasta dentro de su sala ambientada, en % de la foto
-// (izquierda, arriba, ancho, alto), y de qué lado va el texto para no taparla.
+// (izquierda, arriba, ancho, alto), para encuadrarla en el celular, y de qué
+// lado va el texto para no taparla.
 const ESCENA: Record<string, { caja: [number, number, number, number]; lado: "izquierda" | "derecha" }> = {
   mariposas: { caja: [26.7, 37.5, 13.6, 37.5], lado: "derecha" },
   "conica-amarillo-y-rojo": { caja: [37, 40.7, 12.7, 36.8], lado: "derecha" },
@@ -117,16 +121,20 @@ export default async function Inicio({
   const todas = await canastasColeccion(locale, {});
   // Canastas de la portada, ya recortadas en /public/recortes; solo las que siguen en la colección.
   const portada = PORTADA.map((slug) => todas.find((x) => x.slug === slug)).filter((x) => x !== undefined);
+  // Vitrina: canastas recortadas que no salen en la portada.
+  const vitrina = VITRINA.map((slug) => todas.find((x) => x.slug === slug))
+    .filter((x) => x !== undefined)
+    .map((x) => ({ slug: x.slug, nombre: x.nombre, recorte: recorteDe(x.slug)!, proporcion: proporcionRecorte(x.slug) }))
+    .filter((x) => x.recorte);
 
   return (
     <main className="flex flex-1 flex-col">
       <JsonLd datos={datosSitio()} />
       <JsonLd datos={datosGaleria(locale, t("meta_texto"), visitanos.mapaEnlace)} />
       {/* 1. Portada a pantalla completa, bajo el encabezado transparente. Cada
-          canasta se ve en una sala ambientada que ocupa toda la pantalla. Entre
-          una y otra, sobre el fondo oscuro aparece primero el recorte de la
-          canasta, justo donde estará en la foto, y la sala se arma a su
-          alrededor. El texto se pone del lado libre de cada foto. Solo CSS. */}
+          canasta se ve en una sala ambientada que ocupa toda la pantalla, con un
+          fundido lento entre una y otra. El texto se pone del lado libre de cada
+          foto. Solo CSS. */}
       <section className="portada relative isolate -mt-[72px] h-[100svh] min-h-[620px] overflow-hidden bg-[#16110d] text-[#f4efe6] [container-type:size]">
         {portada.map((x, i) => {
           const { caja, lado } = ESCENA[x.slug];
@@ -134,7 +142,7 @@ export default async function Inicio({
           const vars = { "--i": i, "--bx": (izq + ancho / 2) / 100, "--by": (arriba + alto / 2) / 100 } as CSSProperties;
           return (
             <div key={x.slug} className="portada-escena absolute inset-0" style={vars}>
-              {/* La foto, cubriendo la pantalla; el recorte va dentro, en el mismo lugar */}
+              {/* La foto, cubriendo la pantalla */}
               <div className="portada-lienzo absolute">
                 <div className="portada-sala absolute inset-0">
                   <Image
@@ -147,9 +155,6 @@ export default async function Inicio({
                     className="object-fill"
                   />
                   <div aria-hidden="true" className="portada-fundido absolute inset-x-0 bottom-0 h-[30%]" />
-                </div>
-                <div aria-hidden="true" className="portada-modelo absolute" style={{ left: `${izq}%`, top: `${arriba}%`, width: `${ancho}%`, height: `${alto}%` }}>
-                  <Image src={`/recortes/${x.slug}.webp`} alt="" fill sizes="25vw" fetchPriority="low" className="object-contain object-bottom" />
                 </div>
               </div>
 
@@ -194,6 +199,36 @@ export default async function Inicio({
         </div>
         <p className="pointer-events-none absolute right-4 top-[84px] text-[9px] uppercase tracking-[0.24em] text-[#f4efe6]/70 lg:hidden">{t("ambientacion")}</p>
       </section>
+
+      {/* 1b. Vitrina: canastas recortadas en fila, como sobre una repisa */}
+      {vitrina.length > 0 && (
+        <section className="mx-auto w-full max-w-6xl px-6 pt-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-display text-4xl md:text-5xl">{t("piezas_titulo")}</h2>
+            <Link href={`/${locale}/coleccion`} className="font-semibold text-tierra hover:underline">
+              {t("ver_toda")}
+            </Link>
+          </div>
+          <ul className="-mx-6 mt-10 flex snap-x snap-mandatory items-end gap-10 overflow-x-auto px-6 pb-2 lg:mx-0 lg:justify-between lg:gap-4 lg:overflow-visible lg:px-0">
+            {vitrina.map((x) => (
+              <li key={x.slug} className="aparecer shrink-0 snap-start lg:shrink">
+                <Link href={`/${locale}/coleccion/${x.slug}`} className="group flex flex-col items-center">
+                  <span className="relative block h-52 lg:h-48 xl:h-56" style={{ aspectRatio: x.proporcion }}>
+                    <Image
+                      src={x.recorte}
+                      alt={x.nombre}
+                      fill
+                      sizes="(min-width: 1024px) 16vw, 40vw"
+                      className="object-contain object-bottom drop-shadow-[0_18px_16px_rgba(58,26,12,0.28)] transition-transform duration-500 group-hover:-translate-y-1.5"
+                    />
+                  </span>
+                  <span className="mt-5 max-w-40 text-center font-display text-base leading-snug group-hover:text-tierra">{x.nombre}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* 2. Cifras */}
       {/* Sobre el fondo claro, como fichas de museo: línea fina arriba y la cifra en terracota. */}
