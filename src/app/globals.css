@@ -257,19 +257,34 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
 }
 
 
-/* Portada: velo sobre la foto de la estantería. Más oscuro y más difuminado
-   donde va el texto (abajo en el celular, a la izquierda en escritorio); casi
-   transparente detrás de las canastas para que se vea la estantería. */
-.velo-texto {
-  background: linear-gradient(180deg, rgba(36, 20, 12, 0.25) 0%, rgba(36, 20, 12, 0.45) 42%, rgba(36, 20, 12, 0.9) 62%);
-  backdrop-filter: blur(4px);
-  mask-image: linear-gradient(180deg, transparent 30%, black 58%);
+/* Portada: la foto de la estantería detrás del texto se funde con el fondo
+   claro (hacia arriba en el celular, hacia la derecha en escritorio). */
+.fondo-texto {
+  top: -2.5rem;
+  mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.6) 2.5rem, black 6rem);
+}
+.fondo-texto img {
+  filter: blur(1.5px);
+  transform: scale(1.04);
+}
+/* Velo: más oscuro detrás del texto para leerlo bien. */
+.fondo-texto > div {
+  background: linear-gradient(180deg, rgba(36, 20, 12, 0.45), rgba(36, 20, 12, 0.7) 30%);
 }
 @media (min-width: 768px) {
-  .velo-texto {
-    background: linear-gradient(90deg, rgba(36, 20, 12, 0.88) 0%, rgba(36, 20, 12, 0.7) 38%, rgba(36, 20, 12, 0.15) 70%, rgba(36, 20, 12, 0.1) 100%);
-    mask-image: linear-gradient(90deg, black 40%, transparent 72%);
+  .fondo-texto {
+    top: 0;
+    right: -24%;
+    mask-image: linear-gradient(90deg, black 45%, rgba(0, 0, 0, 0.75) 62%, rgba(0, 0, 0, 0.3) 80%, transparent 100%);
   }
+  .fondo-texto > div {
+    background: linear-gradient(90deg, rgba(36, 20, 12, 0.72) 0%, rgba(36, 20, 12, 0.62) 45%, rgba(36, 20, 12, 0.35) 100%);
+  }
+}
+
+/* El arco de color de la portada, con los bordes difuminados como un aura. */
+.portada-arco {
+  filter: blur(18px);
 }
 
 /* Recorrido por la galería (Inicio). Por defecto, una tira que se desliza con

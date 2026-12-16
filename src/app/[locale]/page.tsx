@@ -123,13 +123,20 @@ export default async function Inicio({
     <main className="flex flex-1 flex-col">
       <JsonLd datos={datosSitio()} />
       <JsonLd datos={datosGaleria(locale, t("meta_texto"), visitanos.mapaEnlace)} />
-      {/* 1. Portada: la estantería de la galería, algo difuminada, como si estuviéramos
-          dentro; más difuminada y oscura donde va el texto. Delante, las canastas
-          de estudio recortadas se turnan sobre un arco. Animación solo con CSS. */}
-      <section className="relative isolate grid overflow-hidden bg-[#24140c] text-arena md:min-h-[calc(100svh-112px)] md:grid-cols-[1fr_1.1fr]">
-        <Image src="/portada/estanteria-fondo.webp" alt="" fill preload sizes="100vw" className="-z-20 scale-110 object-cover" />
-        <div aria-hidden="true" className="velo-texto absolute inset-0 -z-10" />
-        <div className="order-2 flex flex-col justify-center px-6 pb-14 pt-2 md:order-1 md:py-16 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-10">
+      {/* 1. Portada: el texto va sobre la estantería de la galería, que se funde
+          con el fondo claro; en lo claro, las canastas de estudio recortadas se
+          turnan sobre un arco de color que se pierde como un aura. Animación solo
+          con CSS. */}
+      <section
+        className="relative isolate grid overflow-hidden text-jagua md:min-h-[calc(100svh-112px)] md:grid-cols-[1fr_1.1fr]"
+        style={{ background: "radial-gradient(ellipse at 72% 58%, #f3ecdd 0%, #e8dcc4 45%, #d9c9a8 100%)" }}
+      >
+        <div className="relative order-2 flex flex-col justify-center px-6 text-arena pb-14 pt-2 md:order-1 md:py-16 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-10">
+          {/* La estantería detrás del texto, con un velo para leerlo bien */}
+          <div aria-hidden="true" className="fondo-texto absolute inset-0 -z-10">
+            <Image src="/portada/estanteria-fondo.webp" alt="" fill preload sizes="(min-width: 768px) 60vw, 100vw" className="object-cover" />
+            <div className="absolute inset-0" />
+          </div>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ocre">{t("antetitulo")}</p>
           <h1 className="mt-4 font-display text-5xl leading-[1.02] md:text-6xl">
             <Titular texto={t("titular")} claro />
@@ -152,16 +159,15 @@ export default async function Inicio({
         </div>
 
         <div className="relative order-1 mx-auto aspect-[10/9] w-full max-w-lg md:order-2 md:aspect-auto md:max-w-none">
-          {/* El arco, con el tejido de fondo; cambia de color con cada canasta */}
-          <div aria-hidden="true" className="absolute inset-x-[9%] bottom-[14%] top-[30%] overflow-hidden rounded-t-full md:inset-x-[10%] md:bottom-[15%] md:top-[30%]">
+          {/* El arco cambia de color con cada canasta y se difumina en el fondo */}
+          <div aria-hidden="true" className="absolute inset-x-[9%] bottom-[14%] top-[30%] md:inset-x-[10%] md:bottom-[15%] md:top-[30%]">
             {(portada.length > 0 ? portada : [{ slug: "" }]).map((x, i) => (
               <div
                 key={x.slug || "vacio"}
-                className="portada-arco absolute inset-0"
+                className="portada-arco absolute inset-0 rounded-t-full"
                 style={{ "--i": i, backgroundColor: ARCO[x.slug] ?? "#7a2e12" } as CSSProperties}
               />
             ))}
-            <div className="patron absolute inset-0 opacity-25 mix-blend-multiply" />
           </div>
           {portada.length > 0 ? (
             portada.map((x, i) => (
@@ -183,8 +189,8 @@ export default async function Inicio({
                   href={`/${locale}/coleccion/${x.slug}`}
                   className="group absolute inset-x-6 bottom-[3%] flex items-center justify-between gap-4 text-sm md:inset-x-[12%]"
                 >
-                  <span className="font-display text-lg text-arena">{x.nombre}</span>
-                  <span className="shrink-0 font-semibold text-ocre">
+                  <span className="font-display text-lg">{x.nombre}</span>
+                  <span className="shrink-0 font-semibold text-tierra">
                     {t("ver_pieza")} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </Link>
@@ -197,8 +203,8 @@ export default async function Inicio({
           {portada.length > 1 && (
             <div aria-hidden="true" className="absolute inset-x-6 top-3 z-10 flex gap-1.5 md:inset-x-[12%] md:top-6">
               {portada.map((x, i) => (
-                <span key={x.slug} className="h-0.5 flex-1 overflow-hidden bg-arena/20">
-                  <span className={`portada-barra block h-full origin-left scale-x-0 bg-ocre${i > 0 ? " siguiente" : ""}`} style={{ "--i": i } as CSSProperties} />
+                <span key={x.slug} className="h-0.5 flex-1 overflow-hidden bg-jagua/15">
+                  <span className={`portada-barra block h-full origin-left scale-x-0 bg-tierra${i > 0 ? " siguiente" : ""}`} style={{ "--i": i } as CSSProperties} />
                 </span>
               ))}
             </div>
