@@ -179,11 +179,11 @@ export default async function Inicio({
         })}
 
         {/* Sombras fijas: arriba para el menú y abajo para el pie de la portada */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#16110d]/70 to-transparent" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-28 bg-gradient-to-t from-[#16110d]/60 to-transparent lg:block" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#16110d]/75 to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-[#16110d]/80 to-transparent lg:block" />
 
         {/* Pie de la portada */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden items-end justify-between px-6 pb-7 text-[11px] font-medium uppercase tracking-[0.28em] text-[#f4efe6]/80 lg:flex lg:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
+        <div className="portada-sombra pointer-events-none absolute inset-x-0 bottom-0 hidden items-end justify-between px-6 pb-7 text-[11px] font-medium uppercase tracking-[0.28em] text-[#f4efe6]/80 lg:flex lg:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
           <span>{t("lugar")}</span>
           <span className="text-[10px] text-[#f4efe6]/65">{t("ambientacion")}</span>
           <a href="#historia" className="pointer-events-auto inline-flex items-center gap-3 transition-colors hover:text-[#f4efe6]">
@@ -191,7 +191,7 @@ export default async function Inicio({
             <span aria-hidden="true" className="invita-bajar block h-6 w-px bg-current" />
           </a>
         </div>
-        <p className="pointer-events-none absolute right-4 top-[84px] text-[9px] uppercase tracking-[0.24em] text-[#f4efe6]/70 lg:hidden">{t("ambientacion")}</p>
+        <p className="pointer-events-none absolute right-4 top-[84px] bg-[#16110d]/55 px-2 py-1 text-[9px] uppercase tracking-[0.24em] text-[#f4efe6]/90 backdrop-blur-sm lg:hidden">{t("ambientacion")}</p>
       </section>
 
       {/* 2. Cifras */}
