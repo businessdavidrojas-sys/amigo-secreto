@@ -128,56 +128,37 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   color: var(--color-jagua);
 }
 
-/* Portada del Inicio: luz cálida detrás de la canasta y un velo para el texto. */
-.portada-luz {
-  background:
-    radial-gradient(ellipse 60% 55% at 50% 38%, rgba(196, 140, 88, 0.22), transparent 70%),
-    linear-gradient(180deg, rgba(22, 17, 13, 0.55) 0%, transparent 25%, transparent 70%, rgba(22, 17, 13, 0.6) 100%);
-}
-@media (min-width: 768px) {
-  .portada-luz {
-    background:
-      radial-gradient(ellipse 38% 60% at 70% 52%, rgba(196, 140, 88, 0.22), transparent 70%),
-      linear-gradient(90deg, rgba(22, 17, 13, 0.65) 0%, transparent 55%),
-      linear-gradient(180deg, rgba(22, 17, 13, 0.5) 0%, transparent 22%);
-  }
-}
-.portada-velo {
-  background: linear-gradient(180deg, transparent, rgba(22, 17, 13, 0.75) 45%);
-}
-
-/* Las canastas y sus textos se turnan: 5 s cada una en un ciclo de 25 s, con
-   un fundido lento de 1,5 s que se cruza con la siguiente. La primera ya se ve
-   al cargar. Sin animación (o con movimiento reducido) queda solo la primera. */
+/* Las canastas y sus textos se turnan: 9 s cada una en un ciclo de 36 s. Cada
+   una entra y sale con un fundido lento a través del fondo oscuro. De cada una
+   se ve primero la sala ambientada y, a mitad de su turno, un plano de detalle
+   del tejido; las dos se acercan despacio. La primera ya se ve al cargar. Sin
+   animación (o con movimiento reducido) queda solo la primera ambientación. */
 .portada-diapo ~ .portada-diapo {
   opacity: 0;
   visibility: hidden;
+}
+.portada-detalle {
+  opacity: 0;
 }
 
 @keyframes portada {
   0% {
     opacity: 0;
     visibility: visible;
-    transform: scale(1.04);
   }
-  6% {
+  4.17%,
+  20.83% {
     opacity: 1;
     visibility: visible;
   }
-  20% {
-    opacity: 1;
-    visibility: visible;
-  }
-  26% {
+  25% {
     opacity: 0;
     visibility: visible;
-    transform: scale(1);
   }
-  26.1%,
+  25.05%,
   100% {
     opacity: 0;
     visibility: hidden;
-    transform: scale(1);
   }
 }
 
@@ -187,33 +168,79 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
     visibility: visible;
     transform: translateY(6px);
   }
-  6%,
-  20% {
+  4.17%,
+  20.83% {
     opacity: 1;
     visibility: visible;
     transform: none;
   }
-  26% {
+  25% {
     opacity: 0;
     visibility: visible;
     transform: none;
   }
-  26.1%,
+  25.05%,
   100% {
     opacity: 0;
     visibility: hidden;
   }
 }
 
+/* La sala ambientada: se acerca despacio y se va cuando llega el detalle. */
+@keyframes portada-ambiente {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  11.1% {
+    opacity: 1;
+  }
+  15.3% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* El detalle del tejido: aparece a mitad del turno y se acerca despacio. */
+@keyframes portada-detalle {
+  0%,
+  11.1% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  15.3% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
   .portada-diapo,
   .portada-diapo ~ .portada-diapo {
-    animation: portada 25s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-    animation-delay: calc(var(--i) * 5s - 1.5s);
+    animation: portada 36s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    animation-delay: calc(var(--i) * 9s - 1.5s);
   }
   .portada-texto,
   .portada-diapo.portada-texto ~ .portada-texto {
     animation-name: portada-texto;
+  }
+  .portada-ambiente,
+  .portada-detalle {
+    animation: portada-ambiente 36s ease-in-out infinite;
+    animation-delay: inherit;
+  }
+  .portada-detalle {
+    animation-name: portada-detalle;
   }
 }
 

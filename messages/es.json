@@ -65,10 +65,11 @@
     "portada_frases": {
       "zigzag-rojo-y-amarillo": "Cada vuelta encaja con la anterior para que el zigzag no se rompa.",
       "mariposas": "Alas que cambian de color en pocas vueltas.",
-      "guacamayos-en-ramas": "Plumas que pasan del rojo al amarillo y al azul en pocas vueltas.",
       "conica-amarillo-y-rojo": "Una línea amarilla la recorre de arriba abajo.",
-      "murcielagos-cafe-y-negro": "Con solo tres colores, las alas se dibujan puntada a puntada."
-    }
+      "plana-negro-crema-y-vino": "Una forma poco común que exige mantener la curva pareja en toda la vuelta."
+    },
+    "portada_alt": "{nombre}, en una sala ambientada",
+    "ambientacion": "Ambientación ilustrativa"
   },
   "coleccion": {
     "titulo": "La colección",

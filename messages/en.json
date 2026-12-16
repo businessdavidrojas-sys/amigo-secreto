@@ -65,10 +65,11 @@
     "portada_frases": {
       "zigzag-rojo-y-amarillo": "Every row lines up with the one before so the zigzag never breaks.",
       "mariposas": "Wings that change color within a few rows.",
-      "guacamayos-en-ramas": "Feathers that change from red to yellow to blue within a few rows.",
       "conica-amarillo-y-rojo": "A yellow line runs from top to bottom.",
-      "murcielagos-cafe-y-negro": "With only three colors, the wings are drawn stitch by stitch."
-    }
+      "plana-negro-crema-y-vino": "An unusual shape that requires keeping the curve even all the way around."
+    },
+    "portada_alt": "{nombre}, in a staged living room",
+    "ambientacion": "Illustrative setting"
   },
   "coleccion": {
     "titulo": "The collection",
