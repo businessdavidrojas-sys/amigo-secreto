@@ -183,7 +183,7 @@ export default async function Inicio({
                 )}
                 <span aria-hidden="true" className="mt-5 block h-px w-14 bg-[#fbf8f2]/70 md:mt-7" />
                 <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.28em] md:mt-6">{x.nombre}</p>
-                <p className="mt-2 max-w-sm font-lujo text-xl italic leading-snug text-[#fbf8f2]/95 md:text-[1.4rem]">{t(`portada_frases.${x.slug}`)}</p>
+                <p className="mt-2 max-w-sm font-lujo text-xl font-light italic leading-snug text-[#fbf8f2]/95 md:text-[1.4rem]">{t(`portada_frases.${x.slug}`)}</p>
                 <Link
                   href={`/${locale}/coleccion/${x.slug}`}
                   className="mt-5 self-start border-b border-[#fbf8f2]/70 pb-1 text-[11px] font-medium uppercase tracking-[0.28em] transition-colors hover:border-[#f4efe6]"
@@ -386,8 +386,8 @@ export default async function Inicio({
                   />
                   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#16110d] via-[#16110d]/75 to-[#16110d]/5" />
                   <div className="absolute inset-x-0 bottom-0 flex flex-col p-6">
-                    <span className="font-lujo text-2xl italic text-[#e9b25c]">{["I", "II", "III", "IV"][i]}</span>
-                    <h3 className="mt-2 font-lujo text-[1.6rem] font-normal leading-[1.15]">{tema.titulo}</h3>
+                    <span className="font-lujo text-2xl font-light italic text-[#e9b25c]">{["I", "II", "III", "IV"][i]}</span>
+                    <h3 className="mt-2 font-lujo text-[1.6rem] font-light leading-[1.15]">{tema.titulo}</h3>
                     <p className="mt-3 text-[14px] leading-relaxed text-[#f4efe6]/80">{tema.bajada}</p>
                     <span className="mt-5 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.28em]">
                       <span aria-hidden="true" className="block h-px w-6 bg-current transition-all duration-500 group-hover:w-10" />
