@@ -2,37 +2,51 @@
 
 import { useEffect } from "react";
 
-// En el Inicio, la portada funciona como una pantalla aparte: al empezar a
-// bajar desde ella, la página se desliza sola hasta la sección siguiente, y al
-// subir desde justo debajo vuelve a la portada. El resto de la página se
-// desplaza con normalidad. Si la persona pidió menos movimiento, no hace nada.
-const DURACION = 1100;
+// En el Inicio, cada sección se siente como una pantalla aparte: al empezar a
+// bajar (o subir) desde el borde de una sección, la página se desliza sola
+// hasta el principio de la siguiente (o de la anterior). Las secciones más
+// altas que la pantalla se recorren con normalidad por dentro, y el
+// deslizamiento llega cuando se alcanza su final. Una sección marcada con
+// data-continua se trata como parte de la anterior. Si la persona pidió menos
+// movimiento, no hace nada.
+const DURACION = 1000;
 const ALTO_ENCABEZADO = 73;
+const MARGEN = 4;
 
 const suavizar = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export default function DesplazamientoPortada() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const portada = document.querySelector<HTMLElement>("section.portada");
-    if (!portada) return;
 
     let animando = false;
     let ultimaRueda = 0;
     let toqueY: number | null = null;
+    let toqueGuiado = false;
 
-    // Dónde empieza la sección siguiente, dejando sitio al encabezado fijo.
-    const destino = () => portada.offsetTop + portada.offsetHeight - ALTO_ENCABEZADO;
-    // Zona en la que se guía el desplazamiento: entre la portada y la sección siguiente.
-    const enZona = () => window.scrollY < destino() - 2;
-    const justoDebajo = () => Math.abs(window.scrollY - destino()) < 4;
+    // Tramos de la página: dónde empieza cada uno (dejando sitio al encabezado
+    // fijo) y dónde termina (su final pegado al borde inferior de la pantalla).
+    const tramos = () => {
+      const bloques = [
+        ...document.querySelectorAll<HTMLElement>("main > section:not([data-continua]), body > footer"),
+      ];
+      const maximo = document.documentElement.scrollHeight - window.innerHeight;
+      return bloques.map((b, i) => {
+        const arriba = b.getBoundingClientRect().top + window.scrollY;
+        const siguiente = bloques[i + 1];
+        const abajo = siguiente ? siguiente.getBoundingClientRect().top + window.scrollY : document.documentElement.scrollHeight;
+        const inicio = Math.min(maximo, Math.max(0, arriba - (i === 0 ? 0 : ALTO_ENCABEZADO)));
+        const fin = Math.min(maximo, Math.max(inicio, abajo - window.innerHeight));
+        return { inicio, fin };
+      });
+    };
 
     const ir = (a: number) => {
       animando = true;
       const desde = window.scrollY;
-      const inicio = performance.now();
+      const comienzo = performance.now();
       const paso = (ahora: number) => {
-        const t = Math.min(1, (ahora - inicio) / DURACION);
+        const t = Math.min(1, (ahora - comienzo) / DURACION);
         window.scrollTo({ top: desde + (a - desde) * suavizar(t), behavior: "instant" });
         if (t < 1) requestAnimationFrame(paso);
         else animando = false;
@@ -40,46 +54,72 @@ export default function DesplazamientoPortada() {
       requestAnimationFrame(paso);
     };
 
-    // Decide si un gesto hacia abajo (+1) o hacia arriba (-1) se guía.
-    const guiar = (sentido: 1 | -1) => {
-      if (sentido > 0 && enZona()) return ir(destino()), true;
-      if (sentido < 0 && (enZona() || justoDebajo()) && window.scrollY > 0) return ir(0), true;
-      return false;
+    // A dónde debe deslizarse un gesto hacia abajo (+1) o arriba (-1);
+    // null si se deja el desplazamiento normal.
+    const objetivo = (sentido: 1 | -1): number | null => {
+      const y = window.scrollY;
+      const t = tramos();
+      let i = 0;
+      while (i + 1 < t.length && t[i + 1].inicio <= y + MARGEN) i++;
+      const actual = t[i];
+      if (!actual) return null;
+      if (sentido > 0) {
+        if (y < actual.fin - MARGEN) return null; // aún queda sección por recorrer
+        const sig = t[i + 1];
+        return sig && sig.inicio > y + MARGEN ? sig.inicio : null;
+      }
+      const ant = t[i - 1];
+      if (y <= actual.inicio + MARGEN) return ant && ant.fin < y - MARGEN ? ant.fin : null;
+      // Subiendo desde la sección siguiente, ya asoma el final de esta: se
+      // desliza hasta su final (o su principio, si cabe en pantalla).
+      if (y > actual.fin + MARGEN) return actual.fin;
+      // Dentro de una sección: si cabe en pantalla, vuelve a su principio;
+      // si es más alta, se recorre con normalidad.
+      return actual.fin <= actual.inicio + MARGEN ? actual.inicio : null;
     };
 
     const rueda = (e: WheelEvent) => {
-      if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || e.deltaY === 0) return;
       const ahora = performance.now();
       const seguido = ahora - ultimaRueda < 220;
       ultimaRueda = ahora;
-      // Mientras dura el deslizamiento, y la inercia del trackpad que lo
-      // provocó, se ignoran los demás golpes de rueda.
-      if (animando || (seguido && (enZona() || justoDebajo()))) {
-        if (animando || enZona()) e.preventDefault();
-        return;
-      }
-      if (e.deltaY !== 0 && guiar(e.deltaY > 0 ? 1 : -1)) e.preventDefault();
+      if (animando) return e.preventDefault();
+      const a = objetivo(e.deltaY > 0 ? 1 : -1);
+      if (a === null) return;
+      e.preventDefault();
+      // Un mismo gesto que llega al borde se detiene ahí (también la inercia
+      // del trackpad); el deslizamiento lo da el gesto siguiente.
+      if (!seguido) ir(a);
     };
 
     const tocar = (e: TouchEvent) => {
       toqueY = e.touches[0]?.clientY ?? null;
+      toqueGuiado = false;
     };
     const mover = (e: TouchEvent) => {
+      if (animando || toqueGuiado) return e.preventDefault();
       if (toqueY === null) return;
-      if (animando) return e.preventDefault();
       const dy = toqueY - (e.touches[0]?.clientY ?? toqueY);
       if (Math.abs(dy) < 12) return;
       toqueY = null;
-      if (guiar(dy > 0 ? 1 : -1)) e.preventDefault();
+      const a = objetivo(dy > 0 ? 1 : -1);
+      if (a === null) return;
+      toqueGuiado = true;
+      e.preventDefault();
+      ir(a);
     };
 
     const tecla = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
-      if (e.altKey || e.ctrlKey || e.metaKey || el.closest("input, textarea, select, [contenteditable]")) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || el.closest("input, textarea, select, button, [contenteditable]")) return;
       const abajo = ["ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !e.shiftKey);
       const arriba = ["ArrowUp", "PageUp"].includes(e.key) || (e.key === " " && e.shiftKey);
-      if (animando && (abajo || arriba)) return e.preventDefault();
-      if ((abajo && guiar(1)) || (arriba && guiar(-1))) e.preventDefault();
+      if (!abajo && !arriba) return;
+      if (animando) return e.preventDefault();
+      const a = objetivo(abajo ? 1 : -1);
+      if (a === null) return;
+      e.preventDefault();
+      ir(a);
     };
 
     window.addEventListener("wheel", rueda, { passive: false });
