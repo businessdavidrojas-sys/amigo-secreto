@@ -35,13 +35,13 @@ const RECORRIDO = [
 
 // Canastas de estudio, recortadas, que se turnan en la portada.
 const PORTADA = ["mariposas", "conica-amarillo-y-rojo", "zigzag-rojo-y-amarillo", "plana-negro-crema-y-vino"];
-// Dónde está la canasta dentro de su ambientación (posición horizontal de la
-// foto), para que el recorte vertical la deje a la vista.
-const ENCUADRE: Record<string, string> = {
-  mariposas: "19% 50%",
-  "conica-amarillo-y-rojo": "38% 50%",
-  "zigzag-rojo-y-amarillo": "8% 50%",
-  "plana-negro-crema-y-vino": "92% 50%",
+// Dónde está cada canasta dentro de su sala ambientada, en % de la foto
+// (izquierda, arriba, ancho, alto), y de qué lado va el texto para no taparla.
+const ESCENA: Record<string, { caja: [number, number, number, number]; lado: "izquierda" | "derecha" }> = {
+  mariposas: { caja: [26.7, 37.5, 13.6, 37.5], lado: "derecha" },
+  "conica-amarillo-y-rojo": { caja: [37, 40.7, 12.7, 36.8], lado: "derecha" },
+  "zigzag-rojo-y-amarillo": { caja: [20.5, 50, 13.2, 20.7], lado: "derecha" },
+  "plana-negro-crema-y-vino": { caja: [62.8, 51.5, 22.2, 19], lado: "izquierda" },
 };
 
 const TIRA = "-mx-6 flex snap-x snap-mandatory scroll-px-6 md:scroll-px-0 gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0";
@@ -122,73 +122,77 @@ export default async function Inicio({
     <main className="flex flex-1 flex-col">
       <JsonLd datos={datosSitio()} />
       <JsonLd datos={datosGaleria(locale, t("meta_texto"), visitanos.mapaEnlace)} />
-      {/* 1. Portada a pantalla completa, bajo el encabezado transparente. A la
-          izquierda (abajo en el celular) el texto en marfil sobre fondo oscuro;
-          a la derecha, cada canasta en una sala ambientada y luego un plano de
-          detalle de su tejido. Con cada canasta cambian su nombre y una frase
-          corta. Fundidos lentos, solo con CSS. */}
-      <section className="portada relative isolate -mt-[72px] flex min-h-[640px] flex-col overflow-hidden bg-[#16110d] text-[#f4efe6] h-[100svh]">
-        {/* Las imágenes */}
-        <div className="absolute inset-x-0 top-0 bottom-[46%] -z-10 overflow-hidden lg:inset-y-0 lg:left-[48%] lg:right-0">
-          {portada.map((x, i) => (
-            <div key={x.slug} className="portada-diapo absolute inset-0" style={{ "--i": i } as CSSProperties}>
-              <div className="portada-ambiente absolute inset-0">
-                <Image
-                  src={`/ambientes/${x.slug}.webp`}
-                  alt={t("portada_alt", { nombre: x.nombre })}
-                  fill
-                  preload={i === 0}
-                  fetchPriority={i === 0 ? "high" : "low"}
-                  sizes="(min-width: 1024px) 52vw, 100vw"
-                  className="object-cover"
-                  style={{ objectPosition: ENCUADRE[x.slug] }}
-                />
+      {/* 1. Portada a pantalla completa, bajo el encabezado transparente. Cada
+          canasta se ve en una sala ambientada que ocupa toda la pantalla. Entre
+          una y otra, sobre el fondo oscuro aparece primero el recorte de la
+          canasta, justo donde estará en la foto, y la sala se arma a su
+          alrededor. El texto se pone del lado libre de cada foto. Solo CSS. */}
+      <section className="portada relative isolate -mt-[72px] h-[100svh] min-h-[620px] overflow-hidden bg-[#16110d] text-[#f4efe6] [container-type:size]">
+        {portada.map((x, i) => {
+          const { caja, lado } = ESCENA[x.slug];
+          const [izq, arriba, ancho, alto] = caja;
+          const vars = { "--i": i, "--bx": (izq + ancho / 2) / 100, "--by": (arriba + alto / 2) / 100 } as CSSProperties;
+          return (
+            <div key={x.slug} className="portada-escena absolute inset-0" style={vars}>
+              {/* La foto, cubriendo la pantalla; el recorte va dentro, en el mismo lugar */}
+              <div className="portada-lienzo absolute">
+                <div className="portada-sala absolute inset-0">
+                  <Image
+                    src={`/ambientes/${x.slug}.webp`}
+                    alt={t("portada_alt", { nombre: x.nombre })}
+                    fill
+                    preload={i === 0}
+                    fetchPriority={i === 0 ? "high" : "low"}
+                    sizes="(orientation: portrait) 180svh, 100vw"
+                    className="object-fill"
+                  />
+                  <div aria-hidden="true" className="portada-fundido absolute inset-x-0 bottom-0 h-[30%]" />
+                </div>
+                <div aria-hidden="true" className="portada-modelo absolute" style={{ left: `${izq}%`, top: `${arriba}%`, width: `${ancho}%`, height: `${alto}%` }}>
+                  <Image src={`/recortes/${x.slug}.webp`} alt="" fill sizes="25vw" fetchPriority="low" className="object-contain object-bottom" />
+                </div>
               </div>
-              <div aria-hidden="true" className="portada-detalle absolute inset-0">
-                <Image src={`/detalles/${x.slug}.webp`} alt="" fill sizes="(min-width: 1024px) 52vw, 100vw" fetchPriority="low" className="object-cover" />
-              </div>
-            </div>
-          ))}
-          {/* Sombra arriba para el menú y, en el celular, abajo para unir con el texto */}
-          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#16110d]/75 to-transparent" />
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#16110d] to-transparent lg:hidden" />
-          <p className="absolute bottom-4 right-5 hidden text-[10px] uppercase tracking-[0.28em] text-[#f4efe6]/75 [text-shadow:0_1px_6px_rgba(0,0,0,0.5)] lg:block">
-            {t("ambientacion")}
-          </p>
-        </div>
 
-        {/* El texto */}
-        <div className="relative mt-auto w-full px-6 pb-10 lg:my-auto lg:w-[48%] lg:pb-0 lg:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] lg:pr-10">
-          <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#f4efe6]/70 lg:text-[11px] lg:tracking-[0.32em]">{t("antetitulo")}</p>
-          <h1 className="mt-3 font-lujo lg:mt-5 text-[2.6rem] font-light leading-[1.05] min-[400px]:text-[2.9rem] md:text-[3.4rem] lg:text-[3.1rem] xl:text-[3.4rem]">
-            <Titular texto={t("titular")} lujo />
-          </h1>
-          <span aria-hidden="true" className="mt-5 block h-px w-14 bg-[#f4efe6]/40 lg:mt-9" />
-          {/* Nombre y frase de la canasta que se ve */}
-          <div className="mt-5 grid max-w-sm lg:mt-7">
-            {portada.map((x, i) => (
-              <div key={x.slug} className="portada-diapo portada-texto [grid-area:1/1]" style={{ "--i": i } as CSSProperties}>
-                <p className="text-[11px] font-medium uppercase tracking-[0.28em]">{x.nombre}</p>
-                <p className="mt-2 font-lujo text-lg italic leading-snug lg:text-xl text-[#f4efe6]/80">{t(`portada_frases.${x.slug}`)}</p>
+              {/* El texto, del lado libre */}
+              <div className={`portada-texto portada-${lado} absolute flex flex-col justify-end px-6 pb-12 lg:justify-center lg:pb-0`}>
+                <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.3em] text-[#f4efe6]/75 md:mb-5 md:text-[11px]">{t("antetitulo")}</p>
+                {i === 0 ? (
+                  <h1 className="font-lujo text-[2.5rem] font-light leading-[1.05] min-[400px]:text-[2.8rem] md:text-[3.4rem] xl:text-[3.8rem]">
+                    <Titular texto={t("titular")} lujo />
+                  </h1>
+                ) : (
+                  <p aria-hidden="true" className="font-lujo text-[2.5rem] font-light leading-[1.05] min-[400px]:text-[2.8rem] md:text-[3.4rem] xl:text-[3.8rem]">
+                    <Titular texto={t("titular")} lujo />
+                  </p>
+                )}
+                <span aria-hidden="true" className="mt-5 block h-px w-14 bg-[#f4efe6]/50 md:mt-7" />
+                <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.28em] md:mt-6">{x.nombre}</p>
+                <p className="mt-2 max-w-sm font-lujo text-lg italic leading-snug text-[#f4efe6]/85 md:text-xl">{t(`portada_frases.${x.slug}`)}</p>
                 <Link
                   href={`/${locale}/coleccion/${x.slug}`}
-                  className="mt-4 inline-block border-b border-[#f4efe6]/50 pb-1 text-[11px] font-medium uppercase tracking-[0.28em] transition-colors hover:border-[#f4efe6]"
+                  className="mt-4 self-start border-b border-[#f4efe6]/60 pb-1 text-[11px] font-medium uppercase tracking-[0.28em] transition-colors hover:border-[#f4efe6]"
                 >
                   {t("ver_pieza")}
                 </Link>
               </div>
-            ))}
-          </div>
-        </div>
+            </div>
+          );
+        })}
+
+        {/* Sombras fijas: arriba para el menú y abajo para el pie de la portada */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#16110d]/70 to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-28 bg-gradient-to-t from-[#16110d]/60 to-transparent lg:block" />
 
         {/* Pie de la portada */}
-        <div className="relative hidden w-[48%] items-end justify-between gap-6 pb-8 pr-10 text-[11px] font-medium uppercase tracking-[0.28em] text-[#f4efe6]/70 lg:flex lg:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden items-end justify-between px-6 pb-7 text-[11px] font-medium uppercase tracking-[0.28em] text-[#f4efe6]/80 lg:flex lg:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
           <span>{t("lugar")}</span>
-          <a href="#historia" className="inline-flex items-center gap-3 transition-colors hover:text-[#f4efe6]">
+          <span className="text-[10px] text-[#f4efe6]/65">{t("ambientacion")}</span>
+          <a href="#historia" className="pointer-events-auto inline-flex items-center gap-3 transition-colors hover:text-[#f4efe6]">
             {t("bajar")}
             <span aria-hidden="true" className="invita-bajar block h-6 w-px bg-current" />
           </a>
         </div>
+        <p className="pointer-events-none absolute right-4 top-[84px] text-[9px] uppercase tracking-[0.24em] text-[#f4efe6]/70 lg:hidden">{t("ambientacion")}</p>
       </section>
 
       {/* 2. Cifras */}

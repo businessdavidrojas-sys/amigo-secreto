@@ -128,119 +128,148 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   color: var(--color-jagua);
 }
 
-/* Las canastas y sus textos se turnan: 9 s cada una en un ciclo de 36 s. Cada
-   una entra y sale con un fundido lento a través del fondo oscuro. De cada una
-   se ve primero la sala ambientada y, a mitad de su turno, un plano de detalle
-   del tejido; las dos se acercan despacio. La primera ya se ve al cargar. Sin
-   animación (o con movimiento reducido) queda solo la primera ambientación. */
-.portada-diapo ~ .portada-diapo {
-  opacity: 0;
-  visibility: hidden;
+/* Portada del Inicio: 4 escenas de 9 s en un ciclo de 36 s. En cada una:
+   sobre el fondo oscuro aparece el recorte de la canasta (1,2 s), se queda un
+   momento, la sala se arma a su alrededor (1,5 s) y el recorte se retira bajo
+   la foto, que ya muestra la misma canasta en el mismo lugar. Luego entra el
+   texto, y al final todo se va al oscuro antes de la escena siguiente. La
+   primera escena ya se ve completa al cargar. Sin animación (o con movimiento
+   reducido) queda solo la primera sala con su texto. */
+
+/* La foto cubre la pantalla como un object-fit: cover, pero en una caja propia
+   para que el recorte quede exactamente sobre la canasta de la foto. En
+   vertical se corre para que la canasta quede a la vista, arriba del texto. */
+.portada-lienzo {
+  --ancho: max(100cqw, 177.78cqh);
+  --alto: max(100cqh, 56.25cqw);
+  width: var(--ancho);
+  height: var(--alto);
+  left: clamp(calc(100cqw - var(--ancho)), calc(50cqw - var(--bx) * var(--ancho)), 0px);
+  top: calc(50cqh - var(--alto) / 2);
 }
-.portada-detalle {
-  opacity: 0;
+.portada-fundido {
+  display: none;
+}
+@media (orientation: portrait) {
+  .portada-lienzo {
+    top: min(0px, calc((0.34 - var(--by)) * var(--alto)));
+  }
+  .portada-fundido {
+    display: block;
+    background: linear-gradient(180deg, transparent, #16110d);
+  }
 }
 
-@keyframes portada {
+/* El texto: abajo en vertical; en horizontal, del lado libre de la foto, con
+   un velo suave de ese lado para leerlo bien. */
+.portada-texto {
+  inset: 0;
+  background: linear-gradient(180deg, transparent 38%, rgba(22, 17, 13, 0.82) 70%);
+}
+@media (min-width: 1024px) {
+  .portada-texto {
+    top: 0;
+    bottom: 0;
+    width: 62%;
+  }
+  .portada-derecha {
+    left: auto;
+    right: 0;
+    padding-left: 14%;
+    padding-right: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
+    background: linear-gradient(270deg, rgba(22, 17, 13, 0.7) 0%, rgba(22, 17, 13, 0.52) 55%, transparent 100%);
+  }
+  .portada-izquierda {
+    left: 0;
+    right: auto;
+    padding-left: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
+    padding-right: 14%;
+    background: linear-gradient(90deg, rgba(22, 17, 13, 0.7) 0%, rgba(22, 17, 13, 0.52) 55%, transparent 100%);
+  }
+}
+
+.portada-modelo {
+  opacity: 0;
+}
+.portada-escena ~ .portada-escena {
+  visibility: hidden;
+}
+
+@keyframes portada-modelo {
   0% {
     opacity: 0;
-    visibility: visible;
+    transform: translateY(12px);
   }
-  4.17%,
-  20.83% {
+  3.33% {
     opacity: 1;
-    visibility: visible;
+    transform: none;
   }
-  25% {
-    opacity: 0;
-    visibility: visible;
+  10.28% {
+    opacity: 1;
   }
-  25.05%,
+  11.1%,
   100% {
     opacity: 0;
-    visibility: hidden;
+  }
+}
+
+@keyframes portada-sala {
+  0%,
+  6.11% {
+    opacity: 0;
+  }
+  10.28%,
+  21.67% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
   }
 }
 
 @keyframes portada-texto {
   0% {
     opacity: 0;
-    visibility: visible;
-    transform: translateY(6px);
+    visibility: hidden;
   }
-  4.17%,
-  20.83% {
+  8.33% {
+    opacity: 0;
+    visibility: visible;
+    transform: translateY(8px);
+  }
+  11.67%,
+  21.1% {
     opacity: 1;
     visibility: visible;
     transform: none;
   }
-  25% {
+  23.3% {
     opacity: 0;
     visibility: visible;
-    transform: none;
   }
-  25.05%,
+  23.35%,
   100% {
     opacity: 0;
     visibility: hidden;
   }
 }
 
-/* La sala ambientada: se acerca despacio y se va cuando llega el detalle. */
-@keyframes portada-ambiente {
-  0% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  11.1% {
-    opacity: 1;
-  }
-  15.3% {
-    opacity: 0;
-    transform: scale(1.05);
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-/* El detalle del tejido: aparece a mitad del turno y se acerca despacio. */
-@keyframes portada-detalle {
-  0%,
-  11.1% {
-    opacity: 0;
-    transform: scale(1);
-  }
-  15.3% {
-    opacity: 1;
-  }
-  25% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.08);
-  }
-}
-
 @media screen and (prefers-reduced-motion: no-preference) {
-  .portada-diapo,
-  .portada-diapo ~ .portada-diapo {
-    animation: portada 36s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-    animation-delay: calc(var(--i) * 9s - 1.5s);
+  .portada-escena ~ .portada-escena {
+    visibility: visible;
   }
-  .portada-texto,
-  .portada-diapo.portada-texto ~ .portada-texto {
+  .portada-modelo,
+  .portada-sala,
+  .portada-texto {
+    animation: portada-sala 36s cubic-bezier(0.45, 0, 0.25, 1) infinite both;
+    animation-delay: calc(var(--i) * 9s - 3.7s);
+  }
+  .portada-modelo {
+    animation-name: portada-modelo;
+  }
+  .portada-texto {
     animation-name: portada-texto;
-  }
-  .portada-ambiente,
-  .portada-detalle {
-    animation: portada-ambiente 36s ease-in-out infinite;
-    animation-delay: inherit;
-  }
-  .portada-detalle {
-    animation-name: portada-detalle;
   }
 }
 
