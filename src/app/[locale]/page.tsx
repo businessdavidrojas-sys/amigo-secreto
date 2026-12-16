@@ -178,16 +178,6 @@ export default async function Inicio({
           ) : (
             <div aria-hidden="true" className="patron absolute inset-0" />
           )}
-          {/* Barras que avanzan con cada canasta */}
-          {portada.length > 1 && (
-            <div aria-hidden="true" className="absolute inset-x-6 top-3 z-10 flex gap-1.5 md:inset-x-[12%] md:top-6">
-              {portada.map((x, i) => (
-                <span key={x.slug} className="h-0.5 flex-1 overflow-hidden bg-jagua/15">
-                  <span className={`portada-barra block h-full origin-left scale-x-0 bg-tierra${i > 0 ? " siguiente" : ""}`} style={{ "--i": i } as CSSProperties} />
-                </span>
-              ))}
-            </div>
-          )}
         </div>
       </section>
 

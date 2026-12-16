@@ -152,31 +152,6 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   }
 }
 
-@keyframes portada-barra-inicio {
-  0% {
-    transform: scaleX(0);
-  }
-  99.9% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes portada-barra {
-  0% {
-    transform: scaleX(0);
-  }
-  20% {
-    transform: scaleX(1);
-  }
-  20.1%,
-  100% {
-    transform: scaleX(0);
-  }
-}
-
 @keyframes flotar {
   0%,
   100% {
@@ -200,15 +175,6 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   }
   .portada-canasta {
     animation: flotar 6s ease-in-out infinite;
-  }
-  .portada-barra {
-    animation:
-      portada-barra-inicio 2.5s linear forwards,
-      portada-barra 25s linear 22.5s infinite;
-  }
-  .portada-barra.siguiente {
-    animation: portada-barra 25s linear infinite;
-    animation-delay: calc(2.5s + (var(--i) - 1) * 5s);
   }
 }
 
