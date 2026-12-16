@@ -117,10 +117,10 @@ export default async function Inicio({
           con el fondo claro; en lo claro se turnan las canastas de estudio
           recortadas, solas. Animación solo con CSS. */}
       <section
-        className="relative isolate grid overflow-hidden text-jagua md:min-h-[calc(100svh-112px)] md:grid-cols-[1fr_1.1fr]"
+        className="relative isolate grid overflow-hidden text-jagua md:min-h-[calc(100svh-72px)] md:grid-cols-[1fr_1.1fr]"
         style={{ background: "radial-gradient(ellipse at 72% 58%, #f3ecdd 0%, #e8dcc4 45%, #d9c9a8 100%)" }}
       >
-        <div className="relative order-2 flex flex-col justify-center px-6 text-arena pb-14 pt-2 md:order-1 md:py-16 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-10">
+        <div className="relative flex flex-col justify-center px-6 pb-12 pt-12 text-arena md:py-16 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-10">
           {/* La estantería detrás del texto, con un velo para leerlo bien */}
           <div aria-hidden="true" className="fondo-texto absolute inset-0 -z-10">
             <Image src="/portada/estanteria-fondo.webp" alt="" fill preload sizes="(min-width: 768px) 60vw, 100vw" className="object-cover" />
@@ -147,7 +147,7 @@ export default async function Inicio({
           </a>
         </div>
 
-        <div className="relative order-1 mx-auto aspect-[10/9] w-full max-w-lg md:order-2 md:aspect-auto md:max-w-none">
+        <div className="relative mx-auto aspect-[10/9] w-full max-w-lg md:aspect-auto md:max-w-none">
           {portada.length > 0 ? (
             portada.map((x, i) => (
               <div key={x.slug} className="portada-diapo absolute inset-0" style={{ "--i": i } as CSSProperties}>

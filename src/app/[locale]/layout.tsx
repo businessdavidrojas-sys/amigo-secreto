@@ -5,7 +5,6 @@ import { Fraunces, Inter } from "next/font/google";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import BarraContacto from "@/components/BarraContacto";
 import Encabezado from "@/components/Encabezado";
 import PiePagina from "@/components/PiePagina";
 import { urlSitio, vistaPrevia } from "@/lib/sitio";
@@ -54,7 +53,6 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${fraunces.variable} ${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <BarraContacto />
         <Encabezado locale={locale} />
         <div className="flex flex-1 flex-col">{children}</div>
         <PiePagina />
