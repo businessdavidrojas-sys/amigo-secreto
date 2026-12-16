@@ -112,9 +112,7 @@ export default async function Inicio({
   const principal = destacadas.find((x) => x.fotoUrl);
   const { temas, nosotros, visitanos } = contenidoPara(locale);
   const pasos = PASOS.map((slug) => temas.find((x) => x.slug === slug)).filter((x) => x !== undefined);
-  const respaldo = temas.find((x) => x.slug === "las-mejores-canastas-del-mundo");
   const primerViaje = nosotros.secciones[1];
-  const libro = nosotros.secciones[3];
 
   // Entradas a la colección por pueblo y por estilo, con piezas reales.
   const entradas: { texto: string; filtros: FiltrosColeccion; consulta: string }[] = [
@@ -400,33 +398,6 @@ export default async function Inicio({
           </ol>
         </div>
       </section>
-
-      {/* 7. Respaldo: la opinión de un experto y el libro. Página clara de marfil
-          entre dos secciones oscuras, con la misma tipografía fina de la portada. */}
-      {respaldo?.cifra && (
-        <section className="bg-[#f4efe6] py-24 text-[#16110d] md:py-32">
-          <div className="mx-auto grid max-w-6xl gap-16 px-6 md:grid-cols-2 md:gap-0">
-            <div className="aparecer md:pr-16">
-              <p className="font-lujo text-[7rem] font-light leading-[0.85] tracking-tight text-tierra [font-variant-numeric:lining-nums] md:text-[10rem]">{respaldo.cifra.valor}</p>
-              <span aria-hidden="true" className="mt-8 block h-px w-12 bg-[#16110d]/40" />
-              <p className="mt-8 max-w-md font-lujo text-[1.7rem] font-light italic leading-snug md:text-[2rem]">{respaldo.cifra.texto}</p>
-              <Link
-                href={`/${locale}/descubre/${respaldo.slug}`}
-                className="group mt-10 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.28em]"
-              >
-                <span aria-hidden="true" className="block h-px w-6 bg-current transition-all duration-500 group-hover:w-10" />
-                {respaldo.titulo}
-              </Link>
-            </div>
-            {libro && (
-              <div className="aparecer border-t border-[#16110d]/15 pt-12 md:border-l md:border-t-0 md:pl-16 md:pt-0 md:self-center">
-                <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-tierra">{libro.titulo}</p>
-                <p className="mt-6 font-lujo text-[1.45rem] font-light leading-[1.5] md:text-[1.6rem]">{libro.parrafos[0]}</p>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
 
       {/* 8. Recorrido por la galería: al bajar, la sección se queda fija y las fotos
           del local pasan de lado, como caminando por la tienda. Solo CSS
