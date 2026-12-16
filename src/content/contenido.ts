@@ -443,8 +443,9 @@ export const visitanos = {
     { dato: "Envíos", texto: "Enviamos a todo el mundo con DHL" },
     { dato: "Idiomas", texto: "Te atendemos en español e inglés" },
   ],
-  mapaUrl: "https://www.google.com/maps?q=place_id:ChIJHxevnzSvrI8RxeLNRY8QalY&output=embed",
-  mapaEnlace: "https://www.google.com/maps/place/?q=place_id:ChIJHxevnzSvrI8RxeLNRY8QalY",
+  // Por nombre: en el mapa incrustado, Google no reconoce "place_id:" y mostraba el mapa sin la galería.
+  mapaUrl: "https://www.google.com/maps?q=Galer%C3%ADa+de+Arte+Ind%C3%ADgena,+Casco+Antiguo,+Panam%C3%A1&output=embed&hl=es",
+  mapaEnlace: "https://www.google.com/maps/search/?api=1&query=Galer%C3%ADa+de+Arte+Ind%C3%ADgena&query_place_id=ChIJHxevnzSvrI8RxeLNRY8QalY",
   lejos: "¿No estás en Panamá? Escríbenos por WhatsApp o correo. Te mandamos fotos y medidas de cualquier canasta, y te la enviamos con DHL a donde estés.",
 };
 

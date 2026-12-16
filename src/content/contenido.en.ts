@@ -424,8 +424,9 @@ export const visitanosEn = {
     { dato: "Shipping", texto: "We ship worldwide with DHL" },
     { dato: "Languages", texto: "We serve you in Spanish and English" },
   ],
-  mapaUrl: "https://www.google.com/maps?q=place_id:ChIJHxevnzSvrI8RxeLNRY8QalY&output=embed",
-  mapaEnlace: "https://www.google.com/maps/place/?q=place_id:ChIJHxevnzSvrI8RxeLNRY8QalY",
+  // Por nombre: en el mapa incrustado, Google no reconoce "place_id:" y mostraba el mapa sin la galería.
+  mapaUrl: "https://www.google.com/maps?q=Galer%C3%ADa+de+Arte+Ind%C3%ADgena,+Casco+Antiguo,+Panam%C3%A1&output=embed&hl=en",
+  mapaEnlace: "https://www.google.com/maps/search/?api=1&query=Galer%C3%ADa+de+Arte+Ind%C3%ADgena&query_place_id=ChIJHxevnzSvrI8RxeLNRY8QalY",
   lejos:
     "Not in Panama? Write to us on WhatsApp or by email. We will send you photos and measurements of any basket and ship it with DHL, wherever you are.",
 };
