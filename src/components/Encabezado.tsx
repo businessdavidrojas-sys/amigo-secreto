@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import CambioIdioma from "./CambioIdioma";
+import MarcoEncabezado from "./MarcoEncabezado";
 import MenuMovil from "./MenuMovil";
 
 type Ruta = "" | "/coleccion" | "/descubre" | "/nosotros" | "/visitanos";
@@ -21,7 +22,7 @@ export default async function Encabezado({ locale }: { locale: string }) {
   const enlaces = rutas.map((r) => ({ href: `/${locale}${r.ruta}`, texto: r.texto }));
 
   return (
-    <header className="sticky top-0 z-30 border-b border-jagua/15 bg-arena/90 backdrop-blur">
+    <MarcoEncabezado className="encabezado sticky top-0 z-30 border-b border-jagua/15 bg-arena/90 backdrop-blur">
       <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-6">
         <Link href={`/${locale}`} className="font-display text-xl">
           {sitio("nombre")}
@@ -41,6 +42,6 @@ export default async function Encabezado({ locale }: { locale: string }) {
           <MenuMovil enlaces={enlaces} abrir={t("abrir")} cerrar={t("cerrar")} etiqueta={t("menu_movil")} />
         </div>
       </div>
-    </header>
+    </MarcoEncabezado>
   );
 }

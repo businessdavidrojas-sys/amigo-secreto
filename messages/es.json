@@ -61,7 +61,14 @@
     "ver_n": "Ver las {n} piezas",
     "ver_pieza": "Ver esta pieza",
     "meta_titulo": "Canastas Wounaan y Emberá del Darién · Galería de Arte Indígena, Panamá",
-    "meta_texto": "Canastas tejidas a mano por artesanas Wounaan y Emberá del Darién. Visítanos en el Casco Antiguo de Panamá o escríbenos por WhatsApp: enviamos a todo el mundo con DHL."
+    "meta_texto": "Canastas tejidas a mano por artesanas Wounaan y Emberá del Darién. Visítanos en el Casco Antiguo de Panamá o escríbenos por WhatsApp: enviamos a todo el mundo con DHL.",
+    "portada_frases": {
+      "zigzag-rojo-y-amarillo": "Cada vuelta encaja con la anterior para que el zigzag no se rompa.",
+      "mariposas": "Alas que cambian de color en pocas vueltas.",
+      "guacamayos-en-ramas": "Plumas que pasan del rojo al amarillo y al azul en pocas vueltas.",
+      "conica-amarillo-y-rojo": "Una línea amarilla la recorre de arriba abajo.",
+      "murcielagos-cafe-y-negro": "Con solo tres colores, las alas se dibujan puntada a puntada."
+    }
   },
   "coleccion": {
     "titulo": "La colección",

@@ -50,13 +50,14 @@ export async function generateMetadata({
 }
 
 // El titular lleva en cursiva lo que va después de la coma.
-function Titular({ texto, claro = false }: { texto: string; claro?: boolean }) {
+function Titular({ texto, lujo = false }: { texto: string; lujo?: boolean }) {
   const i = texto.indexOf(", ");
   if (i === -1) return <>{texto}</>;
   return (
     <>
-      {texto.slice(0, i + 1)}{" "}
-      <em className={`italic ${claro ? "text-ocre" : "text-tierra"}`}>{texto.slice(i + 2)}</em>
+      {texto.slice(0, i + 1)}
+      {lujo ? <br /> : " "}
+      <em className={`italic ${lujo ? "" : "text-tierra"}`}>{texto.slice(i + 2)}</em>
     </>
   );
 }
@@ -113,64 +114,65 @@ export default async function Inicio({
     <main className="flex flex-1 flex-col">
       <JsonLd datos={datosSitio()} />
       <JsonLd datos={datosGaleria(locale, t("meta_texto"), visitanos.mapaEnlace)} />
-      {/* 1. Portada: el texto va sobre la estantería de la galería, que se funde
-          con el fondo claro; en lo claro se turnan las canastas de estudio
-          recortadas, solas. Animación solo con CSS. */}
-      <section
-        className="relative isolate grid overflow-hidden text-jagua md:min-h-[calc(100svh-72px)] md:grid-cols-[1fr_1.1fr]"
-        style={{ background: "radial-gradient(ellipse at 72% 58%, #f3ecdd 0%, #e8dcc4 45%, #d9c9a8 100%)" }}
-      >
-        <div className="relative flex flex-col justify-center px-6 pb-12 pt-12 text-arena md:py-16 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-10">
-          {/* La estantería detrás del texto, con un velo para leerlo bien */}
-          <div aria-hidden="true" className="fondo-texto absolute inset-0 -z-10">
-            <Image src="/portada/estanteria-fondo.webp" alt="" fill preload sizes="(min-width: 768px) 60vw, 100vw" className="object-cover" />
-            <div className="absolute inset-0" />
-          </div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ocre">{t("antetitulo")}</p>
-          <h1 className="mt-4 font-display text-5xl leading-[1.02] md:text-6xl">
-            <Titular texto={t("titular")} claro />
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-arena/85">{t("texto")}</p>
-          <p className="mt-8 font-semibold text-ocre">{t("lugar")}</p>
-          <a href="#historia" className="mt-9 inline-flex items-center gap-2 self-start text-sm font-semibold text-arena/80 hover:text-ocre md:mt-12">
-            {t("bajar")}
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="invita-bajar h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M6 9l6 6 6-6" />
-            </svg>
-          </a>
+      {/* 1. Portada a pantalla completa, bajo el encabezado transparente. Fondo
+          oscuro y cálido con la estantería de la galería apenas insinuada; las
+          canastas de estudio se turnan con un fundido lento y, con cada una,
+          cambian su nombre y una frase corta. Animación solo con CSS. */}
+      <section className="portada relative isolate -mt-[72px] flex min-h-[600px] flex-col overflow-hidden bg-[#16110d] text-[#f4efe6] h-[100svh]">
+        <Image src="/portada/estanteria-fondo.webp" alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25 blur-[5px]" />
+        <div aria-hidden="true" className="portada-luz absolute inset-0 -z-10" />
+
+        {/* Las canastas */}
+        <div className="absolute inset-x-[6%] bottom-[47%] top-[80px] md:inset-x-auto md:left-[50%] md:right-[5%] md:top-[120px] md:bottom-[11%]">
+          {portada.map((x, i) => (
+            <div key={x.slug} className="portada-diapo absolute inset-0" style={{ "--i": i } as CSSProperties}>
+              <div className="portada-canasta absolute inset-0">
+                <Image
+                  src={`/recortes/${x.slug}.webp`}
+                  alt={x.nombre}
+                  fill
+                  preload={i === 0}
+                  fetchPriority={i === 0 ? "high" : "low"}
+                  sizes="(min-width: 768px) 50vw, 90vw"
+                  className="object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]"
+                />
+              </div>
+            </div>
+          ))}
         </div>
 
-        <div className="relative mx-auto aspect-[10/9] w-full max-w-lg md:aspect-auto md:max-w-none">
-          {portada.length > 0 ? (
-            portada.map((x, i) => (
-              <div key={x.slug} className="portada-diapo absolute inset-0" style={{ "--i": i } as CSSProperties}>
-                {/* Sombra en el piso y la canasta */}
-                <div aria-hidden="true" className="absolute bottom-[12%] left-1/2 h-[5%] w-[56%] -translate-x-1/2 rounded-[50%] bg-[#3a1a0c]/40 blur-md md:bottom-[13%]" />
-                <div className="portada-canasta absolute inset-x-[15%] bottom-[14.5%] top-[3%] md:inset-x-[16%] md:bottom-[15.5%] md:top-[6%]">
-                  <Image
-                    src={`/recortes/${x.slug}.webp`}
-                    alt={x.nombre}
-                    fill
-                    preload={i === 0}
-                    fetchPriority={i === 0 ? "high" : "low"}
-                    sizes="(min-width: 768px) 48vw, 85vw"
-                    className="object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,0.35)]"
-                  />
-                </div>
+        {/* El texto */}
+        <div className="relative mt-auto w-full px-6 pb-10 md:my-auto md:pb-0 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
+          <div className="portada-velo absolute inset-x-0 -top-24 bottom-0 -z-10 md:hidden" aria-hidden="true" />
+          <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#f4efe6]/70 md:text-[11px] md:tracking-[0.32em]">{t("antetitulo")}</p>
+          <h1 className="mt-3 font-lujo md:mt-5 text-[2.6rem] font-light leading-[1.05] min-[400px]:text-[2.9rem] md:text-[4.4rem] lg:text-[4.9rem]">
+            <Titular texto={t("titular")} lujo />
+          </h1>
+          <span aria-hidden="true" className="mt-5 block h-px w-14 bg-[#f4efe6]/40 md:mt-9" />
+          {/* Nombre y frase de la canasta que se ve */}
+          <div className="mt-5 grid max-w-sm md:mt-7">
+            {portada.map((x, i) => (
+              <div key={x.slug} className="portada-diapo portada-texto [grid-area:1/1]" style={{ "--i": i } as CSSProperties}>
+                <p className="text-[11px] font-medium uppercase tracking-[0.28em]">{x.nombre}</p>
+                <p className="mt-2 font-lujo text-lg italic leading-snug md:text-xl text-[#f4efe6]/80">{t(`portada_frases.${x.slug}`)}</p>
                 <Link
                   href={`/${locale}/coleccion/${x.slug}`}
-                  className="group absolute inset-x-6 bottom-[3%] flex items-center justify-between gap-4 text-sm md:inset-x-[12%]"
+                  className="mt-4 inline-block border-b border-[#f4efe6]/50 pb-1 text-[11px] font-medium uppercase tracking-[0.28em] transition-colors hover:border-[#f4efe6]"
                 >
-                  <span className="font-display text-lg">{x.nombre}</span>
-                  <span className="shrink-0 font-semibold text-tierra">
-                    {t("ver_pieza")} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
-                  </span>
+                  {t("ver_pieza")}
                 </Link>
               </div>
-            ))
-          ) : (
-            <div aria-hidden="true" className="patron absolute inset-0" />
-          )}
+            ))}
+          </div>
+        </div>
+
+        {/* Pie de la portada */}
+        <div className="relative hidden w-full items-end justify-between px-6 pb-8 text-[11px] font-medium uppercase tracking-[0.28em] text-[#f4efe6]/70 md:flex md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
+          <span>{t("lugar")}</span>
+          <a href="#historia" className="inline-flex items-center gap-3 transition-colors hover:text-[#f4efe6]">
+            {t("bajar")}
+            <span aria-hidden="true" className="invita-bajar block h-6 w-px bg-current" />
+          </a>
         </div>
       </section>
 

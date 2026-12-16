@@ -61,7 +61,14 @@
     "ver_n": "See all {n} pieces",
     "ver_pieza": "See this piece",
     "meta_titulo": "Wounaan and Emberá Baskets from the Darién · Galería de Arte Indígena, Panama",
-    "meta_texto": "Baskets handwoven by Wounaan and Emberá artisans from the Darién. Visit us in Casco Antiguo, Panama, or message us on WhatsApp: we ship worldwide with DHL."
+    "meta_texto": "Baskets handwoven by Wounaan and Emberá artisans from the Darién. Visit us in Casco Antiguo, Panama, or message us on WhatsApp: we ship worldwide with DHL.",
+    "portada_frases": {
+      "zigzag-rojo-y-amarillo": "Every row lines up with the one before so the zigzag never breaks.",
+      "mariposas": "Wings that change color within a few rows.",
+      "guacamayos-en-ramas": "Feathers that change from red to yellow to blue within a few rows.",
+      "conica-amarillo-y-rojo": "A yellow line runs from top to bottom.",
+      "murcielagos-cafe-y-negro": "With only three colors, the wings are drawn stitch by stitch."
+    }
   },
   "coleccion": {
     "titulo": "The collection",
