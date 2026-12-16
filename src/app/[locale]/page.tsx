@@ -131,15 +131,8 @@ export default async function Inicio({
             <Titular texto={t("titular")} claro />
           </h1>
           <p className="mt-6 max-w-xl text-lg text-arena/85">{t("texto")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={`/${locale}/coleccion`} className="bg-ocre px-5 py-3.5 font-semibold text-jagua transition-transform hover:-translate-y-0.5">
-              {t("ver_coleccion")}
-            </Link>
-            <a href={WHATSAPP} className="border-[1.5px] border-arena px-5 py-3.5 font-semibold transition-colors hover:bg-arena hover:text-jagua">
-              {t("escribenos")}
-            </a>
-          </div>
-          <a href="#historia" className="mt-12 hidden items-center gap-2 text-sm font-semibold text-arena/80 hover:text-ocre md:inline-flex">
+          <p className="mt-8 font-semibold text-ocre">{t("lugar")}</p>
+          <a href="#historia" className="mt-9 inline-flex items-center gap-2 self-start text-sm font-semibold text-arena/80 hover:text-ocre md:mt-12">
             {t("bajar")}
             <svg aria-hidden="true" viewBox="0 0 24 24" className="invita-bajar h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M6 9l6 6 6-6" />
