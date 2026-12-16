@@ -417,7 +417,7 @@ export const visitanosEn = {
     "We are in Casco Antiguo, Panama City. In the shop you can see up close how fine each stitch is, ask us about any piece, and learn the stories behind them.",
   datos: [
     { dato: "Address", texto: "Casco Antiguo, Panama City" },
-    { dato: "Hours", texto: "Every day, 9:00 a.m. – 7:00 p.m." },
+    { dato: "Hours", texto: "Every day, 9:00 a.m. – 7:00 p.m." },
     { dato: "WhatsApp", texto: "+507 6659-0759" },
     { dato: "Email", texto: "panama_business@hotmail.com" },
     { dato: "Instagram", texto: "@galeriadearteindigena" },

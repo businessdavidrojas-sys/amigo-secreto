@@ -86,14 +86,14 @@ export default async function Visitanos({ params }: { params: Promise<{ locale: 
 
       {/* Datos y mapa. */}
       <section aria-labelledby="datos" className="bg-tarjeta">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-[1fr_1.2fr]">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 xl:grid-cols-[1.25fr_1fr]">
           <div>
             <h2 id="datos" className="font-display text-3xl">{t("datos")}</h2>
             <dl className="mt-8 grid gap-px bg-jagua/15 sm:grid-cols-2">
               {visitanos.datos.map((d, i) => (
                 <div
                   key={d.dato}
-                  className={`relative bg-tarjeta p-5 pl-14 ${i === visitanos.datos.length - 1 && visitanos.datos.length % 2 === 1 ? "sm:col-span-2" : ""}`}
+                  className={`relative min-w-0 bg-tarjeta p-5 pl-14 ${i === visitanos.datos.length - 1 && visitanos.datos.length % 2 === 1 ? "sm:col-span-2" : ""}`}
                 >
                   <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-texto-suave">
                     <svg aria-hidden="true" viewBox="0 0 24 24" className="absolute left-5 top-5 h-5 w-5 text-tierra" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -101,10 +101,18 @@ export default async function Visitanos({ params }: { params: Promise<{ locale: 
                     </svg>
                     {d.dato}
                   </dt>
-                  <dd className="mt-1">
+                  <dd className="mt-1 [overflow-wrap:anywhere]">
                     {enlaceDe(d.texto) ? (
                       <a href={enlaceDe(d.texto)!} className="font-semibold underline underline-offset-4 hover:text-tierra">
-                        {d.texto}
+                        {/* Un correo largo se parte después de la arroba, no en cualquier letra. */}
+                        {d.texto.includes("@") && !d.texto.startsWith("@") ? (
+                          <>
+                            {d.texto.split("@")[0]}@<wbr />
+                            {d.texto.split("@")[1]}
+                          </>
+                        ) : (
+                          d.texto
+                        )}
                       </a>
                     ) : (
                       d.texto
