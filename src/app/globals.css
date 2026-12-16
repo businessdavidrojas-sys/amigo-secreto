@@ -220,6 +220,14 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
 .portada-escena ~ .portada-escena {
   visibility: hidden;
 }
+/* Las escenas están apiladas: las fotos no reciben el clic, solo los enlaces
+   de la escena que se ve (los de las ocultas tienen visibility: hidden). */
+.portada-escena {
+  pointer-events: none;
+}
+.portada-escena a {
+  pointer-events: auto;
+}
 
 @keyframes portada-sala {
   0% {
