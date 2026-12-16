@@ -33,6 +33,7 @@ const RECORRIDO = [
   { src: "mascaras-interior", clave: "mascaras_interior", vertical: true },
 ];
 
+// Canastas de estudio, recortadas, que se turnan en la portada.
 const PORTADA = ["zigzag-rojo-y-amarillo", "mariposas", "guacamayos-en-ramas", "conica-amarillo-y-rojo", "murcielagos-cafe-y-negro"];
 
 const TIRA = "-mx-6 flex snap-x snap-mandatory scroll-px-6 md:scroll-px-0 gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0";
@@ -49,13 +50,13 @@ export async function generateMetadata({
 }
 
 // El titular lleva en cursiva lo que va después de la coma.
-function Titular({ texto }: { texto: string }) {
+function Titular({ texto, claro = false }: { texto: string; claro?: boolean }) {
   const i = texto.indexOf(", ");
   if (i === -1) return <>{texto}</>;
   return (
     <>
       {texto.slice(0, i + 1)}{" "}
-      <em className="italic text-tierra">{texto.slice(i + 2)}</em>
+      <em className={`italic ${claro ? "text-ocre" : "text-tierra"}`}>{texto.slice(i + 2)}</em>
     </>
   );
 }
@@ -112,27 +113,27 @@ export default async function Inicio({
     <main className="flex flex-1 flex-col">
       <JsonLd datos={datosSitio()} />
       <JsonLd datos={datosGaleria(locale, t("meta_texto"), visitanos.mapaEnlace)} />
-      {/* 1. Portada: fondo cálido, titular a la izquierda y canastas recortadas que
-          se turnan sobre un arco, sobresaliendo de él. Animación solo con CSS. */}
-      <section
-        className="relative isolate grid overflow-hidden border-t border-jagua/10 text-jagua md:min-h-[calc(100svh-112px)] md:grid-cols-[1fr_1.15fr]"
-        style={{ background: "radial-gradient(ellipse at 72% 58%, #f3ecdd 0%, #e8dcc4 45%, #d9c9a8 100%)" }}
-      >
-        <div className="order-2 flex flex-col justify-center px-6 pb-14 pt-4 md:order-1 md:py-16 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tierra">{t("antetitulo")}</p>
+      {/* 1. Portada: la estantería de la galería, algo difuminada, como si estuviéramos
+          dentro; más difuminada y oscura donde va el texto. Delante, las canastas
+          de estudio recortadas se turnan sobre un arco. Animación solo con CSS. */}
+      <section className="relative isolate grid overflow-hidden bg-[#24140c] text-arena md:min-h-[calc(100svh-112px)] md:grid-cols-[1fr_1.1fr]">
+        <Image src="/portada/estanteria-difuminada.webp" alt="" fill preload sizes="100vw" className="-z-20 scale-110 object-cover" />
+        <div aria-hidden="true" className="velo-texto absolute inset-0 -z-10" />
+        <div className="order-2 flex flex-col justify-center px-6 pb-14 pt-2 md:order-1 md:py-16 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ocre">{t("antetitulo")}</p>
           <h1 className="mt-4 font-display text-5xl leading-[1.02] md:text-6xl">
-            <Titular texto={t("titular")} />
+            <Titular texto={t("titular")} claro />
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-texto-suave">{t("texto")}</p>
+          <p className="mt-6 max-w-xl text-lg text-arena/85">{t("texto")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={`/${locale}/coleccion`} className="bg-ocre px-5 py-3.5 font-semibold text-jagua transition-transform hover:-translate-y-0.5">
               {t("ver_coleccion")}
             </Link>
-            <a href={WHATSAPP} className="border-[1.5px] border-jagua px-5 py-3.5 font-semibold transition-colors hover:bg-jagua hover:text-arena">
+            <a href={WHATSAPP} className="border-[1.5px] border-arena px-5 py-3.5 font-semibold transition-colors hover:bg-arena hover:text-jagua">
               {t("escribenos")}
             </a>
           </div>
-          <a href="#historia" className="mt-12 hidden items-center gap-2 text-sm font-semibold text-texto-suave hover:text-tierra md:inline-flex">
+          <a href="#historia" className="mt-12 hidden items-center gap-2 text-sm font-semibold text-arena/80 hover:text-ocre md:inline-flex">
             {t("bajar")}
             <svg aria-hidden="true" viewBox="0 0 24 24" className="invita-bajar h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M6 9l6 6 6-6" />
@@ -165,8 +166,8 @@ export default async function Inicio({
                   href={`/${locale}/coleccion/${x.slug}`}
                   className="group absolute inset-x-6 bottom-[3%] flex items-center justify-between gap-4 text-sm md:inset-x-[12%]"
                 >
-                  <span className="font-display text-lg">{x.nombre}</span>
-                  <span className="shrink-0 font-semibold text-tierra">
+                  <span className="font-display text-lg text-arena">{x.nombre}</span>
+                  <span className="shrink-0 font-semibold text-ocre">
                     {t("ver_pieza")} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </Link>
@@ -179,8 +180,8 @@ export default async function Inicio({
           {portada.length > 1 && (
             <div aria-hidden="true" className="absolute inset-x-6 top-3 z-10 flex gap-1.5 md:inset-x-[12%] md:top-6">
               {portada.map((x, i) => (
-                <span key={x.slug} className="h-0.5 flex-1 overflow-hidden bg-jagua/15">
-                  <span className={`portada-barra block h-full origin-left scale-x-0 bg-tierra${i > 0 ? " siguiente" : ""}`} style={{ "--i": i } as CSSProperties} />
+                <span key={x.slug} className="h-0.5 flex-1 overflow-hidden bg-arena/20">
+                  <span className={`portada-barra block h-full origin-left scale-x-0 bg-ocre${i > 0 ? " siguiente" : ""}`} style={{ "--i": i } as CSSProperties} />
                 </span>
               ))}
             </div>
@@ -279,7 +280,7 @@ export default async function Inicio({
       {/* 4. Toda la colección en una tira con flechas */}
       <section className="mx-auto w-full max-w-6xl px-6 py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-display text-4xl md:text-5xl">{t("piezas_titulo")}</h2>
+          <h2 className="font-display text-4xl md:text-5xl">{t("todas_titulo")}</h2>
           <Link href={`/${locale}/coleccion`} className="font-semibold text-tierra hover:underline">
             {t("ver_toda")}
           </Link>
@@ -288,7 +289,7 @@ export default async function Inicio({
           <p className="mt-8 text-texto-suave">{t("sin_piezas")}</p>
         ) : (
           <div className="mt-8">
-            <Carrusel etiqueta={t("piezas_titulo")} anterior={t("anteriores")} siguiente={t("siguientes")}>
+            <Carrusel etiqueta={t("todas_titulo")} anterior={t("anteriores")} siguiente={t("siguientes")}>
               {todas.slice(0, 12).map((x) => (
                 <li key={x.slug} className="w-[72%] shrink-0 snap-start sm:w-[42%] md:w-[30%] lg:w-[23%]">
                   <TarjetaCanasta datos={x} locale={locale} sizes="(min-width: 1024px) 23vw, (min-width: 768px) 30vw, (min-width: 640px) 42vw, 72vw" />
