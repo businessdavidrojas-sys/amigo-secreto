@@ -28,8 +28,3 @@ export function recorteDe(slug: string): string | null {
 export function recorteAlto(slug: string): boolean {
   return (RECORTES[slug] ?? 99) <= 1.3;
 }
-
-// Proporción (ancho / alto) del recorte, para reservar su espacio.
-export function proporcionRecorte(slug: string): number {
-  return RECORTES[slug] ?? 1;
-}
