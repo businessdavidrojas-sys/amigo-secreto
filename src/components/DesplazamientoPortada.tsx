@@ -21,7 +21,10 @@ export default function DesplazamientoPortada() {
 
     let animando = false;
     let ultimaRueda = 0;
+    let ultimaFuerza = 0;
+    let reposo = 0;
     let toqueY: number | null = null;
+    let toqueX = 0;
     let toqueGuiado = false;
 
     // Tramos de la página: dónde empieza cada uno (dejando sitio al encabezado
@@ -49,7 +52,10 @@ export default function DesplazamientoPortada() {
         const t = Math.min(1, (ahora - comienzo) / DURACION);
         window.scrollTo({ top: desde + (a - desde) * suavizar(t), behavior: "instant" });
         if (t < 1) requestAnimationFrame(paso);
-        else animando = false;
+        else {
+          animando = false;
+          reposo = performance.now() + 4000;
+        }
       };
       requestAnimationFrame(paso);
     };
@@ -81,27 +87,38 @@ export default function DesplazamientoPortada() {
     const rueda = (e: WheelEvent) => {
       if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || e.deltaY === 0) return;
       const ahora = performance.now();
-      const seguido = ahora - ultimaRueda < 220;
+      const fuerza = Math.abs(e.deltaY);
+      const seguido = ahora - ultimaRueda < 160;
+      // Un golpe nuevo: tras una pausa, o uno más fuerte que el anterior
+      // (la inercia del trackpad siempre va perdiendo fuerza).
+      const nuevo = !seguido || fuerza > ultimaFuerza * 1.3 + 2;
       ultimaRueda = ahora;
+      ultimaFuerza = fuerza;
       if (animando) return e.preventDefault();
+      // Tras un deslizamiento se descarta la inercia que queda del mismo gesto
+      // (hasta que llega un golpe nuevo; como mucho, unos segundos).
+      if (nuevo) reposo = 0;
+      if (ahora < reposo) return e.preventDefault();
       const a = objetivo(e.deltaY > 0 ? 1 : -1);
       if (a === null) return;
       e.preventDefault();
-      // Un mismo gesto que llega al borde se detiene ahí (también la inercia
-      // del trackpad); el deslizamiento lo da el gesto siguiente.
-      if (!seguido) ir(a);
+      ir(a);
     };
 
     const tocar = (e: TouchEvent) => {
       toqueY = e.touches[0]?.clientY ?? null;
+      toqueX = e.touches[0]?.clientX ?? 0;
       toqueGuiado = false;
     };
     const mover = (e: TouchEvent) => {
       if (animando || toqueGuiado) return e.preventDefault();
       if (toqueY === null) return;
       const dy = toqueY - (e.touches[0]?.clientY ?? toqueY);
-      if (Math.abs(dy) < 12) return;
+      const dx = toqueX - (e.touches[0]?.clientX ?? toqueX);
+      if (Math.abs(dy) < 12 && Math.abs(dx) < 12) return;
       toqueY = null;
+      // Un gesto de lado (las tiras de canastas) no se toca.
+      if (Math.abs(dx) > Math.abs(dy)) return;
       const a = objetivo(dy > 0 ? 1 : -1);
       if (a === null) return;
       toqueGuiado = true;
