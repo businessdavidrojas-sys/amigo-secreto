@@ -337,18 +337,44 @@ export default async function Inicio({
         </div>
       </section>
 
-      {/* 6. Cómo nace una canasta: los artículos de Descubre en orden */}
-      <section className="bg-tarjeta py-24">
+      {/* 6. Cómo nace una canasta: los artículos de Descubre en orden, como
+          láminas oscuras con un detalle de tejido, en el tono de la portada.
+          Las fotos son de canastas de la galería (la 3, una a medio tejer). */}
+      <section className="bg-[#16110d] py-24 text-[#f4efe6] md:py-32">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tierra">{d("antetitulo")}</p>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl">{d("titulo")}</h2>
-          <ol className={`mt-12 ${TIRA} md:grid-cols-4 md:gap-10`}>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#f4efe6]/70">{d("antetitulo")}</p>
+              <h2 className="mt-4 font-lujo text-5xl font-light leading-[1.05] md:text-6xl">{d("titulo")}</h2>
+            </div>
+            <Link
+              href={`/${locale}/descubre`}
+              className="border-b border-[#f4efe6]/50 pb-1 text-[11px] font-medium uppercase tracking-[0.28em] transition-colors hover:border-[#f4efe6]"
+            >
+              {d("todos")}
+            </Link>
+          </div>
+          <ol className={`mt-14 ${TIRA} md:grid-cols-4 md:gap-5`}>
             {pasos.map((tema, i) => (
-              <li key={tema.slug} className={`aparecer border-t-2 border-tierra pt-5 ${TIRA_ITEM}`}>
-                <Link href={`/${locale}/descubre/${tema.slug}`} className="group block">
-                  <span className="font-display text-5xl text-tierra">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-3 font-display text-xl leading-snug group-hover:text-tierra">{tema.titulo}</h3>
-                  <p className="mt-3 text-[15px] text-texto-suave">{tema.bajada}</p>
+              <li key={tema.slug} className={`aparecer ${TIRA_ITEM}`}>
+                <Link href={`/${locale}/descubre/${tema.slug}`} className="group relative block aspect-[3/4] overflow-hidden bg-[#2a211a] ring-1 ring-[#f4efe6]/10">
+                  <Image
+                    src={`/pasos/${i + 1}.webp`}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 25vw, 78vw"
+                    className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
+                  />
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#16110d] via-[#16110d]/75 to-[#16110d]/5" />
+                  <div className="absolute inset-x-0 bottom-0 flex flex-col p-6">
+                    <span className="font-lujo text-2xl italic text-[#e9b25c]">{["I", "II", "III", "IV"][i]}</span>
+                    <h3 className="mt-2 font-lujo text-[1.6rem] font-normal leading-[1.15]">{tema.titulo}</h3>
+                    <p className="mt-3 text-[14px] leading-relaxed text-[#f4efe6]/80">{tema.bajada}</p>
+                    <span className="mt-5 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.28em]">
+                      <span aria-hidden="true" className="block h-px w-6 bg-current transition-all duration-500 group-hover:w-10" />
+                      {d("leer").replace(" →", "")}
+                    </span>
+                  </div>
                 </Link>
               </li>
             ))}
