@@ -34,6 +34,16 @@ const RECORRIDO = [
 ];
 
 // Canastas de estudio, recortadas, que se turnan en la portada.
+// Color del arco detrás de cada canasta de la portada, elegido para que
+// contraste con sus colores.
+const ARCO: Record<string, string> = {
+  "zigzag-rojo-y-amarillo": "#1f5a55",
+  mariposas: "#7a2e12",
+  "guacamayos-en-ramas": "#24452f",
+  "conica-amarillo-y-rojo": "#9ab8b4",
+  "murcielagos-cafe-y-negro": "#2c3e5c",
+};
+
 const PORTADA = ["zigzag-rojo-y-amarillo", "mariposas", "guacamayos-en-ramas", "conica-amarillo-y-rojo", "murcielagos-cafe-y-negro"];
 
 const TIRA = "-mx-6 flex snap-x snap-mandatory scroll-px-6 md:scroll-px-0 gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0";
@@ -117,7 +127,7 @@ export default async function Inicio({
           dentro; más difuminada y oscura donde va el texto. Delante, las canastas
           de estudio recortadas se turnan sobre un arco. Animación solo con CSS. */}
       <section className="relative isolate grid overflow-hidden bg-[#24140c] text-arena md:min-h-[calc(100svh-112px)] md:grid-cols-[1fr_1.1fr]">
-        <Image src="/portada/estanteria-difuminada.webp" alt="" fill preload sizes="100vw" className="-z-20 scale-110 object-cover" />
+        <Image src="/portada/estanteria-fondo.webp" alt="" fill preload sizes="100vw" className="-z-20 scale-110 object-cover" />
         <div aria-hidden="true" className="velo-texto absolute inset-0 -z-10" />
         <div className="order-2 flex flex-col justify-center px-6 pb-14 pt-2 md:order-1 md:py-16 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-10">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ocre">{t("antetitulo")}</p>
@@ -142,9 +152,16 @@ export default async function Inicio({
         </div>
 
         <div className="relative order-1 mx-auto aspect-[10/9] w-full max-w-lg md:order-2 md:aspect-auto md:max-w-none">
-          {/* El arco, con el tejido de fondo */}
-          <div aria-hidden="true" className="absolute inset-x-[9%] bottom-[14%] top-[30%] rounded-t-full bg-tierra md:inset-x-[10%] md:bottom-[15%] md:top-[30%]">
-            <div className="patron absolute inset-0 rounded-t-full opacity-25 mix-blend-multiply" />
+          {/* El arco, con el tejido de fondo; cambia de color con cada canasta */}
+          <div aria-hidden="true" className="absolute inset-x-[9%] bottom-[14%] top-[30%] overflow-hidden rounded-t-full md:inset-x-[10%] md:bottom-[15%] md:top-[30%]">
+            {(portada.length > 0 ? portada : [{ slug: "" }]).map((x, i) => (
+              <div
+                key={x.slug || "vacio"}
+                className="portada-arco absolute inset-0"
+                style={{ "--i": i, backgroundColor: ARCO[x.slug] ?? "#7a2e12" } as CSSProperties}
+              />
+            ))}
+            <div className="patron absolute inset-0 opacity-25 mix-blend-multiply" />
           </div>
           {portada.length > 0 ? (
             portada.map((x, i) => (
