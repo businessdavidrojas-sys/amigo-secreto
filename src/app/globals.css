@@ -176,7 +176,7 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
 }
 /* En horizontal, la canasta se corre hacia el lado contrario al texto para
    que el texto quede sobre la parte oscurecida y no encima de la pieza. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape) {
   .portada-escena:has(.portada-derecha) .portada-lienzo {
     left: clamp(calc(100cqw - var(--ancho)), calc(28cqw - var(--bx) * var(--ancho)), 0px);
   }
@@ -192,7 +192,11 @@ body:has([data-ficha]) .boton-whatsapp-fijo {
   display: none;
 }
 @media (orientation: portrait) {
+  /* En vertical la foto es un recorte de 1200 × 1350 centrado en la canasta. */
   .portada-lienzo {
+    --ancho: max(100cqw, 88.89cqh);
+    --alto: max(100cqh, 112.5cqw);
+    left: calc(50cqw - var(--ancho) / 2);
     top: min(0px, calc((0.34 - var(--by)) * var(--alto)));
   }
   .portada-fundido {

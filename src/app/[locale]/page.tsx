@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Carrusel from "@/components/Carrusel";
 import DesplazamientoPortada from "@/components/DesplazamientoPortada";
+import Diferido from "@/components/Diferido";
 import JsonLd from "@/components/JsonLd";
 import TarjetaCanasta, { TONOS } from "@/components/TarjetaCanasta";
 import TuCompra from "@/components/TuCompra";
@@ -72,6 +73,29 @@ function Titular({ texto, lujo = false }: { texto: string; lujo?: boolean }) {
   );
 }
 
+// La foto de una sala de la portada. En vertical se usa un recorte centrado en
+// la canasta (public/ambientes/vertical): en un teléfono solo se ve esa parte,
+// y así no se descarga la foto panorámica entera. La primera se precarga.
+function FotoSala({ slug, alt, primera = false }: { slug: string; alt: string; primera?: boolean }) {
+  const comun = { alt, fill: true, fetchPriority: primera ? "high" : "low", loading: primera ? "eager" : "lazy" } as const;
+  const vertical = getImageProps({ ...comun, src: `/ambientes/vertical/${slug}.webp`, sizes: "89svh" }).props;
+  const horizontal = getImageProps({ ...comun, src: `/ambientes/${slug}.webp`, sizes: "100vw" }).props;
+  return (
+    <>
+      {primera && (
+        <>
+          <link rel="preload" as="image" media="(orientation: portrait)" imageSrcSet={vertical.srcSet} imageSizes="89svh" fetchPriority="high" />
+          <link rel="preload" as="image" media="(orientation: landscape)" imageSrcSet={horizontal.srcSet} imageSizes="100vw" fetchPriority="high" />
+        </>
+      )}
+      <picture>
+        <source media="(orientation: portrait)" srcSet={vertical.srcSet} sizes="89svh" />
+        <img {...horizontal} alt={alt} className="object-fill" />
+      </picture>
+    </>
+  );
+}
+
 export default async function Inicio({
   params,
 }: {
@@ -133,21 +157,14 @@ export default async function Inicio({
         {portada.map((x, i) => {
           const { caja, lado } = ESCENA[x.slug];
           const [izq, arriba, ancho, alto] = caja;
+          const alt = t("portada_alt", { nombre: x.nombre });
           const vars = { "--i": i, "--bx": (izq + ancho / 2) / 100, "--by": (arriba + alto / 2) / 100 } as CSSProperties;
           return (
             <div key={x.slug} className="portada-escena absolute inset-0" style={vars}>
               {/* La foto, cubriendo la pantalla */}
               <div className="portada-lienzo absolute">
                 <div className="portada-sala absolute inset-0">
-                  <Image
-                    src={`/ambientes/${x.slug}.webp`}
-                    alt={t("portada_alt", { nombre: x.nombre })}
-                    fill
-                    preload={i === 0}
-                    fetchPriority={i === 0 ? "high" : "low"}
-                    sizes="(orientation: portrait) 180svh, 100vw"
-                    className="object-fill"
-                  />
+                  {i === 0 ? <FotoSala slug={x.slug} alt={alt} primera /> : <Diferido><FotoSala slug={x.slug} alt={alt} /></Diferido>}
                   <div aria-hidden="true" className="portada-fundido absolute inset-x-0 bottom-0 h-[30%]" />
                 </div>
               </div>
