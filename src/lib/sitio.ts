@@ -3,13 +3,16 @@ import { routing } from "@/i18n/routing";
 
 const NOMBRE = "Galería de Arte Indígena";
 
-// URL pública del sitio. Con dominio propio se define NEXT_PUBLIC_SITE_URL;
-// si no, se usa la URL de producción que Vercel da al compilar.
+// Dominio oficial de la web.
+const DOMINIO_OFICIAL = "https://www.galeriadearteindigena.com";
+
+// URL pública del sitio: la de NEXT_PUBLIC_SITE_URL si está definida; si no, el
+// dominio oficial en Vercel (también en las vistas previas) y, en local, localhost.
 export function urlSitio(): string {
   const propia = process.env.NEXT_PUBLIC_SITE_URL;
   if (propia) return propia.replace(/\/+$/, "");
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  return vercel ? `https://${vercel}` : "http://localhost:3000";
+  if (process.env.VERCEL) return DOMINIO_OFICIAL;
+  return "http://localhost:3000";
 }
 
 // Enlace canónico y versiones en cada idioma de una ruta sin idioma, p. ej. "/coleccion".
