@@ -30,7 +30,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${base}/${l}${ruta}`,
       ...(fotos[ruta]?.length ? { images: fotos[ruta] } : {}),
       alternates: {
-        languages: Object.fromEntries(routing.locales.map((x) => [x, `${base}/${x}${ruta}`])),
+        languages: {
+          ...Object.fromEntries(routing.locales.map((x) => [x, `${base}/${x}${ruta}`])),
+          "x-default": `${base}/${routing.defaultLocale}${ruta}`,
+        },
       },
     })),
   );
