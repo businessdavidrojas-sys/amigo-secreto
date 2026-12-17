@@ -435,7 +435,7 @@ export const visitanos = {
   texto:
     "Estamos en el Casco Antiguo de la Ciudad de Panamá. En la tienda puedes ver de cerca lo fina que es cada puntada, preguntarnos por cualquier pieza y conocer las historias detrás de ellas.",
   datos: [
-    { dato: "Dirección", texto: "Casco Antiguo, Ciudad de Panamá" },
+    { dato: "Dirección", texto: "Calle Primera, edificio 844, Casco Antiguo, Ciudad de Panamá" },
     { dato: "Horario", texto: "Todos los días, 9:00 a. m. – 7:00 p. m." },
     { dato: "WhatsApp", texto: "+507 6659-0759" },
     { dato: "Correo", texto: "panama_business@hotmail.com" },

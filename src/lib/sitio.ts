@@ -58,8 +58,8 @@ export async function metadatosPagina(
 }
 
 // La galería para buscadores (schema.org): tienda y galería de arte en el
-// Casco Antiguo, con horario, teléfono y su ficha de Google Maps.
-// Falta la calle exacta: agregar streetAddress cuando esté confirmada.
+// Casco Antiguo, con dirección, horario, teléfono y su ficha de Google Maps.
+// La dirección debe coincidir con la del perfil de Google Business.
 export function datosGaleria(locale: string, descripcion: string, mapa: string) {
   const base = urlSitio();
   return {
@@ -75,6 +75,7 @@ export function datosGaleria(locale: string, descripcion: string, mapa: string) 
     sameAs: ["https://www.instagram.com/galeriadearteindigena/"],
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Calle Primera, edificio 844",
       addressLocality: "Casco Antiguo, Ciudad de Panamá",
       addressCountry: "PA",
     },
